@@ -2,14 +2,14 @@
 """Parse OCR output of JR_2023_TET_Qns.pdf against JR-2023FinalAnswerKeyTET.pdf.
 
 Supports BOTH OCR paths via the same parser (--ocr-source):
-  - tesseract_js_wasm         (default, reads data/raw/ocr/jr2023_tet/page_XX.json)
   - external_ocr_google_drive (reads data/raw/ocr/JR_2023_TET_Qns.txt)
+  - tesseract_js_wasm         (reads data/raw/ocr/jr2023_tet/page_XX.json)
 
 Strict rules:
-- Never invents, rewrites, or silently fixes question text or answers.
-- Detects booklet series printed on paper and uses the SAME column of the official key.
-- Flags: low confidence, missing/wrong option count, suspicious characters, broken Tamil
-  vowel signs/conjuncts, header/footer leaks, duplicates.
+- Never invents, rewrites, or silently fixes Tamil or English letters.
+- Non-letter noise normalization (BOM, ZWNJ, ZWSP, soft hyphen, "( A )" spacing,
+  Google Docs image placeholders) is explicitly counted & recorded in normalisation_log.
+- Supports manual --series A|B|C|D override, recording series_source="manual" (vs "auto").
 - NOTHING is promoted to "verified" automatically.
 """
 
@@ -36,19 +36,16 @@ KEY_PDF = "JR-2023FinalAnswerKeyTET.pdf"
 EXPECTED_COUNT = 100
 CONFIDENCE_THRESHOLD = 75.0
 
-# Tamil combining marks (vowel signs + pulli + au length mark)
 TAMIL_DEP_SIGNS = "\u0BBE-\u0BCD\u0BD7"
-# Valid Tamil base letters (consonants + aytham/vowels only consonants usually take signs)
-TAMIL_CONSONANTS = "\u0B95-\u0BB9"
-TAMIL_LETTERS = "\u0B85-\u0BB9"
-
-ORPHAN_SIGN_RE = re.compile(rf"(?:^|[^\u0B95-\u0BB9])([{TAMIL_DEP_SIGNS}])")
 DOUBLE_PULLI_RE = re.compile(r"\u0BCD\u0BCD")
 SUSPICIOUS_CHAR_RE = re.compile(r"[|~`{}<>\\^$@#]|_{3,}|\*{2,}")
 HEADER_FOOTER_RE = re.compile(
     r"(CONFIDENTIAL|\bSEAL\b|JOINT\s+RECRUITMENT|ஒருங்கிணைந்த\s+தேர்வு|^\s*-\s*\d{1,2}\s*-\s*$)",
     re.IGNORECASE | re.MULTILINE,
 )
+IMAGE_PLACEHOLDER_RE = re.compile(r"^\s*\[?\s*(?:image|img|graphic|figure|qr\s*code)\s*\]?\s*$", re.IGNORECASE)
+RULE_LINE_RE = re.compile(r"^\s*[_─━—–\-=]{5,}\s*$")
+PAGE_MARKER_RE = re.compile(r"^(?:===\s*(?:PAGE|CHUNK).*?===|\s*-\s*(\d{1,3})\s*-\s*)$", re.IGNORECASE)
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -76,6 +73,79 @@ def parse_official_key(key_path: pathlib.Path) -> dict[str, dict[int, str]]:
     return series_map
 
 
+def normalize_non_letter_noise(text: str, norm_log: dict[str, int]) -> str:
+    """Strictly removes invisible / non-letter formatting noise ONLY. Never alters letters."""
+    def count_and_sub(pattern: str, repl: str, key: str, s: str) -> str:
+        s_new, n = re.subn(pattern, repl, s)
+        if n:
+            norm_log[key] = norm_log.get(key, 0) + n
+        return s_new
+
+    text = count_and_sub(r"\uFEFF", "", "removed_bom", text)
+    text = count_and_sub(r"\u200B", "", "removed_zwsp", text)
+    text = count_and_sub(r"\u200C", "", "removed_zwnj", text)
+    text = count_and_sub(r"\u200D", "", "removed_zwj", text)
+    text = count_and_sub(r"\u00AD", "", "removed_soft_hyphen", text)
+    text = count_and_sub(r"\u00A0", " ", "nbsp_to_space", text)
+    # Normalize spacing strictly inside option parentheses e.g. "( A )" -> "(A)"
+    text = count_and_sub(r"\(\s+([ABCD])\s*\)", r"(\1)", "tightened_open_paren_option", text)
+    text = count_and_sub(r"\(([ABCD])\s+\)", r"(\1)", "tightened_close_paren_option", text)
+    # Normalize CRLF
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+
+    cleaned_lines = []
+    for line in text.splitlines():
+        if IMAGE_PLACEHOLDER_RE.match(line):
+            norm_log["dropped_image_placeholder_lines"] = norm_log.get("dropped_image_placeholder_lines", 0) + 1
+            continue
+        if RULE_LINE_RE.match(line):
+            norm_log["dropped_horizontal_rule_lines"] = norm_log.get("dropped_horizontal_rule_lines", 0) + 1
+            continue
+        cleaned_lines.append(line)
+    return "\n".join(cleaned_lines)
+
+
+def split_external_txt_into_pages(raw_txt: str, norm_log: dict[str, int]) -> list[dict]:
+    """Splits a Google Docs OCR .txt into page buckets when form-feeds or '-N-' markers appear."""
+    if "\f" in raw_txt:
+        parts = raw_txt.split("\f")
+        return [
+            {
+                "page": idx,
+                "text": normalize_non_letter_noise(part, norm_log),
+                "avg_confidence": 100.0,
+            }
+            for idx, part in enumerate(parts, start=1)
+            if part.strip()
+        ]
+
+    pages: list[dict] = []
+    cur_page = 1
+    cur_lines: list[str] = []
+    page_num_re = re.compile(r"^\s*-\s*(\d{1,2})\s*-\s*$")
+    for line in raw_txt.splitlines():
+        m = page_num_re.match(line)
+        if m:
+            if cur_lines:
+                pages.append({
+                    "page": cur_page,
+                    "text": normalize_non_letter_noise("\n".join(cur_lines), norm_log),
+                    "avg_confidence": 100.0,
+                })
+                cur_lines = []
+            cur_page = int(m.group(1))
+            norm_log["page_marker_splits"] = norm_log.get("page_marker_splits", 0) + 1
+            continue
+        cur_lines.append(line)
+    if cur_lines:
+        pages.append({
+            "page": cur_page,
+            "text": normalize_non_letter_noise("\n".join(cur_lines), norm_log),
+            "avg_confidence": 100.0,
+        })
+    return pages
+
+
 def detect_booklet_series(cover_text: str) -> str:
     patterns = [
         r"(?:SERIES|BOOKLET\s*SERIES|QUESTION\s*BOOKLET\s*SERIES)\s*[:\-]?\s*([ABCD])\b",
@@ -86,7 +156,6 @@ def detect_booklet_series(cover_text: str) -> str:
         m = re.search(pat, cover_text, flags=re.IGNORECASE)
         if m:
             return m.group(1).upper()
-    # Fallback: check standalone 'A'/'B'/'C'/'D' line near top of cover page
     for line in cover_text.splitlines()[:40]:
         if line.strip() in ("A", "B", "C", "D"):
             return line.strip()
@@ -97,8 +166,6 @@ def check_text_quality(text: str) -> list[str]:
     flags = []
     if SUSPICIOUS_CHAR_RE.search(text):
         flags.append("suspicious_chars")
-    # Check orphaned Tamil vowel signs (skipping signs legitimately following another sign is rare in Tamil)
-    # Specifically flag combining mark at start of word or after space/digit/punctuation/Latin
     orphan_matches = re.findall(rf"(?:^|[\s\dA-Za-z\(\)\[\]\.,'\"\-\?])([{TAMIL_DEP_SIGNS}])", text)
     if orphan_matches:
         flags.append(f"broken_tamil_vowel_sign({len(orphan_matches)})")
@@ -109,10 +176,7 @@ def check_text_quality(text: str) -> list[str]:
     return flags
 
 
-def extract_question_blocks(ocr_pages: list[dict]) -> dict[int, dict]:
-    """Sequential line-oriented parser handling 2x2 / 4-across options and match sub-items."""
-    # Top-level questions in TNUSRB booklets use period: "1. ...", "98. ..."
-    # Inner match sub-items on Q98 use "1) ... 2) ..." -> ignore ')' unless no '.' match exists!
+def extract_question_blocks(ocr_pages: list[dict], start_from_page: int = 1) -> dict[int, dict]:
     q_dot_re = re.compile(r"^\s*[\[\(\|\s]*(\d{1,3})\s*\.\s*(.+)")
     opt_re = re.compile(r"(?:^|\s)[\(\[]?\s*([ABCD])\s*[\)\]]\s*")
     ta_opt_map = {"அ": "A", "ஆ": "B", "இ": "C", "ஈ": "D"}
@@ -137,18 +201,16 @@ def extract_question_blocks(ocr_pages: list[dict]) -> dict[int, dict]:
         options: dict[str, str] = {}
 
         matches = list(opt_re.finditer(full_text))
-        labels = [m.group(1) for m in matches]
         chosen = None
         use_ta = False
-        if any(lbl in labels for lbl in ("A", "B", "C", "D")):
-            # Deduplicate keeping first in order A, B, C, D
+        if matches:
             ordered_tmp = []
             seen_tmp = set()
             for m in matches:
-                l = m.group(1)
-                if l not in seen_tmp:
-                    seen_tmp.add(l)
-                    ordered_tmp.append((l, m.start(), m.end()))
+                lbl = m.group(1)
+                if lbl not in seen_tmp:
+                    seen_tmp.add(lbl)
+                    ordered_tmp.append((lbl, m.start(), m.end()))
             if len(ordered_tmp) >= 2:
                 chosen = ordered_tmp
         if chosen is None:
@@ -157,16 +219,15 @@ def extract_question_blocks(ocr_pages: list[dict]) -> dict[int, dict]:
                 ordered_tmp = []
                 seen_tmp = set()
                 for m in ta_matches:
-                    l = ta_opt_map[m.group(1)]
-                    if l not in seen_tmp:
-                        seen_tmp.add(l)
-                        ordered_tmp.append((l, m.start(), m.end()))
+                    lbl = ta_opt_map[m.group(1)]
+                    if lbl not in seen_tmp:
+                        seen_tmp.add(lbl)
+                        ordered_tmp.append((lbl, m.start(), m.end()))
                 if len(ordered_tmp) >= 2:
                     chosen = ordered_tmp
                     use_ta = True
 
         if chosen:
-            # Sort by position in text so 2x2 OCR reading order (A, B, C, D) splits cleanly
             chosen.sort(key=lambda x: x[1])
             stem = full_text[: chosen[0][1]].strip()
             for i, (lbl, _s, end) in enumerate(chosen):
@@ -185,25 +246,28 @@ def extract_question_blocks(ocr_pages: list[dict]) -> dict[int, dict]:
             "flags": [],
         }
 
-    # Skip cover page (page 1) — questions start on page 2
     for pdata in ocr_pages:
         pno = pdata["page"]
-        if pno == 1 and len(ocr_pages) > 1:
+        if pno < start_from_page:
             continue
-        lines = (pdata.get("text") or "").splitlines()
-        for line in lines:
+        for line in (pdata.get("text") or "").splitlines():
             stripped = line.strip()
             if not stripped:
                 continue
-            # Ignore page number lines like "-2-", "-15-" and lone "A" series header
             if re.match(r"^-?\s*\d{1,2}\s*-?$", stripped) or stripped in ("A", "B", "C", "D"):
+                continue
+            if stripped.startswith("=== CHUNK") or stripped.startswith("=== PAGE"):
+                continue
+            # Ignore cover instructions (lines containing "INSTRUCTIONS" / "அறிவுரைகள்") before Q1 starts
+            if last_qno == 0 and any(k in stripped for k in ("INSTRUCTIONS", "அறிவுரைகள்", "OMR Answer Sheet")):
                 continue
 
             m = q_dot_re.match(stripped)
             if m:
                 num = int(m.group(1))
-                # Sequential guard: accept if within expected forward window (last_qno+1 .. last_qno+6)
-                # or if starting at 1..5
+                # Guard: ignore instruction bullets 1-9 on page 1 when last_qno == 0 unless Tamil question text appears
+                if pno == 1 and last_qno == 0 and num <= 9 and ("வினாத்தாளை" in m.group(2) or "question paper" in m.group(2).lower() or "Answer all" in m.group(2)):
+                    continue
                 if 1 <= num <= EXPECTED_COUNT and (
                     (last_qno == 0 and num <= 5) or (last_qno < num <= last_qno + 6)
                 ):
@@ -224,9 +288,11 @@ def extract_question_blocks(ocr_pages: list[dict]) -> dict[int, dict]:
 def build_review_html(
     out_path: pathlib.Path,
     series: str,
+    series_source: str,
     ocr_text_source: str,
     records: list[dict],
     ocr_summary: dict,
+    norm_log: dict[str, int],
     page_manifest: dict,
 ) -> None:
     page_to_img = {p["page"]: [f["file"] for f in p["fragments"]] for p in page_manifest["pages"]}
@@ -234,18 +300,20 @@ def build_review_html(
     flagged = sum(1 for r in records if r["has_issues"])
     clean_candidates = total - flagged
 
+    norm_summary = ", ".join(f"{k}: {v}" for k, v in norm_log.items()) or "none"
+
     cards_html = []
     for r in records:
         qno = r["question_no"]
         pno = r["page"]
-        if pno:
-            rel_imgs = page_to_img.get(pno, [])
+        if pno and pno in page_to_img:
+            rel_imgs = page_to_img[pno]
             imgs_html = "".join(
                 f'<img loading="lazy" src="../raw/pages/jr2023_tet/{html.escape(fn)}" alt="Page {pno}">'
                 for fn in rel_imgs if fn.endswith((".jpg", ".png"))
             )
         else:
-            imgs_html = '<div class="missing-img">Question not found in OCR output</div>'
+            imgs_html = '<div class="missing-img">Source page image not mapped</div>'
 
         flags_html = "".join(
             f'<span class="flag">{html.escape(fl)}</span>' for fl in r["flags"]
@@ -257,14 +325,15 @@ def build_review_html(
             for lbl in ("A", "B", "C", "D")
         )
 
+        conf_str = f"{r['confidence']:.1f}%" if ocr_text_source == "tesseract_js_wasm" else "N/A (external)"
         cls = "needs-review" if r["has_issues"] else "clean-candidate"
         cards_html.append(f"""
         <article class="card {cls}" data-status="{cls}" data-qno="{qno}">
           <div class="card-head">
             <div>
-              <strong>Q{qno}</strong> · Page {pno or "?"} · Series {html.escape(series)} ·
+              <strong>Q{qno}</strong> · Page {pno or "?"} · Series {html.escape(series)} ({html.escape(series_source)}) ·
               Key: <span class="key-ans">{html.escape(r["correct_option"])}</span> ·
-              OCR Conf: <strong>{r["confidence"]:.1f}%</strong>
+              OCR Conf: <strong>{conf_str}</strong>
             </div>
             <div class="flags">{flags_html}</div>
           </div>
@@ -291,7 +360,6 @@ def build_review_html(
 <meta charset="utf-8">
 <title>Kathirmunai Pilot Review — JR 2023 TET</title>
 <style>
-  /* 100% offline fonts — zero CDN requests */
   @font-face {{
     font-family: "NotoSansTamilLocal";
     src: url("../../modules/ui/src/main/res/font/noto_sans_tamil.ttf") format("truetype");
@@ -306,6 +374,7 @@ def build_review_html(
   header {{ background: #0d2b45; color: #f7f9fc; padding: 18px 22px; border-radius: 12px; margin-bottom: 16px; }}
   header h1 {{ margin: 0 0 6px; font-size: 20px; }}
   .stats {{ font-size: 13px; color: #cbd5e1; line-height: 1.6; }}
+  .norm {{ margin-top: 6px; font-size: 12px; color: #94a3b8; }}
   .toolbar {{ display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }}
   button {{ padding: 8px 14px; border: 1px solid #0d2b45; border-radius: 8px; background: #fff; color: #0d2b45; cursor: pointer; font-weight: 600; font-family: inherit; }}
   button.primary {{ background: #f4b942; border-color: #d49b24; }}
@@ -334,14 +403,12 @@ def build_review_html(
   <h1>Kathirmunai Pilot Review — JR 2023 Tamil Eligibility Test (TET)</h1>
   <div class="stats">
     OCR Text Source: <strong>{html.escape(ocr_text_source)}</strong> ·
-    Series: <strong>{html.escape(series)}</strong> ·
+    Series: <strong>{html.escape(series)} ({html.escape(series_source)})</strong> ·
     Expected: <strong>{total}</strong> ·
     Clean Candidates: <strong>{clean_candidates}</strong> ·
-    Flagged (needs_review): <strong>{flagged}</strong> ·
-    Overall OCR Conf: <strong>{ocr_summary.get("overall_avg_confidence", 0):.1f}%</strong> ·
-    Avg Time/Page: <strong>{ocr_summary.get("avg_duration_per_page_ms", 0)/1000:.2f}s</strong> ·
-    Zero-Network Verified: <strong>{ocr_summary.get("zero_network_verified", False)}</strong>
+    Flagged (needs_review): <strong>{flagged}</strong>
   </div>
+  <div class="norm">Non-letter normalisation log: {html.escape(norm_summary)}</div>
 </header>
 <div class="toolbar">
   <button onclick="filterCards('all')">All ({total})</button>
@@ -372,6 +439,7 @@ function exportDecisions() {{
   const payload = {{
     paper: 'JR_2023_TET',
     series: '{html.escape(series)}',
+    series_source: '{html.escape(series_source)}',
     ocr_text_source: '{html.escape(ocr_text_source)}',
     exported_at: new Date().toISOString(),
     decisions
@@ -397,6 +465,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ocr-source", default="tesseract_js_wasm", choices=["tesseract_js_wasm", "external_ocr_google_drive", "embedded_pdf_text"])
     ap.add_argument("--external-txt", default=None, help="Path to UTF-8 OCR .txt when using external_ocr_google_drive")
+    ap.add_argument("--series", default=None, choices=["A", "B", "C", "D"], help="Manual booklet series override (records series_source='manual')")
     args = ap.parse_args()
 
     pdf_sha = sha256_file(RAW_DIR / SOURCE_PDF)
@@ -404,30 +473,48 @@ def main() -> None:
     print(f"Official key parsed: A={len(key_map['A'])}, B={len(key_map['B'])}, C={len(key_map['C'])}, D={len(key_map['D'])}")
 
     page_manifest = json.loads((PAGES_DIR / "pages_manifest.json").read_text(encoding="utf-8"))
+    norm_log: dict[str, int] = {}
 
-    if args.ocr_source == "external_ocr_google_drive" and args.external_txt:
-        txt = pathlib.Path(args.external_txt).read_text(encoding="utf-8")
-        ocr_pages = [{"page": 2, "text": txt, "avg_confidence": 100.0}]
+    if args.ocr_source == "external_ocr_google_drive":
+        if not args.external_txt:
+            raise SystemExit("ERROR: --external-txt is required with --ocr-source external_ocr_google_drive")
+        ext_path = pathlib.Path(args.external_txt)
+        if not ext_path.exists():
+            raise SystemExit(f"ERROR: External OCR text file not found: {ext_path}")
+        raw_txt = ext_path.read_text(encoding="utf-8")
+        ocr_pages = split_external_txt_into_pages(raw_txt, norm_log)
         ocr_summary = {"overall_avg_confidence": 0.0, "avg_duration_per_page_ms": 0, "zero_network_verified": True}
+        start_page = 1
     else:
         ocr_summary = json.loads((OCR_DIR / "ocr_summary.json").read_text(encoding="utf-8"))
         ocr_pages = []
         for p in page_manifest["pages"]:
             jf = OCR_DIR / f"page_{p['page']:02d}.json"
             if jf.exists():
-                ocr_pages.append(json.loads(jf.read_text(encoding="utf-8")))
+                pdata = json.loads(jf.read_text(encoding="utf-8"))
+                pdata["text"] = normalize_non_letter_noise(pdata.get("text") or "", norm_log)
+                ocr_pages.append(pdata)
+        start_page = 2
 
-    cover_text = "\n".join((p.get("text") or "") for p in ocr_pages[:2])
-    series = detect_booklet_series(cover_text)
-    print(f"Detected booklet series on paper: {series}")
+    if args.series:
+        series = args.series
+        series_source = "manual"
+    else:
+        cover_text = "\n".join((p.get("text") or "") for p in ocr_pages[:2])
+        series = detect_booklet_series(cover_text)
+        series_source = "auto"
 
-    parsed_qs = extract_question_blocks(ocr_pages)
+    print(f"Booklet series: {series} (series_source={series_source})")
+    print(f"Non-letter normalisation log: {json.dumps(norm_log)}")
+
+    parsed_qs = extract_question_blocks(ocr_pages, start_from_page=start_page)
     print(f"Parsed numbered question blocks: {len(parsed_qs)} / {EXPECTED_COUNT}")
 
     records = []
     clean_candidates = 0
     flagged_count = 0
     flag_reason_counts: dict[str, int] = {}
+    opt_dist: dict[int, int] = {}
 
     for qno in range(1, EXPECTED_COUNT + 1):
         ans = key_map.get(series, {}).get(qno, "") if series in key_map else ""
@@ -441,6 +528,7 @@ def main() -> None:
 
         if pq is None:
             flags.append("question_not_parsed")
+            opt_dist[0] = opt_dist.get(0, 0) + 1
             records.append({
                 "id": f"tnusrb-si-2023-tet-{series}-{qno:03d}",
                 "exam": "TNUSRB-SI",
@@ -449,6 +537,7 @@ def main() -> None:
                 "subject": "Tamil",
                 "topic": "Unclassified",
                 "booklet_series": series,
+                "series_source": series_source,
                 "question_no": qno,
                 "page": None,
                 "question_ta": "",
@@ -470,15 +559,17 @@ def main() -> None:
                 flag_reason_counts[k] = flag_reason_counts.get(k, 0) + 1
             continue
 
+        oc = len(pq["options"])
+        opt_dist[oc] = opt_dist.get(oc, 0) + 1
         flags.extend(pq["flags"])
         if not pq["question_ta"].strip():
             flags.append("empty_question_text")
-        if len(pq["options"]) != 4:
-            flags.append(f"options_count_{len(pq['options'])}")
+        if oc != 4:
+            flags.append(f"options_count_{oc}")
         for lbl in ("A", "B", "C", "D"):
             if lbl in pq["options"] and not pq["options"][lbl].strip():
                 flags.append(f"empty_option_{lbl}")
-        if pq["confidence"] < CONFIDENCE_THRESHOLD:
+        if args.ocr_source == "tesseract_js_wasm" and pq["confidence"] < CONFIDENCE_THRESHOLD:
             flags.append(f"low_ocr_conf_{pq['confidence']:.1f}")
         flags.extend(check_text_quality(pq["raw_block"]))
 
@@ -500,6 +591,7 @@ def main() -> None:
             "subject": "Tamil",
             "topic": "Unclassified",
             "booklet_series": series,
+            "series_source": series_source,
             "question_no": qno,
             "page": pq["page"],
             "question_ta": pq["question_ta"],
@@ -516,38 +608,34 @@ def main() -> None:
             "ocr_text_source": args.ocr_source,
         })
 
-    parsed_out = OCR_DIR / "parsed_pilot.json"
+    parsed_out = OCR_DIR / f"parsed_pilot_{args.ocr_source}.json"
     parsed_out.parent.mkdir(parents=True, exist_ok=True)
     parsed_out.write_text(json.dumps({
         "series": series,
+        "series_source": series_source,
         "ocr_text_source": args.ocr_source,
+        "normalisation_log": norm_log,
         "expected": EXPECTED_COUNT,
         "parsed_blocks": len(parsed_qs),
         "clean_candidates": clean_candidates,
         "flagged_needs_review": flagged_count,
-        "confidence_threshold": CONFIDENCE_THRESHOLD,
+        "option_count_distribution": opt_dist,
         "flag_reason_counts": flag_reason_counts,
         "records": records,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 
     review_html_path = REVIEW_DIR / "jr2023_tet.html"
-    build_review_html(review_html_path, series, args.ocr_source, records, ocr_summary, page_manifest)
+    build_review_html(review_html_path, series, series_source, args.ocr_source, records, ocr_summary, norm_log, page_manifest)
 
     print("\n=== PILOT PARSE SUMMARY ===")
     print(f"OCR text source     : {args.ocr_source}")
-    print(f"Series detected     : {series}")
+    print(f"Series              : {series} (series_source={series_source})")
     print(f"Parsed blocks       : {len(parsed_qs)} / {EXPECTED_COUNT}")
     print(f"Clean candidates    : {clean_candidates} / {EXPECTED_COUNT}")
     print(f"Flagged needs_review: {flagged_count} / {EXPECTED_COUNT}")
+    print(f"Option distribution : {json.dumps(dict(sorted(opt_dist.items())))}")
     print(f"Flag counts         : {json.dumps(flag_reason_counts)}")
     print(f"Review HTML         : {review_html_path}")
-
-    print("\n=== FIRST 10 PARSED QUESTIONS ===")
-    for r in records[:10]:
-        print(f"\n[Q{r['question_no']} | p.{r['page']} | conf={r['confidence']:.1f}% | key={r['correct_option']} | flags={r['flags']}]")
-        print("  Stem:", r["question_ta"].replace("\n", " "))
-        for lbl in ("A", "B", "C", "D"):
-            print(f"    {lbl}) {r['options'].get(lbl, '[MISSING]').replace(chr(10), ' ')}")
 
 
 if __name__ == "__main__":
