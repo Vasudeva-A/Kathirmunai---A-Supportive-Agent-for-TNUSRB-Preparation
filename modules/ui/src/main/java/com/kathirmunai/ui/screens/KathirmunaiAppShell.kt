@@ -43,6 +43,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.kathirmunai.data.repo.QuestionBankStats
 import com.kathirmunai.ui.R
 import com.kathirmunai.ui.components.KathirmunaiIcons
 import com.kathirmunai.ui.components.KathirmunaiLogo
@@ -56,6 +57,7 @@ fun KathirmunaiAppShell(
     currentLanguage: AppLanguage,
     onSelectLanguage: (AppLanguage) -> Unit,
     onReplayIntro: () -> Unit,
+    bankStats: QuestionBankStats = QuestionBankStats(),
     modifier: Modifier = Modifier
 ) {
     val navController = rememberNavController()
@@ -129,16 +131,24 @@ fun KathirmunaiAppShell(
                 PhasePlaceholderScreen(
                     icon = KathirmunaiIcons.Practice,
                     title = stringResource(id = R.string.practice_title),
-                    description = stringResource(id = R.string.practice_desc),
-                    badge = stringResource(id = R.string.badge_phase_2)
+                    description = if (bankStats.verifiedCount == 0) {
+                        stringResource(id = R.string.bank_empty_practice_desc)
+                    } else {
+                        stringResource(id = R.string.bank_verified_count, bankStats.verifiedCount)
+                    },
+                    badge = stringResource(id = R.string.bank_empty_badge)
                 )
             }
             composable(KathirmunaiDestination.MOCK_TESTS.route) {
                 PhasePlaceholderScreen(
                     icon = KathirmunaiIcons.MockTests,
                     title = stringResource(id = R.string.mock_tests_title),
-                    description = stringResource(id = R.string.mock_tests_desc),
-                    badge = stringResource(id = R.string.badge_phase_2)
+                    description = if (bankStats.verifiedCount == 0) {
+                        stringResource(id = R.string.bank_empty_mock_desc)
+                    } else {
+                        stringResource(id = R.string.bank_verified_count, bankStats.verifiedCount)
+                    },
+                    badge = stringResource(id = R.string.bank_empty_badge)
                 )
             }
             composable(KathirmunaiDestination.AI_TUTOR.route) {
@@ -153,7 +163,8 @@ fun KathirmunaiAppShell(
                 SettingsScreen(
                     currentLanguage = currentLanguage,
                     onSelectLanguage = onSelectLanguage,
-                    onReplayIntro = onReplayIntro
+                    onReplayIntro = onReplayIntro,
+                    bankStats = bankStats
                 )
             }
         }
@@ -426,7 +437,8 @@ private fun PhasePlaceholderScreen(
 private fun SettingsScreen(
     currentLanguage: AppLanguage,
     onSelectLanguage: (AppLanguage) -> Unit,
-    onReplayIntro: () -> Unit
+    onReplayIntro: () -> Unit,
+    bankStats: QuestionBankStats
 ) {
     Column(
         modifier = Modifier
@@ -534,6 +546,46 @@ private fun SettingsScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(KathirmunaiSpacing.lg))
+
+        // Encrypted Question Bank status card
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.medium,
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+        ) {
+            Column(modifier = Modifier.padding(KathirmunaiSpacing.lg)) {
+                Text(
+                    text = stringResource(id = R.string.bank_status_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = stringResource(id = R.string.bank_status_subtitle),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(KathirmunaiSpacing.sm))
+                Text(
+                    text = stringResource(id = R.string.bank_packs_count, bankStats.importedPacks),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = stringResource(id = R.string.bank_verified_count, bankStats.verifiedCount),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = stringResource(id = R.string.bank_review_count, bankStats.needsReviewCount),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
 

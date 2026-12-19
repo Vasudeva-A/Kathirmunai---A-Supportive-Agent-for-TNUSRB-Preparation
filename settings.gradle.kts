@@ -21,5 +21,8 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Kathirmunai"
-include(":app", ":ui")
+include(":app", ":ui", ":security", ":data", ":exam")
 project(":ui").projectDir = file("modules/ui")
+project(":security").projectDir = file("modules/security")
+project(":data").projectDir = file("modules/data")
+project(":exam").projectDir = file("modules/exam")

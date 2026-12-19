@@ -49,5 +49,18 @@
     <string name="settings_replay_intro_desc">Watch the 5.5-second dawn emblem reveal again.</string>
     <string name="settings_privacy_title">Privacy &amp; Offline Guarantee</string>
     <string name="settings_privacy_body">No internet permission. No ads. No analytics or telemetry. Only your language choice and intro state are stored locally on this device.</string>
-    <string name="settings_version_label">Version 0.2.0 (Phase 1)</string>
+    <string name="settings_version_label">Version 0.3.0 (Phase 2A)</string>
+
+    <!-- Phase 2A: Encrypted Question Bank & Attribution -->
+    <string name="bank_status_title">Encrypted Question Bank</string>
+    <string name="bank_status_subtitle">AES-256 SQLCipher • Android Keystore key</string>
+    <string name="bank_verified_count">Verified (active): %1$d</string>
+    <string name="bank_review_count">Held for review: %1$d</string>
+    <string name="bank_packs_count">Imported packs: %1$d</string>
+    <string name="bank_empty_badge">Phase 2B Content Pending</string>
+    <string name="bank_empty_practice_desc">No verified TNUSRB SI questions are imported yet. Official 2021–2025 papers will be ingested and reviewed in Phase 2B before appearing here.</string>
+    <string name="bank_empty_mock_desc">Timed mock tests activate automatically once verified official TNUSRB SI question packs are imported in Phase 2B.</string>
+    <string name="question_source_format">Source: TNUSRB • %1$d • %2$s • Series %3$s • Q%4$d</string>
+    <string name="explanation_source_official">Official answer key</string>
+    <string name="explanation_source_ai">AI-generated (unverified)</string>
 </resources>

@@ -49,5 +49,18 @@
     <string name="settings_replay_intro_desc">5.5 வினாடி விடியல் சின்ன அறிமுகத்தை மீண்டும் பார்க்கலாம்.</string>
     <string name="settings_privacy_title">தனியுரிமை &amp; இணையமில்லா உறுதி</string>
     <string name="settings_privacy_body">இணைய அனுமதி இல்லை. விளம்பரங்கள் இல்லை. கண்காணிப்பு அல்லது தரவு சேகரிப்பு இல்லை. உங்கள் மொழித் தேர்வும் அறிமுக நிலையும் மட்டுமே சாதனத்தில் சேமிக்கப்படுகின்றன.</string>
-    <string name="settings_version_label">பதிப்பு 0.2.0 (கட்டம் 1)</string>
+    <string name="settings_version_label">பதிப்பு 0.3.0 (கட்டம் 2A)</string>
+
+    <!-- Phase 2A: Encrypted Question Bank & Attribution -->
+    <string name="bank_status_title">மறைகுறியாக்கப்பட்ட வினாத்தொகுப்பு</string>
+    <string name="bank_status_subtitle">AES-256 SQLCipher • Android Keystore திறவுகோல்</string>
+    <string name="bank_verified_count">சரிபார்க்கப்பட்டவை (பயன்பாட்டில்): %1$d</string>
+    <string name="bank_review_count">ஆய்வில் உள்ளவை (மறைக்கப்பட்டது): %1$d</string>
+    <string name="bank_packs_count">இறக்குமதி செய்யப்பட்ட தொகுப்புகள்: %1$d</string>
+    <string name="bank_empty_badge">கட்டம் 2B உள்ளடக்கம் நிலுவையில்</string>
+    <string name="bank_empty_practice_desc">சரிபார்க்கப்பட்ட TNUSRB SI வினாக்கள் இன்னும் இறக்குமதி செய்யப்படவில்லை. 2021–2025 அதிகாரப்பூர்வ வினாத்தாள்கள் கட்டம் 2B-இல் சரிபார்க்கப்பட்ட பிறகு இங்கே தோன்றும்.</string>
+    <string name="bank_empty_mock_desc">கட்டம் 2B-இல் சரிபார்க்கப்பட்ட அதிகாரப்பூர்வ TNUSRB SI வினாத்தொகுப்புகள் இறக்குமதி செய்யப்பட்டவுடன் மாதிரித் தேர்வுகள் செயல்படும்.</string>
+    <string name="question_source_format">மூலம்: TNUSRB • %1$d • %2$s • தொடர் %3$s • வினா %4$d</string>
+    <string name="explanation_source_official">அதிகாரப்பூர்வ விடைக்குறிப்பு</string>
+    <string name="explanation_source_ai">AI உருவாக்கியது (சரிபார்க்கப்படாதது)</string>
 </resources>

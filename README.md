@@ -14,9 +14,10 @@ An **offline-first, privacy-first Tamil & English AI study assistant** for Tamil
 
 | Phase | Scope | Status |
 |---|---|---|
-| **Phase 0** | Portable isolated toolchain (`cmdline-tools 19.0`, JDK 17, Gradle 8.13, SDK API 36), `.gitignore`, env scripts, `scripts/report-space`, README, module scaffold, blank APK, initial Git push | **Complete** |
-| **Phase 1** | Branding (Variant A "Nib of Dawn"), small-size & safe-zone icons, Android 13 monochrome icon, 5.5s pure Compose Canvas intro, `:ui` module, Noto variable fonts, bilingual Tamil/English switcher (`AppCompatDelegate.setApplicationLocales`), bottom-nav shell, unit tests | **Complete** |
-| **Phase 2** | Encrypted offline storage (`modules/data`), TNUSRB SI syllabus, exam notifications, how-to-crack guidance, previous-year question bank (PYQs), practice & timed mock test engine, analytics & daily study agent (`modules/exam`) | Pending approval |
+| **Phase 0** | Portable isolated toolchain (`cmdline-tools 19.0`, JDK 17, Gradle 8.13, SDK API 36), `.gitignore`, env scripts, `scripts/report-space`, README, scaffold, blank APK, initial Git push | **Complete** |
+| **Phase 1** | Branding (Variant A "Nib of Dawn"), small-size & safe-zone icons, Android 13 monochrome icon, 5.5s pure Compose Canvas intro, `:ui` module, Noto variable fonts, bilingual Tamil/English switcher, bottom-nav shell, unit tests | **Complete** |
+| **Phase 2A** | `:security` (Android Keystore AES-256-GCM + SHA-256 verifier), `:data` (Room + SQLCipher `4.12.0`, canonical JSON schema, verified pack importer), `:exam` (mock test engine, evaluation, weak-area analyzer, daily planner), UI status & attribution wiring | **Complete** |
+| **Phase 2B** | Official TNUSRB 2021–2025 SI PYQ ingestion pipeline (`tools/pyq-ingest/`), PDF download & review report, pack build & import into encrypted DB | Pending approval (PDF list next) |
 | **Phase 3** | On-device AI chatbot, offline PDF RAG Q&A with citations, model manager (`modules/ai`) | Planned |
 | **Phase 4** | Offline Tamil/English voice chat — STT & TTS (`modules/voice`) | Planned |
 | **Phase 5** | Optional offline image generation (RAM/storage-gated), full hardening & release packaging | Planned |
@@ -29,61 +30,71 @@ An **offline-first, privacy-first Tamil & English AI study assistant** for Tamil
 kathirmunai/
 ├── .tools/                  # Portable JDK 17, Android SDK (cmdline-tools 19.0), Gradle 8.13 (gitignored)
 ├── .cache/                  # Gradle, Android, pip, npm, temp caches (gitignored)
+├── data/raw/                # Downloaded official PDFs (gitignored — Phase 2B)
 ├── models/                  # Future offline AI models (gitignored; .gitkeep tracked)
 ├── assets/brand/            # Brand logo SVGs (Variant A & B), comparison & small-size safe-zone PNGs
 ├── scripts/
 │   ├── report-space.ps1     # Regenerates disk space breakdown (Windows PowerShell)
 │   └── report-space.sh      # Regenerates disk space breakdown (POSIX / Bash)
-├── env.ps1                  # Session-only environment variables (Windows PowerShell)
-├── env.sh                   # Session-only environment variables (POSIX / Bash)
+├── env.ps1 / env.sh         # Session-only environment setup scripts
 ├── app/                     # Android app entry point (MainActivity, adaptive + monochrome icons)
 ├── gradle/
 │   ├── libs.versions.toml   # Pinned dependency version catalog
 │   └── wrapper/             # Gradle 8.13 wrapper (SHA-256 pinned)
 └── modules/
-    ├── ui/                  # Active Gradle module (:ui) — theme, fonts, intro, bilingual UI, nav shell
-    ├── data/                # Scaffolded — encrypted offline DB, content packs, repositories
-    ├── exam/                # Scaffolded — PYQ practice, mock tests, evaluation, study agent
+    ├── ui/                  # Active (:ui) — theme, fonts, intro, bilingual UI, nav shell
+    ├── security/            # Active (:security) — Keystore AES-256-GCM key manager & SHA-256 verifier
+    ├── data/                # Active (:data) — Room + SQLCipher DB, canonical JSON schema, pack importer
+    ├── exam/                # Active (:exam) — verified-only mock engine, evaluator, weak-area & planner
     ├── ai/                  # Scaffolded — on-device LLM, PDF RAG, vector search, model manager
-    ├── voice/               # Scaffolded — offline STT/TTS and voice chat bridge
-    └── security/            # Scaffolded — Keystore, encryption, SHA-256 integrity checks, app lock
+    └── voice/               # Scaffolded — offline STT/TTS and voice chat bridge
 ```
 
 ---
 
 ## Completed Work
 
-### Phase 0 — Environment Setup & Tooling Fix
-- Created strict `.gitignore`, session-only [`env.ps1`](env.ps1) / [`env.sh`](env.sh), [`scripts/report-space.ps1`](scripts/report-space.ps1) / [`scripts/report-space.sh`](scripts/report-space.sh), and scaffolded all 6 module folders.
-- Downloaded, verified checksums, extracted into `.tools/`, and deleted all temporary download archives (zero system `PATH`, registry, or `%USERPROFILE%` modifications).
-- Replaced `cmdline-tools 24.0` (whose delegated Android CLI bundle was blocked by Windows Application Control) completely with classic pure-Java **`cmdline-tools 19.0`** (`commandlinetools-win-13114758_latest.zip`).
-- Verified `sdkmanager --version` → `19.0`, accepted all 8 SDK licenses **inside** `.tools/android-sdk/licenses/`, and confirmed installed packages via `sdkmanager --list_installed`.
-- Initialized Git with repo-local config only (no `--global`, no secrets/tokens in files or remote URL) and pushed to GitHub.
+### Phase 0 & Phase 1
+- Portable isolated toolchain installed in `.tools/` (JDK 17, `cmdline-tools 19.0` with all 8 licenses accepted locally, Gradle 8.13, `platform-tools 37.0.4`, `platforms;android-36`, `build-tools;36.0.0`).
+- Variant A ("Nib of Dawn") branding, simplified 4-ray bold launcher & Android 13 monochrome icons inside 66dp safe zone, 5.5s pure Compose Canvas intro (tap-to-skip after 1s, reduced-motion support), Noto variable fonts, bilingual Tamil/English switcher (`AppCompatDelegate.setApplicationLocales`), and bottom-nav home shell.
 
-### Phase 1 — Branding, Logo, Intro Animation & Bilingual UI
-- **Brand Identity & Logo (Variant A — "Nib of Dawn"):**
-  - Palette: Deep Navy `#0D2B45`, Dawn Gold `#F4B942`, Off-White `#F7F9FC`, Slate `#334155` with Light & Dark Material 3 color schemes.
-  - Created SVG previews for Variant A & Variant B in `assets/brand/`, plus small-size legibility check at `48dp`, `32dp`, and `24dp` (light + dark + Android 13 monochrome) and adaptive icon safe-zone mask verification (`circle`, `squircle`, `teardrop`).
-  - Built a **simplified 4-ray bold** launcher & Android 13 monochrome adaptive icon strictly inside the 66dp safe circle (max corner radius ~28.7dp ≤ 33dp), keeping the **full-detail 6-ray** emblem for the intro animation and lockups.
-- **`:ui` Gradle Module (`modules/ui`):**
-  - Material 3 theme (`KathirmunaiTheme`), spacing/shape tokens, and bundled Google Fonts variable typography (`NotoSansTamil` + `NotoSans` with `FontVariation.weight` 400–700).
-  - Reusable pure Compose Canvas logo (`KathirmunaiLogo`) and lightweight inline vector icons (`KathirmunaiIcons` — zero icon libraries).
-  - **5.5-second intro animation** (`KathirmunaiIntroScreen`): dark navy dawn glow → rising sun & sweeping 6 rays → nib + open book form Variant A → `"கதிர்முனை"` wordmark reveal → `"வெற்றிக்கான முதல் கதிர்."` tagline fade-in → smooth fade into shell. Tap-to-skip enabled after 1.0s; respects system "Remove animations" (`ANIMATOR_DURATION_SCALE == 0f`) with a short static display.
-  - **Bilingual Tamil/English switcher** using `AppCompatDelegate.setApplicationLocales(...)` + `android:localeConfig`, complete `res/values/strings.xml` and `res/values-ta/strings.xml` (no hardcoded UI text).
-  - **Bottom-nav home shell** (`Home`, `Practice`, `Mock Tests`, `AI Tutor`, `Settings`) with clear "Coming in Phase X" placeholders (no fake data), quick language pill, **Replay Intro** button, and privacy guarantee card.
-  - App-private `SharedPreferences` (`kathirmunai_prefs`, `MODE_PRIVATE`) stores only `selected_language` and `intro_seen`.
+### Phase 2A — `:security`, `:data`, `:exam` & Pack Importer
+- **`:security`:**
+  - `KeystoreKeyManager`: hardware-backed (when available) Android Keystore AES-256-GCM master key.
+  - `DatabasePassphraseProvider`: generates a random 32-byte DB passphrase via `SecureRandom`, encrypts it with Keystore AES-256-GCM, stores only IV + ciphertext in app-private storage (zero hardcoded keys).
+  - `HashVerifier`: pure Kotlin SHA-256 hex digest + constant-time verification for packs and PDFs.
+- **`:data`:**
+  - Canonical `kotlinx.serialization` schema (`QuestionRecord`, `QuestionPackManifest`, `QuestionOptions`, `LocalizedText`) matching the exact Phase 2B contract: `id`, `exam`, `year`, `paper`, `subject`, `topic`, `booklet_series`, `question_no`, `question_ta`, `question_en`, `options (A-D, ta/en)`, `correct_option`, `explanation`, `explanation_source`, `source_url`, `source_pdf_sha256`, `review_status`.
+  - `QuestionPackImporter`: enforces strict manifest SHA-256 verification before parsing, validates every field, flags duplicate IDs and invalid records, never modifies question text/answers, and imports verbatim into Room.
+  - Encrypted `KathirmunaiDatabase` (Room `2.7.2` + SQLCipher `4.12.0`, `exportSchema = true`) — all practice & mock queries enforce **`WHERE review_status = 'verified'`**.
+  - Tables: `questions`, `syllabus_topics`, `mock_attempts`, `mock_answers`, `bookmarks`, `imported_packs`.
+- **`:exam`:**
+  - `MockTestEngine` (verified-only pool filtering, pause/resume, countdown timer with auto-submit, mark-for-review, scoring & subject breakdown).
+  - `WeakAreaAnalyzer` & deterministic offline `DailyStudyPlanner`.
+- **`:ui` & `:app` wiring:**
+  - Initializes encrypted SQLCipher DB off the main thread in `MainActivity`.
+  - **Settings** shows live encrypted DB status (`imported packs`, `verified`, `held for review`).
+  - **Practice** & **Mock Tests** show honest empty states until verified official packs are imported in Phase 2B (no fake questions!).
+  - Bilingual source-attribution strings ready (`TNUSRB • Year • Paper • Series • Q#`, `Official answer key` / `AI-generated (unverified)`).
 - **Verification:**
-  - Unit tests (`:ui:testDebugUnitTest`): **6/6 passed** (`AppLanguageTest`).
-  - Debug APK built: `app/build/outputs/apk/debug/app-debug.apk` (**13.73 MB** / `14,392,264` bytes, `versionName 0.2.0`).
-  - `aapt2` manifest verified: `minSdkVersion='26'`, `targetSdkVersion='36'`, `allowBackup=false`, `usesCleartextTraffic=false`, `localeConfig` + `AppLocalesMetadataHolderService` (`autoStoreLocales=true`), **zero** runtime/network permissions (only AndroidX internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`).
+  - Unit tests: **15/15 passed** (`HashVerifierTest`: 2/2, `QuestionPackImporterTest`: 3/3, `ExamEnginesTest`: 4/4, `AppLanguageTest`: 6/6).
+  - Debug APK: `app/build/outputs/apk/debug/app-debug.apk` (**36.74 MB** / `38,526,793` bytes, `versionName 0.3.0`; includes all 4 ABIs of `libsqlcipher.so` — ABI splits/release shrinking will reduce phone install size).
+  - `aapt2` manifest verified: `minSdkVersion='26'`, `targetSdkVersion='36'`, `allowBackup=false`, `usesCleartextTraffic=false`, `localeConfig` + `AppLocalesMetadataHolderService`, **zero** runtime/network permissions (only AndroidX internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`).
 
 ---
 
 ## Pending Work
 
-- **Phase 2 (awaiting approval):** Encrypted local storage (`modules/data` — Room + SQLCipher + Keystore passphrase management in `modules/security`), TNUSRB SI syllabus, exam notifications, how-to-crack guide, previous-year question bank (PYQs), practice drills, timed mock test engine, evaluation analytics, and daily offline study planner (`modules/exam`).
-- **Phases 3–5:** On-device AI chatbot & offline PDF RAG (`modules/ai`), offline Tamil/English voice chat (`modules/voice`), optional offline image generation & final release hardening.
-- **Physical device check (optional):** Install `app-debug.apk` on an Android phone (API 26+) via `adb` to visually verify Tamil variable-font rendering, launcher icon masks, and 5.5s intro smoothness at 60fps.
+- **Phase 2B (awaiting PDF list approval):** Python ingestion pipeline (`tools/pyq-ingest/`) to fetch official TNUSRB SI 2021–2025 question papers & answer keys from `tnusrb.tn.gov.in`, parse/OCR (if scanned), validate series consistency, generate HTML/CSV review report for manual verification, and build `data/packs/tnusrb-si-2021-2025.json`.
+- **Phase 2 UI follow-up:** Full interactive Practice drill screen, timed Mock Test palette UI, and syllabus checklist screen once verified questions are imported.
+- **Phases 3–5:** On-device AI chatbot & PDF RAG (`modules/ai`), offline Tamil/English voice chat (`modules/voice`), optional offline image generation & release packaging.
+
+---
+
+## Sources
+
+- Official exam authority: **Tamil Nadu Uniformed Services Recruitment Board (TNUSRB)** — `https://www.tnusrb.tn.gov.in/`
+- *(Official 2021–2025 question paper and answer key PDF URLs and SHA-256 checksums will be added here after approval and download in Phase 2B.)*
 
 ---
 
@@ -94,7 +105,7 @@ kathirmunai/
 | Tool / Package | Version | Source & Checksums | Location |
 |---|---|---|---|
 | Eclipse Temurin JDK (Windows x64) | `17.0.21.1+2` | Adoptium / GitHub (`SHA-256: eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87`) | `.tools/jdk-17/` |
-| Android Command-line Tools | `19.0` (`13114758`) | Google `dl.google.com` (`SHA-1: 54a582f3bf73e04253602f2d1c80bd5868aac115`, computed `SHA-256: 98b565cb657b012dae6794cefc0f66ae1efb4690c699b78a614b4a6a3505b003`) | `.tools/android-sdk/cmdline-tools/latest/` |
+| Android Command-line Tools | `19.0` (`13114758`) | Google `dl.google.com` (`SHA-1: 54a582f3bf73e04253602f2d1c80bd5868aac115`, `SHA-256: 98b565cb657b012dae6794cefc0f66ae1efb4690c699b78a614b4a6a3505b003`) | `.tools/android-sdk/cmdline-tools/latest/` |
 | Gradle | `8.13` (`bin`) | `services.gradle.org` (`SHA-256: 20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78`) | `.tools/gradle-8.13/` |
 | Android SDK `platform-tools` (`adb`) | `37.0.4` (`17106620`) | Google `repository2-3.xml` (`SHA-1: 1f41bf0a29e264e62226a9800c7e5b7c0f2b39e8`) | `.tools/android-sdk/platform-tools/` |
 | Android SDK `platforms;android-36` | API `36`, rev `2` | Google `repository2-3.xml` (`SHA-1: 2c1a80dd4d9f7d0e6dd336ec603d9b5c55a6f576`) | `.tools/android-sdk/platforms/android-36/` |
@@ -102,23 +113,32 @@ kathirmunai/
 
 ### Bundled Variable Fonts (`modules/ui/src/main/res/font/`)
 
-| Font File | Source | Size | SHA-256 |
-|---|---|---:|---|
-| `noto_sans_tamil.ttf` (`NotoSansTamil[wdth,wght].ttf`) | Official Google Fonts GitHub (`ofl/notosanstamil`) | `332.7 KB` (`340,668 B`) | `aa3a9b321f4b0bb2c40203ffbde9af89713227866e0e13f76e5b9eeea727cf88` |
-| `noto_sans.ttf` (`NotoSans[wdth,wght].ttf`) | Official Google Fonts GitHub (`ofl/notosans`) | `2.00 MB` (`2,049,096 B`) | `bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d` |
+| Font File | Size | SHA-256 |
+|---|---:|---|
+| `noto_sans_tamil.ttf` (`NotoSansTamil[wdth,wght].ttf`) | `332.7 KB` | `aa3a9b321f4b0bb2c40203ffbde9af89713227866e0e13f76e5b9eeea727cf88` |
+| `noto_sans.ttf` (`NotoSans[wdth,wght].ttf`) | `2.00 MB` | `bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d` |
 
 ### Pinned App Build Dependencies (`gradle/libs.versions.toml`)
 
-| Dependency / Plugin | Pinned Version | Scope |
-|---|---|---|
-| Android Gradle Plugin (`application` & `library`) | `8.11.0` | Build plugin |
-| Kotlin & Compose Compiler Plugin | `2.1.21` | Build plugin |
-| `androidx.core:core-ktx` | `1.16.0` | `:app`, `:ui` |
-| `androidx.appcompat:appcompat` | `1.7.1` | `:app`, `:ui` (per-app locale API 26–32) |
-| `androidx.activity:activity-compose` | `1.10.1` | `:app` |
-| `androidx.compose:compose-bom` | `2025.12.00` | `:app`, `:ui` (`ui`, `ui-graphics`, `material3`, `ui-tooling`) |
-| `androidx.navigation:navigation-compose` | `2.8.9` | `:ui` |
-| `junit:junit` | `4.13.2` | `testImplementation` only (not in APK) |
+| Dependency / Plugin | Version | Artifact Size | Checksum |
+|---|---|---:|---|
+| Android Gradle Plugin (`application` & `library`) | `8.11.0` | — | — |
+| Kotlin & Compose / Serialization Plugins | `2.1.21` | `5.9 KB` (`kotlin-serialization`) | `SHA-1: 3a068b76e2f22aa983fe132d0adc44d3c5f29f7b` |
+| `com.google.devtools.ksp` | `2.1.21-2.0.2` | `226.8 KB` | `SHA-256: 61b64ddc6e5bd35647b58c10fa442b093fc0d82d1102b9e90730e733ff06e735` |
+| `androidx.core:core-ktx` | `1.16.0` | — | — |
+| `androidx.appcompat:appcompat` | `1.7.1` | `1.10 MB` | — |
+| `androidx.activity:activity-compose` | `1.10.1` | — | — |
+| `androidx.compose:compose-bom` | `2025.12.00` | — | — |
+| `androidx.navigation:navigation-compose` | `2.8.9` | `1.17 MB` | — |
+| `androidx.room:room-runtime` (Android AAR) | `2.7.2` | `581.4 KB` | `SHA-256: 1382348cc0b63869b1019f35bfc75c7d86e8b3991d87be96e1a245e42314910c` |
+| `androidx.room:room-ktx` | `2.7.2` | `5.9 KB` | `SHA-256: 721e00a36367d9e6e43f86de1ce5bfa43043ab7091170e44100a239d0ebda4ab` |
+| `androidx.room:room-compiler` (KSP) | `2.7.2` | `1.59 MB` | `SHA-256: e8c78da146d5576f04ccf56ef21491bf8197f43905d5d25e0770649a1df36195` |
+| `net.zetetic:sqlcipher-android` | `4.12.0` | `10.18 MB` | `SHA-256: ea42d3a4b0018da795e637b869d06d0b91f1a9151ba74a192903517c4f443dac` |
+| `androidx.sqlite:sqlite-ktx` | `2.5.2` | `7.1 KB` | `SHA-256: e87c4c30fd8ad23d52e9719e44d77006d6f4f646a2f15431cb59a06f3fbc2c83` |
+| `org.jetbrains.kotlinx:kotlinx-serialization-json-jvm` | `1.8.1` | `270.5 KB` | `SHA-256: 8769e5647557e3700919c32d508f5c5dad53c5d8234cd10846354fbcff14aa24` |
+| `junit:junit` (`testImplementation` only) | `4.13.2` | `375.6 KB` | — |
+
+*(Note: `sqlcipher-android 4.12.0` was selected instead of `4.22.0` because `4.22.0` depends on Kotlin `2.2.10` / `androidx.sqlite 2.7.0`, whereas `4.12.0` aligns cleanly with Kotlin `2.1.21` and Room `2.7.2`.)*
 
 ---
 
@@ -127,16 +147,16 @@ kathirmunai/
 | Folder | Size |
 |---|---:|
 | `.tools/` (portable JDK, Android SDK, Gradle) | 859.96 MB |
-| `.cache/` (Gradle, Android, tool caches) | 1.19 GB |
+| `.cache/` (Gradle, Android, tool caches) | 1.57 GB |
 | `models/` (offline AI models) | 63 B |
-| `build/` (all project build outputs) | 87.15 MB |
-| `.git/` (repository metadata) | 92.58 KB |
-| Source, scripts & docs | 4.69 MB |
-| **Total project folder** | **2.12 GB** |
+| `build/` (all project build outputs) | 165.47 MB |
+| `.git/` (repository metadata) | 1.77 MB |
+| Source, scripts & docs | 6.20 MB |
+| **Total project folder** | **2.58 GB** |
 
-_Generated on 2026-12-19 11:12:19 +05:30 by `scripts/report-space.ps1`._
+_Generated on 2026-12-19 11:22:03 +05:30 by `scripts/report-space.ps1`._
 
-To regenerate this report at any time:
+To regenerate at any time:
 - **Windows PowerShell:** `.\scripts\report-space.ps1 -Markdown`
 - **POSIX / Git Bash:** `./scripts/report-space.sh --markdown`
 
@@ -144,37 +164,22 @@ To regenerate this report at any time:
 
 ## How to Set Up the Environment from Scratch
 
-Everything stays inside the cloned project folder — nothing is installed system-wide.
-
-1. **Clone the repository:**
-   ```powershell
-   git clone https://github.com/Vasudeva-A/Kathirmunai---A-Supportive-Agent-for-TNUSRB-Preparation.git kathirmunai
-   cd kathirmunai
-   ```
-2. **Load the session-only environment** (run in every new terminal):
+1. Clone the repo and load session-only env:
    - Windows PowerShell: `. .\env.ps1`
-   - Git Bash / Linux / macOS: `source ./env.sh`
-3. **Download & verify portable tools** (official HTTPS sources, verify checksums before extracting, delete temp zips):
-   - **JDK 17** (Eclipse Temurin zip) → `.tools/jdk-17/`
-   - **Android SDK Command-line Tools `19.0`** (`commandlinetools-win-13114758_latest.zip`) → `.tools/android-sdk/cmdline-tools/latest/`
-   - **Gradle 8.13 bin zip** → `.tools/gradle-8.13/`
-   - Run `sdkmanager --licenses` (stores licenses in `.tools/android-sdk/licenses/`) and install `platform-tools`, `platforms;android-36`, `build-tools;36.0.0`.
-4. **Create gitignored `local.properties`** pointing to the portable SDK:
-   ```properties
-   sdk.dir=<ABSOLUTE_PATH_TO_PROJECT>\\.tools\\android-sdk
-   ```
-5. **Run unit tests & build the debug APK:**
+   - POSIX / Bash: `source ./env.sh`
+2. Place portable JDK 17 (`.tools/jdk-17/`), `cmdline-tools 19.0` (`.tools/android-sdk/cmdline-tools/latest/`), Gradle 8.13 (`.tools/gradle-8.13/`), accept licenses inside `.tools/android-sdk/licenses/`, install `platform-tools`, `platforms;android-36`, `build-tools;36.0.0`.
+3. Create gitignored `local.properties` with `sdk.dir=<ABS_PATH>\\.tools\\android-sdk`.
+4. Run all tests and build APK:
    ```powershell
-   gradle :ui:testDebugUnitTest :app:assembleDebug --no-daemon
+   gradle :security:testDebugUnitTest :data:testDebugUnitTest :exam:testDebugUnitTest :ui:testDebugUnitTest :app:assembleDebug --no-daemon
    ```
-   Output APK: `app\build\outputs\apk\debug\app-debug.apk`.
 
 ---
 
 ## Standing Engineering & Security Rules
 
-1. Nothing is ever installed outside the project directory; every new download (library, model, tool) requires prior approval with name, version, size, and target folder.
+1. Nothing is ever installed outside the project directory; every new download requires prior approval with name, version, size, and target folder.
 2. Zero secrets, tokens, keystores, or credentials in Git, scripts, or remote URLs.
-3. Minimal Android permissions, zero ads, zero analytics/telemetry, `usesCleartextTraffic="false"`, `allowBackup="false"`, and encrypted local storage for user data.
+3. Minimal Android permissions, zero ads, zero telemetry, `usesCleartextTraffic="false"`, `allowBackup="false"`, and AES-256 SQLCipher encryption backed by Android Keystore.
 4. All dependencies checked and explicitly pinned.
-5. After every phase: update this `README.md` (completed, pending, installed packages, disk usage via `scripts/report-space`), commit, and push.
+5. After every phase: update `README.md`, run `scripts/report-space`, commit, and push.
