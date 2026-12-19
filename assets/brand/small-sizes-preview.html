@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Variant A Small-Size &amp; Safe-Zone Verification</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px;
+    background: #E8EEF5;
+    font-family: "Segoe UI", "Nirmala UI", sans-serif;
+    color: #0D2B45;
+  }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  p.sub { margin: 0 0 24px; font-size: 13px; color: #475569; }
+  .card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(13,43,69,0.08);
+  }
+  .card h2 { margin: 0 0 14px; font-size: 16px; border-bottom: 1px solid #E2E8F0; padding-bottom: 8px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .panel {
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+  }
+  .panel.light { background: #F7F9FC; border: 1px solid #CBD5E1; color: #0D2B45; }
+  .panel.dark  { background: #0D2B45; color: #F7F9FC; }
+  .panel.mono-light { background: #DCE6F2; color: #0D2B45; }
+  .panel.mono-dark  { background: #1E293B; color: #F7F9FC; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; }
+  .badge-lbl { font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+  .safe-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+    padding: 12px 0;
+  }
+  .adaptive-box {
+    position: relative;
+    width: 144px;
+    height: 144px;
+    background: #0D2B45;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .adaptive-box.full { border-radius: 6px; outline: 1px dashed #64748B; }
+  .adaptive-box.circle { border-radius: 50%; }
+  .adaptive-box.squircle { border-radius: 30%; }
+  .adaptive-box.teardrop { border-radius: 50% 50% 50% 8%; }
+  .safe-ring {
+    position: absolute;
+    width: 88px; height: 88px; /* 66/108 * 144 = 88px */
+    border-radius: 50%;
+    border: 2px dashed #38BDF8;
+    pointer-events: none;
+  }
+  .fg-art {
+    width: 92px; height: 92px; /* matches scale=0.135 on 108dp canvas -> 69.1/108 * 144 */
+  }
+  .note { font-size: 12px; color: #475569; margin-top: 10px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <h1>Variant A (&ldquo;Nib of Dawn&rdquo;) — Small-Size Legibility &amp; Safe-Zone Check</h1>
+  <p class="sub">Full-detail 6-ray edition (intro/splash) vs. Simplified 4-ray bold edition (launcher icon &amp; Android 13 monochrome)</p>
+
+  <div class="card">
+    <h2>1. Full-Detail 6-Ray vs Simplified 4-Ray (48dp, 32dp, 24dp)</h2>
+    <div class="grid">
+      <div>
+        <div class="badge-lbl">Full-Detail 6-Ray (Light bg — dark ink icon badge)</div>
+        <div class="panel light">
+          <div class="item"><img src="variant-a-icon.svg" width="48" height="48"><span>48dp</span></div>
+          <div class="item"><img src="variant-a-icon.svg" width="32" height="32"><span>32dp</span></div>
+          <div class="item"><img src="variant-a-icon.svg" width="24" height="24"><span>24dp</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="badge-lbl">Simplified 4-Ray (Light bg — recommended launcher)</div>
+        <div class="panel light">
+          <div class="item"><img src="variant-a-icon-small.svg" width="48" height="48"><span>48dp</span></div>
+          <div class="item"><img src="variant-a-icon-small.svg" width="32" height="32"><span>32dp</span></div>
+          <div class="item"><img src="variant-a-icon-small.svg" width="24" height="24"><span>24dp</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="badge-lbl">Full-Detail 6-Ray (Dark bg)</div>
+        <div class="panel dark">
+          <div class="item"><img src="variant-a-icon.svg" width="48" height="48"><span>48dp</span></div>
+          <div class="item"><img src="variant-a-icon.svg" width="32" height="32"><span>32dp</span></div>
+          <div class="item"><img src="variant-a-icon.svg" width="24" height="24"><span>24dp</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="badge-lbl">Simplified 4-Ray (Dark bg — recommended launcher)</div>
+        <div class="panel dark">
+          <div class="item"><img src="variant-a-icon-small.svg" width="48" height="48"><span>48dp</span></div>
+          <div class="item"><img src="variant-a-icon-small.svg" width="32" height="32"><span>32dp</span></div>
+          <div class="item"><img src="variant-a-icon-small.svg" width="24" height="24"><span>24dp</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Android 13 Monochrome Themed Icon (48dp, 32dp, 24dp)</h2>
+    <div class="grid">
+      <div>
+        <div class="badge-lbl">Original 6-Ray Monochrome (Light themed)</div>
+        <div class="panel mono-light">
+          <div class="item"><img src="variant-a-monochrome.svg" width="48" height="48"><span>48dp</span></div>
+          <div class="item"><img src="variant-a-monochrome.svg" width="32" height="32"><span>32dp</span></div>
+          <div class="item"><img src="variant-a-monochrome.svg" width="24" height="24"><span>24dp</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="badge-lbl">Simplified 4-Ray Monochrome (Light themed — sharper)</div>
+        <div class="panel mono-light">
+          <div class="item"><img src="variant-a-monochrome-small.svg" width="48" height="48"><span>48dp</span></div>
+          <div class="item"><img src="variant-a-monochrome-small.svg" width="32" height="32"><span>32dp</span></div>
+          <div class="item"><img src="variant-a-monochrome-small.svg" width="24" height="24"><span>24dp</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="badge-lbl">Simplified 4-Ray Monochrome (Dark themed)</div>
+        <div class="panel mono-dark">
+          <div class="item"><img src="variant-a-monochrome-small.svg" width="48" height="48" style="filter: invert(1);"><span>48dp</span></div>
+          <div class="item"><img src="variant-a-monochrome-small.svg" width="32" height="32" style="filter: invert(1);"><span>32dp</span></div>
+          <div class="item"><img src="variant-a-monochrome-small.svg" width="24" height="24" style="filter: invert(1);"><span>24dp</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="badge-lbl">Note</div>
+        <div class="panel light" style="font-size:12px; color:#334155; padding:14px 16px;">
+          Simplified 4-ray version keeps thicker nib slit (18px), larger breather hole (r=24), and wider spacing between rays so every shape stays distinct down to 24dp. Full 6-ray version is used in the 5.5s intro animation and brand lockups.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Adaptive Icon Safe-Zone Verification (108dp canvas, 66dp dashed safe circle)</h2>
+    <div class="safe-grid">
+      <div class="item">
+        <div class="adaptive-box full">
+          <img class="fg-art" src="variant-a-icon-small.svg">
+          <div class="safe-ring"></div>
+        </div>
+        <span>108dp Canvas + 66dp Safe Zone</span>
+      </div>
+      <div class="item">
+        <div class="adaptive-box circle">
+          <img class="fg-art" src="variant-a-icon-small.svg">
+        </div>
+        <span>Circle Mask (Pixel)</span>
+      </div>
+      <div class="item">
+        <div class="adaptive-box squircle">
+          <img class="fg-art" src="variant-a-icon-small.svg">
+        </div>
+        <span>Squircle Mask (Samsung/OnePlus)</span>
+      </div>
+      <div class="item">
+        <div class="adaptive-box teardrop">
+          <img class="fg-art" src="variant-a-icon-small.svg">
+        </div>
+        <span>Teardrop Mask</span>
+      </div>
+    </div>
+    <p class="note">Foreground artwork is scaled to fit inside the 66dp inner circle (radius 33dp from center 54,54; actual max corner radius &approx; 28.8dp, leaving &ge; 4.2dp margin). Zero clipping under any OEM adaptive mask.</p>
+  </div>
+</body>
+</html>

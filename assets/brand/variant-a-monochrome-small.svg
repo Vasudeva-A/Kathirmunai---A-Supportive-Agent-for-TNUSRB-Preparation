@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Kathirmunai Variant A (Simplified Android 13 Monochrome Themed Icon) -->
+  <g fill="#0D2B45">
+    <!-- 4 bold rays spaced clear of nib -->
+    <polygon points="94,284 122,232 192,282 176,306"/>
+    <polygon points="154,142 196,118 214,202 188,212"/>
+    <polygon points="358,142 316,118 298,202 324,212"/>
+    <polygon points="418,284 390,232 320,282 336,306"/>
+
+    <!-- Bold nib with cutout slit & larger breather hole -->
+    <path fill-rule="evenodd" d="M256,74 L318,214 L290,322 L222,322 L194,214 Z M246,120 L266,120 L266,222 L246,222 Z M256,216 A26,26 0 1,0 255.9,216 Z"/>
+
+    <!-- Open book horizon base -->
+    <path d="M88,354 Q174,324 248,366 L248,414 Q174,372 88,402 Z"/>
+    <path d="M424,354 Q338,324 264,366 L264,414 Q338,372 424,402 Z"/>
+    <path d="M110,432 Q256,398 402,432" fill="none" stroke="#0D2B45" stroke-width="20" stroke-linecap="round"/>
+  </g>
+</svg>

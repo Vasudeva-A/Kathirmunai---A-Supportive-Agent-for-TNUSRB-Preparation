@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">கதிர்முனை</string>
-    <string name="app_greeting">Hello கதிர்முனை</string>
-    <string name="app_tagline">வெற்றிக்கான முதல் கதிர்.</string>
 </resources>

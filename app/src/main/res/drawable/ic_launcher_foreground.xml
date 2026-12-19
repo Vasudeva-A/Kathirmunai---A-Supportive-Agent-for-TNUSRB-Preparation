@@ -4,11 +4,55 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Temporary Phase 0 sun-ray placeholder icon (replaced in Phase 1 branding) -->
-    <path
-        android:fillColor="#F4B942"
-        android:pathData="M54,28 A26,26 0 1,1 53.9,28 Z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M54,36 L60,54 L54,72 L48,54 Z" />
+    <!-- Variant A ("Nib of Dawn") Simplified 4-Ray Launcher Edition, scaled strictly inside 66dp safe circle -->
+    <group
+        android:scaleX="0.118"
+        android:scaleY="0.118"
+        android:translateX="23.79"
+        android:translateY="23.79">
+        <!-- 4 bold sun rays -->
+        <path
+            android:fillColor="#F4B942"
+            android:pathData="M94,284 L122,232 L200,288 L184,312 Z" />
+        <path
+            android:fillColor="#F4B942"
+            android:pathData="M154,142 L198,118 L228,238 L202,248 Z" />
+        <path
+            android:fillColor="#F4B942"
+            android:pathData="M358,142 L314,118 L284,238 L310,248 Z" />
+        <path
+            android:fillColor="#F4B942"
+            android:pathData="M418,284 L390,232 L312,288 L328,312 Z" />
+
+        <!-- Rising sun semicircle -->
+        <path
+            android:fillColor="#F4B942"
+            android:pathData="M160,334 A96,96 0 0,1 352,334 Z" />
+
+        <!-- Bold central pen nib -->
+        <path
+            android:fillColor="#F7F9FC"
+            android:pathData="M256,74 L318,214 L290,322 L222,322 L194,214 Z" />
+        <path
+            android:pathData="M256,74 L256,226"
+            android:strokeColor="#0D2B45"
+            android:strokeWidth="18"
+            android:strokeLineCap="round" />
+        <path
+            android:fillColor="#0D2B45"
+            android:pathData="M256,218 A24,24 0 1,0 255.9,218 Z" />
+
+        <!-- Open book horizon base -->
+        <path
+            android:fillColor="#F7F9FC"
+            android:pathData="M88,354 Q174,324 248,366 L248,414 Q174,372 88,402 Z" />
+        <path
+            android:fillColor="#F7F9FC"
+            android:pathData="M424,354 Q338,324 264,366 L264,414 Q338,372 424,402 Z" />
+        <path
+            android:pathData="M110,432 Q256,398 402,432"
+            android:strokeColor="#F4B942"
+            android:strokeWidth="20"
+            android:strokeLineCap="round" />
+    </group>
 </vector>

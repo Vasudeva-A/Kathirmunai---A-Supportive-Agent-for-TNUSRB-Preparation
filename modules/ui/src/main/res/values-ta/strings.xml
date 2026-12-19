@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <string name="brand_name">கதிர்முனை</string>
+    <string name="brand_name_latin">Kathirmunai</string>
+    <string name="brand_tagline">வெற்றிக்கான முதல் கதிர்.</string>
+    <string name="intro_skip_hint">தவிர்க்க திரையைத் தொடவும்</string>
+    <string name="intro_logo_desc">கதிர்முனை சின்னம் — உதிக்கும் சூரியன், பேனா முனை மற்றும் திறந்த புத்தகம்</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">முகப்பு</string>
+    <string name="nav_practice">பயிற்சி</string>
+    <string name="nav_mock_tests">மாதிரி தேர்வு</string>
+    <string name="nav_ai_tutor">AI ஆசிரியர்</string>
+    <string name="nav_settings">அமைப்புகள்</string>
+
+    <!-- Home Screen -->
+    <string name="home_welcome">வணக்கம், தேர்வரே</string>
+    <string name="home_subtitle">இணையமில்லா TNUSRB சார்பு ஆய்வாளர் (SI) தேர்வுத் துணை</string>
+    <string name="home_offline_badge">100% இணையமில்லா • விளம்பரமில்லை • கண்காணிப்பில்லை</string>
+    <string name="home_roadmap_title">வரவிருக்கும் பகுதிகள்</string>
+    <string name="home_card_phase2_title">பாடத்திட்டம் &amp; முந்தைய ஆண்டு வினாக்கள்</string>
+    <string name="home_card_phase2_desc">பாதுகாப்பான உள்ளூர் வினாத்தொகுப்பு, பாடத்திட்ட கண்காணிப்பு மற்றும் நேரக்கட்டுப்பாட்டு மாதிரித் தேர்வுகள்.</string>
+    <string name="home_card_phase3_title">சாதனத்தில் இயங்கும் AI ஆசிரியர் &amp; PDF RAG</string>
+    <string name="home_card_phase3_desc">இணையமின்றி தமிழ் அல்லது ஆங்கிலத்தில் பாடப்புத்தகங்களிலிருந்து கேள்விகள் கேட்கலாம்.</string>
+    <string name="home_card_phase4_title">இணையமில்லா குரல் வழிப் படிப்பு</string>
+    <string name="home_card_phase4_desc">குரல் மூலம் கேள்வி கேட்டு இருமொழி விளக்கங்களைக் கேட்கலாம்.</string>
+    <string name="home_lang_quick_label">மொழி</string>
+
+    <!-- Placeholder Screens -->
+    <string name="badge_phase_2">கட்டம் 2-இல் வருகிறது</string>
+    <string name="badge_phase_3">கட்டம் 3-இல் வருகிறது</string>
+    <string name="badge_phase_4">கட்டம் 4-இல் வருகிறது</string>
+    <string name="practice_title">பயிற்சி</string>
+    <string name="practice_desc">முந்தைய ஆண்டு வினாக்கள் (PYQ), தலைப்பு வாரியான பயிற்சிகள் மற்றும் TNUSRB SI பாடத்திட்டக் கண்காணிப்பு இங்கே வழங்கப்படும்.</string>
+    <string name="mock_tests_title">மாதிரி தேர்வுகள்</string>
+    <string name="mock_tests_desc">நேரக்கட்டுப்பாட்டு முழு நீள TNUSRB SI மாதிரித் தேர்வுகள், உடனடி மதிப்பீடு மற்றும் பலவீனமான பகுதி பகுப்பாய்வு இங்கே வழங்கப்படும்.</string>
+    <string name="ai_tutor_title">AI ஆசிரியர்</string>
+    <string name="ai_tutor_desc">இணையமில்லா இருமொழி AI உரையாடல் மற்றும் PDF வினா-விடை (RAG) உங்கள் தொலைபேசியிலேயே இங்கே இயங்கும்.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">அமைப்புகள்</string>
+    <string name="settings_language_title">செயலி மொழி</string>
+    <string name="settings_language_desc">கதிர்முனையின் அனைத்துத் திரைகளிலும் உடனடியாகப் பொருந்தும்.</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_english">English</string>
+    <string name="settings_appearance_title">அனுபவம்</string>
+    <string name="settings_replay_intro">அறிமுக அனிமேஷனை மீண்டும் காண்க</string>
+    <string name="settings_replay_intro_desc">5.5 வினாடி விடியல் சின்ன அறிமுகத்தை மீண்டும் பார்க்கலாம்.</string>
+    <string name="settings_privacy_title">தனியுரிமை &amp; இணையமில்லா உறுதி</string>
+    <string name="settings_privacy_body">இணைய அனுமதி இல்லை. விளம்பரங்கள் இல்லை. கண்காணிப்பு அல்லது தரவு சேகரிப்பு இல்லை. உங்கள் மொழித் தேர்வும் அறிமுக நிலையும் மட்டுமே சாதனத்தில் சேமிக்கப்படுகின்றன.</string>
+    <string name="settings_version_label">பதிப்பு 0.2.0 (கட்டம் 1)</string>
+</resources>

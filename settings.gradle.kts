@@ -21,4 +21,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Kathirmunai"
-include(":app")
+include(":app", ":ui")
+project(":ui").projectDir = file("modules/ui")

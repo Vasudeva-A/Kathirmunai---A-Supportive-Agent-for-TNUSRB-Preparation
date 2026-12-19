@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Kathirmunai Variant B: "Converging Horizon" - Icon Only -->
+  <rect width="512" height="512" rx="112" fill="#0D2B45"/>
+
+  <!-- Subtle outer badge ring arc above the horizon -->
+  <path d="M112,300 A144,144 0 0,1 400,300" fill="none" stroke="#F4B942" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- 5 bold converging dawn rays pointing upward into a crisp nib-diamond tip -->
+  <g fill="#F4B942">
+    <!-- Far left arc ray -->
+    <path d="M108,298 Q170,222 256,88 Q208,236 164,308 Z"/>
+    <!-- Far right arc ray -->
+    <path d="M404,298 Q342,222 256,88 Q304,236 348,308 Z"/>
+    <!-- Inner left ray -->
+    <path d="M192,312 L256,112 L238,312 Z"/>
+    <!-- Inner right ray -->
+    <path d="M320,312 L256,112 L274,312 Z"/>
+  </g>
+
+  <!-- Central soaring gold sun-tip / nib spear -->
+  <polygon points="256,74 282,196 256,288 230,196" fill="#F7F9FC"/>
+  <circle cx="256" cy="202" r="14" fill="#0D2B45"/>
+  <line x1="256" y1="74" x2="256" y2="196" stroke="#0D2B45" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Clean Rising Sun Half-Disc -->
+  <path d="M180,320 A76,76 0 0,1 332,320 Z" fill="#F4B942"/>
+
+  <!-- Bold Minimalist Open Book Wings -->
+  <path d="M84,332 Q178,312 248,354 L248,408 Q174,368 84,386 Z" fill="#F7F9FC"/>
+  <path d="M428,332 Q334,312 264,354 L264,408 Q338,368 428,386 Z" fill="#F7F9FC"/>
+  <!-- Second layered page edge in gold -->
+  <path d="M110,414 Q182,394 256,426 Q330,394 402,414" fill="none" stroke="#F4B942" stroke-width="14" stroke-linecap="round"/>
+</svg>

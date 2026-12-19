@@ -1,63 +1,73 @@
 package com.kathirmunai
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.kathirmunai.ui.intro.KathirmunaiIntroScreen
+import com.kathirmunai.ui.screens.KathirmunaiAppShell
+import com.kathirmunai.ui.state.AppLanguage
+import com.kathirmunai.ui.state.KathirmunaiPreferences
+import com.kathirmunai.ui.state.UiSessionReducer
+import com.kathirmunai.ui.theme.KathirmunaiTheme
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var prefs: KathirmunaiPreferences
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        prefs = KathirmunaiPreferences(this)
+
+        // Ensure per-app locale matches stored preference without infinite recreate loops
+        val savedLanguage = prefs.getLanguage()
+        if (savedInstanceState == null) {
+            val active = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales()
+            if (active.isEmpty || AppLanguage.fromTag(active.toLanguageTags()) != savedLanguage) {
+                prefs.setLanguage(savedLanguage, applySystemLocale = true)
+            }
+        }
+
         enableEdgeToEdge()
         setContent {
-            MaterialTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    KathirmunaiHomePlaceholder()
+            var session by remember { mutableStateOf(prefs.loadSessionState()) }
+
+            KathirmunaiTheme(isTamil = session.language == AppLanguage.TAMIL) {
+                Crossfade(
+                    targetState = !session.introSeen,
+                    animationSpec = tween(durationMillis = 380),
+                    label = "intro_to_shell"
+                ) { showIntro ->
+                    if (showIntro) {
+                        KathirmunaiIntroScreen(
+                            onFinished = {
+                                prefs.setIntroSeen(true)
+                                session = UiSessionReducer.markIntroSeen(session)
+                            }
+                        )
+                    } else {
+                        KathirmunaiAppShell(
+                            currentLanguage = session.language,
+                            onSelectLanguage = { newLanguage ->
+                                if (newLanguage != session.language) {
+                                    session = UiSessionReducer.selectLanguage(session, newLanguage)
+                                    prefs.setLanguage(newLanguage, applySystemLocale = true)
+                                }
+                            },
+                            onReplayIntro = {
+                                prefs.setIntroSeen(false)
+                                session = UiSessionReducer.requestIntroReplay(session)
+                            }
+                        )
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun KathirmunaiHomePlaceholder() {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = stringResource(id = R.string.app_greeting),
-            style = MaterialTheme.typography.headlineLarge,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = stringResource(id = R.string.app_tagline),
-            style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center
-        )
     }
 }

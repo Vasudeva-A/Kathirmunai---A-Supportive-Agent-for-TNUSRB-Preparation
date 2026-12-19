@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Kathirmunai Variant B: "Converging Horizon" - Android 13 Monochrome Silhouette -->
+  <g fill="#0D2B45">
+    <!-- Converging sun rays -->
+    <path d="M108,298 Q170,222 256,88 Q208,236 164,308 Z"/>
+    <path d="M404,298 Q342,222 256,88 Q304,236 348,308 Z"/>
+    <path d="M192,312 L256,112 L238,312 Z"/>
+    <path d="M320,312 L256,112 L274,312 Z"/>
+    <!-- Central nib spear with cutout slit and hole -->
+    <path fill-rule="evenodd" d="M256,74 L286,204 L256,296 L226,204 Z M251,116 L261,116 L261,196 L251,196 Z M256,192 A15,15 0 1,0 255.9,192 Z"/>
+    <!-- Open book wings -->
+    <path d="M84,332 Q178,312 248,354 L248,408 Q174,368 84,386 Z"/>
+    <path d="M428,332 Q334,312 264,354 L264,408 Q338,368 428,386 Z"/>
+    <path d="M110,414 Q182,394 256,426 Q330,394 402,414" fill="none" stroke="#0D2B45" stroke-width="14" stroke-linecap="round"/>
+  </g>
+</svg>

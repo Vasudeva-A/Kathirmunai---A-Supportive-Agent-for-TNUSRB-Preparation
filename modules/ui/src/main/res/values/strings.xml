@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <string name="brand_name">கதிர்முனை</string>
+    <string name="brand_name_latin">Kathirmunai</string>
+    <string name="brand_tagline">வெற்றிக்கான முதல் கதிர்.</string>
+    <string name="intro_skip_hint">Tap anywhere to skip</string>
+    <string name="intro_logo_desc">Kathirmunai emblem — rising sun, pen nib, and open book</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_practice">Practice</string>
+    <string name="nav_mock_tests">Mock Tests</string>
+    <string name="nav_ai_tutor">AI Tutor</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home Screen -->
+    <string name="home_welcome">Welcome, Aspirant</string>
+    <string name="home_subtitle">Offline-first TNUSRB Sub-Inspector (SI) study assistant</string>
+    <string name="home_offline_badge">100% Offline • Zero Ads • Zero Telemetry</string>
+    <string name="home_roadmap_title">Upcoming Modules</string>
+    <string name="home_card_phase2_title">Syllabus &amp; PYQ Practice</string>
+    <string name="home_card_phase2_desc">Encrypted local question bank, syllabus tracker, and timed mock tests.</string>
+    <string name="home_card_phase3_title">On-Device AI Tutor &amp; PDF RAG</string>
+    <string name="home_card_phase3_desc">Ask questions in Tamil or English directly from textbooks with no internet.</string>
+    <string name="home_card_phase4_title">Offline Voice Study</string>
+    <string name="home_card_phase4_desc">Speak questions and listen to bilingual explanations on-device.</string>
+    <string name="home_lang_quick_label">Language</string>
+
+    <!-- Placeholder Screens -->
+    <string name="badge_phase_2">Coming in Phase 2</string>
+    <string name="badge_phase_3">Coming in Phase 3</string>
+    <string name="badge_phase_4">Coming in Phase 4</string>
+    <string name="practice_title">Practice</string>
+    <string name="practice_desc">Previous-year questions (PYQs), topic drills, and TNUSRB SI syllabus tracking will be available here.</string>
+    <string name="mock_tests_title">Mock Tests</string>
+    <string name="mock_tests_desc">Timed full-length TNUSRB SI mock exams, instant scoring, and weak-area analytics will be available here.</string>
+    <string name="ai_tutor_title">AI Tutor</string>
+    <string name="ai_tutor_desc">Offline bilingual AI chat and PDF question answering (RAG) will run fully on your phone here.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language_title">App Language</string>
+    <string name="settings_language_desc">Applies immediately across every screen in Kathirmunai.</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_english">English</string>
+    <string name="settings_appearance_title">Experience</string>
+    <string name="settings_replay_intro">Replay Intro Animation</string>
+    <string name="settings_replay_intro_desc">Watch the 5.5-second dawn emblem reveal again.</string>
+    <string name="settings_privacy_title">Privacy &amp; Offline Guarantee</string>
+    <string name="settings_privacy_body">No internet permission. No ads. No analytics or telemetry. Only your language choice and intro state are stored locally on this device.</string>
+    <string name="settings_version_label">Version 0.2.0 (Phase 1)</string>
+</resources>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380">
+  <!-- Kathirmunai Variant A: Full Horizontal Lockup (Dark Background) -->
+  <rect width="1200" height="380" rx="32" fill="#0D2B45"/>
+  <g transform="translate(56,30) scale(0.625)">
+    <g fill="#F4B942">
+      <polygon points="104,296 122,262 182,300 170,316"/>
+      <polygon points="148,200 180,176 220,256 202,266"/>
+      <polygon points="200,128 228,116 244,232 226,236"/>
+      <polygon points="312,128 284,116 268,232 286,236"/>
+      <polygon points="364,200 332,176 292,256 310,266"/>
+      <polygon points="408,296 390,262 330,300 342,316"/>
+      <path d="M168,332 A88,88 0 0,1 344,332 Z"/>
+    </g>
+    <path d="M256,82 L308,214 L284,316 L228,316 L204,214 Z" fill="#F7F9FC"/>
+    <path d="M256,82 L256,226" stroke="#0D2B45" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="256" cy="238" r="18" fill="#0D2B45"/>
+    <polygon points="256,82 276,136 256,128 236,136" fill="#F4B942"/>
+    <path d="M96,356 Q178,330 250,368 L250,408 Q178,370 96,396 Z" fill="#F7F9FC"/>
+    <path d="M416,356 Q334,330 262,368 L262,408 Q334,370 416,396 Z" fill="#F7F9FC"/>
+    <path d="M116,422 Q256,394 396,422" fill="none" stroke="#F4B942" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <rect x="404" y="88" width="4" height="204" rx="2" fill="#F4B942" opacity="0.6"/>
+  <text x="444" y="178" fill="#F7F9FC" font-family="Nirmala UI, Noto Sans Tamil, sans-serif" font-size="88" font-weight="700">கதிர்முனை</text>
+  <text x="448" y="232" fill="#F4B942" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="600" letter-spacing="5">KATHIRMUNAI</text>
+  <text x="448" y="282" fill="#CBD5E1" font-family="Nirmala UI, Noto Sans Tamil, sans-serif" font-size="30" font-weight="400">வெற்றிக்கான முதல் கதிர்.</text>
+</svg>
