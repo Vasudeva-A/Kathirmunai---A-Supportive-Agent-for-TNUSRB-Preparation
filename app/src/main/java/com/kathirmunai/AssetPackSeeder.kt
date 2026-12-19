@@ -48,20 +48,22 @@ object AssetPackSeeder {
             }
         }
 
-        if (repo.countImportedPacks() == 0) {
-            try {
-                val manifestJson = context.assets.open(TET_MANIFEST_ASSET)
-                    .bufferedReader(Charsets.UTF_8)
-                    .use { it.readText() }
-                val packBytes = context.assets.open(TET_PACK_ASSET).use { it.readBytes() }
-                QuestionPackImporter.importIntoDatabase(
-                    database = database,
-                    manifestJson = manifestJson,
-                    packBytes = packBytes
-                )
-            } catch (_: Exception) {
-                // Integrity mismatch or asset error aborts cleanly without partial writes
-            }
+        // Always pass through QuestionPackImporter so higher pack versions (e.g. questions
+        // promoted from needs_review -> verified) upgrade cleanly while preserving all
+        // user attempts, bookmarks, and syllabus progress.
+        try {
+            val manifestJson = context.assets.open(TET_MANIFEST_ASSET)
+                .bufferedReader(Charsets.UTF_8)
+                .use { it.readText() }
+            val packBytes = context.assets.open(TET_PACK_ASSET).use { it.readBytes() }
+            QuestionPackImporter.importIntoDatabase(
+                database = database,
+                manifestJson = manifestJson,
+                packBytes = packBytes,
+                force = false
+            )
+        } catch (_: Exception) {
+            // Integrity mismatch or asset error aborts cleanly without partial writes
         }
     }
 }

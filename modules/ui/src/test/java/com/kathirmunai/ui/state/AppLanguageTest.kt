@@ -73,4 +73,13 @@ class AppLanguageTest {
         assertEquals(ThemeMode.DARK, updated.themeMode)
         assertEquals(AppLanguage.DEFAULT, updated.language)
     }
+
+    @Test
+    fun includeUnverified_reducerTogglesCleanly() {
+        val initial = UiSessionState(includeUnverified = false)
+        val enabled = UiSessionReducer.setIncludeUnverified(initial, true)
+        assertTrue(enabled.includeUnverified)
+        val disabled = UiSessionReducer.setIncludeUnverified(enabled, false)
+        assertFalse(disabled.includeUnverified)
+    }
 }

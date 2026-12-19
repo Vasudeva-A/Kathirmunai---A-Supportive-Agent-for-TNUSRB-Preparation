@@ -108,4 +108,87 @@ class ExamEnginesTest {
         assertEquals(60, plan.sumOf { it.allocatedMinutes })
         assertEquals("weak_area", plan.first().reason)
     }
+
+    @Test
+    fun fullLifecycle_startAnswerMarkPauseResumeTimerEndEvaluateHistory() {
+        val pool = listOf(
+            q("1", "Tamil", "A", "needs_review"),
+            q("2", "Tamil", "B", "needs_review"),
+            q("3", "History", "C", "needs_review")
+        )
+        // 1. Requested 10, only 3 available -> shortened cleanly with includeNeedsReview = true
+        var session = MockTestEngine.createSession(
+            pool = pool,
+            config = MockTestConfig("10-Q Drill", 10, 120),
+            includeNeedsReview = true
+        )
+        assertEquals(3, session.questions.size)
+        assertEquals(10, session.requestedCount)
+        assertTrue(session.isShortened)
+        assertTrue(session.includesNeedsReview)
+        assertFalse(session.isEmpty)
+
+        // 2. Answer Q1 correctly, navigate to Q2 and mark for review with wrong answer, leave Q3 skipped
+        session = MockTestEngine.selectOption(session, "1", "A")
+        session = MockTestEngine.goToIndex(session, 1)
+        assertEquals(1, session.currentIndex)
+        session = MockTestEngine.selectOption(session, "2", "D")
+        session = MockTestEngine.toggleMarkForReview(session, "2")
+        assertTrue(session.answers["2"]?.markedForReview == true)
+
+        // Bounds check on navigation
+        session = MockTestEngine.goToIndex(session, 99)
+        assertEquals(2, session.currentIndex)
+
+        // 3. Pause -> ticks do not decrement -> Resume -> timer hits 0 -> auto-submit
+        session = MockTestEngine.setPaused(session, true)
+        session = MockTestEngine.tick(session, 60)
+        assertEquals(120L, session.remainingSeconds)
+        assertFalse(session.isSubmitted)
+
+        session = MockTestEngine.setPaused(session, false)
+        session = MockTestEngine.tick(session, 50)
+        assertEquals(70L, session.remainingSeconds)
+        assertFalse(session.isSubmitted)
+
+        session = MockTestEngine.tick(session, 70)
+        assertEquals(0L, session.remainingSeconds)
+        assertTrue(session.isSubmitted)
+
+        // Answers locked after submission
+        val afterSubmit = MockTestEngine.selectOption(session, "3", "C")
+        assertEquals(null, afterSubmit.answers["3"]?.selectedOption)
+
+        // 4. Evaluate + build history attempt & answers
+        val (attempt, answers) = MockTestEngine.toAttemptAndAnswers(
+            state = session,
+            totalDurationSeconds = 120L,
+            startedAtMs = 10_000L,
+            submittedAtMs = 130_000L
+        )
+        assertEquals("mock_unverified", attempt.mode)
+        assertEquals(3, attempt.totalQuestions)
+        assertEquals(1, attempt.correctCount)
+        assertEquals(1, attempt.wrongCount)
+        assertEquals(1, attempt.skippedCount)
+        assertEquals(120L, attempt.durationSeconds)
+        assertEquals(3, answers.size)
+        assertTrue(answers.first { it.questionId == "1" }.isCorrect)
+        assertTrue(answers.first { it.questionId == "2" }.markedForReview)
+    }
+
+    @Test
+    fun createSession_withEmptyEligiblePool_returnsEmptyStateWithoutCrashing() {
+        val pool = listOf(q("1", "Tamil", "A", "needs_review"))
+        val session = MockTestEngine.createSession(
+            pool = pool,
+            config = MockTestConfig("Verified Drill", 10, 600),
+            includeNeedsReview = false
+        )
+        assertTrue(session.isEmpty)
+        assertTrue(session.isShortened)
+        val eval = MockTestEngine.evaluate(session)
+        assertEquals(0, eval.totalQuestions)
+        assertEquals(0.0, eval.accuracyPercent, 0.0001)
+    }
 }

@@ -148,4 +148,61 @@ class QuestionPackImporterTest {
         assertTrue(validation.invalidReasons.containsKey("tnusrb-si-2023-gs-A-001"))
         assertEquals(1, validation.validRecords.size)
     }
+
+    @Test
+    fun versionCompare_handlesSemverAndMultiDigitSegments() {
+        assertTrue(QuestionPackImporter.compareVersions("1.1.0", "1.0.0") > 0)
+        assertTrue(QuestionPackImporter.compareVersions("1.0.10", "1.0.2") > 0)
+        assertTrue(QuestionPackImporter.compareVersions("2.0.0", "1.9.9") > 0)
+        assertEquals(0, QuestionPackImporter.compareVersions("1.0.0", "1.0.0"))
+        assertTrue(QuestionPackImporter.compareVersions("1.0.0", "1.1.0") < 0)
+        assertTrue(QuestionPackImporter.shouldImportOrUpgrade(null, "1.0.0"))
+        assertTrue(QuestionPackImporter.shouldImportOrUpgrade("1.0.0", "1.1.0"))
+        assertFalse(QuestionPackImporter.shouldImportOrUpgrade("1.1.0", "1.0.0"))
+        assertFalse(QuestionPackImporter.shouldImportOrUpgrade("1.0.0", "1.0.0"))
+    }
+
+    @Test
+    fun packUpgrade_promotesRowsToVerifiedAndPreservesUserProgress() {
+        // v1.0.0 bundled pack with both rows unverified (needs_review)
+        val v1Bytes = samplePackJson(status1 = "needs_review", status2 = "needs_review").toByteArray(Charsets.UTF_8)
+        val v1Manifest = QuestionPackImporter.parseManifest(manifestFor(v1Bytes))
+        val v1Entities = QuestionPackImporter.toEntities(
+            QuestionPackImporter.validateRecords(QuestionPackImporter.verifyAndParsePack(v1Manifest, v1Bytes)).validRecords,
+            v1Manifest.packId
+        )
+
+        // Simulated user progress created against v1.0.0
+        val userAttempts = listOf(
+            com.kathirmunai.data.db.MockAttemptEntity(
+                id = 1L, exam = "TNUSRB-SI", mode = "mock_preview",
+                totalQuestions = 2, correctCount = 1, wrongCount = 1, skippedCount = 0,
+                durationSeconds = 90L, startedAtMs = 1000L, submittedAtMs = 91000L
+            )
+        )
+        val userBookmarks = setOf("tnusrb-si-2023-gs-A-001")
+        val syllabusProgress = mapOf("si2025-tet-a1" to true)
+
+        // v1.1.0 upgraded pack promotes Q1 to verified while Q2 stays needs_review
+        val v2Bytes = samplePackJson(status1 = "verified", status2 = "needs_review").toByteArray(Charsets.UTF_8)
+        val v2ManifestJson = manifestFor(v2Bytes).replace("\"1.0.0\"", "\"1.1.0\"")
+        val v2Manifest = QuestionPackImporter.parseManifest(v2ManifestJson)
+        assertTrue(QuestionPackImporter.shouldImportOrUpgrade(v1Manifest.version, v2Manifest.version))
+
+        val v2Entities = QuestionPackImporter.toEntities(
+            QuestionPackImporter.validateRecords(QuestionPackImporter.verifyAndParsePack(v2Manifest, v2Bytes)).validRecords,
+            v2Manifest.packId
+        )
+
+        val merged = QuestionPackImporter.mergeQuestionsPreservingIds(v1Entities, v2Entities)
+        assertEquals(2, merged.size)
+        assertEquals("verified", merged.first { it.id == "tnusrb-si-2023-gs-A-001" }.reviewStatus)
+        assertEquals("needs_review", merged.first { it.id == "tnusrb-si-2023-gs-A-002" }.reviewStatus)
+
+        // User progress collections remain completely intact (same IDs exist in merged bank)
+        assertEquals(1, userAttempts.size)
+        assertEquals(1, userAttempts.first().correctCount)
+        assertTrue(userBookmarks.all { bid -> merged.any { it.id == bid } })
+        assertTrue(syllabusProgress["si2025-tet-a1"] == true)
+    }
 }

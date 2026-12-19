@@ -31,16 +31,12 @@ import com.kathirmunai.ui.navigation.KathirmunaiDestination
 import com.kathirmunai.ui.state.AppLanguage
 import com.kathirmunai.ui.state.ThemeMode
 
-/**
- * Full offline Kathirmunai app shell with frosted sage-teal glassmorphic UI,
- * smooth animated transitions, and floating rounded pill bottom navigation
- * modeled on assets/design.jpg.
- */
 @Composable
 fun KathirmunaiAppShell(
     currentLanguage: AppLanguage,
     themeMode: ThemeMode,
     voiceEnabled: Boolean,
+    includeUnverified: Boolean,
     pinLockEnabled: Boolean,
     bankStats: QuestionBankStats,
     allQuestions: List<QuestionEntity>,
@@ -54,6 +50,7 @@ fun KathirmunaiAppShell(
     onSelectLanguage: (AppLanguage) -> Unit,
     onSelectTheme: (ThemeMode) -> Unit,
     onToggleVoice: (Boolean) -> Unit,
+    onToggleIncludeUnverified: (Boolean) -> Unit,
     onTogglePinLock: () -> Unit,
     onReplayIntro: () -> Unit,
     onToggleBookmark: (String, Boolean) -> Unit,
@@ -90,9 +87,7 @@ fun KathirmunaiAppShell(
         ) {
             AnimatedContent(
                 targetState = currentDest,
-                transitionSpec = {
-                    fadeIn(tween(220)) togetherWith fadeOut(tween(180))
-                },
+                transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(180)) },
                 label = "main_nav_transition"
             ) { dest ->
                 when (dest) {
@@ -123,10 +118,12 @@ fun KathirmunaiAppShell(
                     KathirmunaiDestination.STUDY -> StudyScreenContent(
                         isTamil = isTamil,
                         initialTab = studyInitialTab,
+                        includeUnverified = includeUnverified,
                         allQuestions = allQuestions,
                         bookmarkedIds = bookmarkedIds,
                         syllabus = syllabus,
                         voiceEnabled = voiceEnabled,
+                        onToggleIncludeUnverified = onToggleIncludeUnverified,
                         onToggleBookmark = onToggleBookmark,
                         onSpeakText = onSpeakText,
                         onMakePoster = { title, pts ->
@@ -165,6 +162,7 @@ fun KathirmunaiAppShell(
                         currentLanguage = currentLanguage,
                         themeMode = themeMode,
                         voiceEnabled = voiceEnabled,
+                        includeUnverified = includeUnverified,
                         pinLockEnabled = pinLockEnabled,
                         bankStats = bankStats,
                         syllabusDone = syllabus.count { it.completed },
@@ -172,6 +170,7 @@ fun KathirmunaiAppShell(
                         onSelectLanguage = onSelectLanguage,
                         onSelectTheme = onSelectTheme,
                         onToggleVoice = onToggleVoice,
+                        onToggleIncludeUnverified = onToggleIncludeUnverified,
                         onTogglePinLock = onTogglePinLock,
                         onImportPackClicked = onImportPackClicked,
                         onReplayIntro = onReplayIntro,

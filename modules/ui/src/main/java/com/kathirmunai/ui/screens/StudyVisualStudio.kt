@@ -61,6 +61,7 @@ import com.kathirmunai.ui.components.GlassCard
 import com.kathirmunai.ui.components.KathirmunaiLogo
 import com.kathirmunai.ui.theme.BrandColors
 import com.kathirmunai.ui.theme.LocalIsDarkTheme
+import com.kathirmunai.ui.theme.LocalKathirmunaiPalette
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -143,10 +144,11 @@ fun StudyVisualStudioScreen(
     var savedPath by remember { mutableStateOf<String?>(null) }
     var saving by remember { mutableStateOf(false) }
 
-    val primaryText = if (isDark) BrandColors.OffWhite else BrandColors.DeepPine
+    val pal = LocalKathirmunaiPalette.current
+    val primaryText = pal.cardText
     val fieldColors = OutlinedTextFieldDefaults.colors(
-        focusedBorderColor = selectedPreset.accentColor,
-        unfocusedBorderColor = if (isDark) Color(0x44FFFFFF) else Color(0x44103438),
+        focusedBorderColor = pal.outline,
+        unfocusedBorderColor = pal.outline.copy(alpha = 0.7f),
         focusedTextColor = primaryText,
         unfocusedTextColor = primaryText
     )
@@ -180,14 +182,15 @@ fun StudyVisualStudioScreen(
                 }
                 Surface(
                     shape = CircleShape,
-                    color = Color(0x33FFFFFF),
-                    border = BorderStroke(1.dp, Color(0x55FFFFFF)),
+                    color = pal.navInactiveContainer,
+                    border = BorderStroke(1.dp, pal.outline),
                     modifier = Modifier.clickable(onClick = onClose)
                 ) {
                     Text(
                         text = if (isTamil) "மூடு" else "Close",
-                        color = BrandColors.PureWhite,
+                        color = pal.navInactiveContent,
                         style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
                     )
                 }
@@ -280,8 +283,8 @@ fun StudyVisualStudioScreen(
                     val selected = preset == selectedPreset
                     Surface(
                         shape = CircleShape,
-                        color = if (selected) BrandColors.DawnGold else Color(0x33FFFFFF),
-                        border = BorderStroke(1.dp, if (selected) BrandColors.PureWhite else Color(0x44FFFFFF)),
+                        color = if (selected) pal.chipSelectedContainer else pal.chipUnselectedContainer,
+                        border = BorderStroke(1.dp, pal.outline),
                         modifier = Modifier
                             .weight(1f)
                             .clip(CircleShape)
@@ -293,9 +296,9 @@ fun StudyVisualStudioScreen(
                         ) {
                             Text(
                                 text = if (isTamil) preset.labelTa else preset.labelEn,
-                                color = if (selected) BrandColors.DeepNavy else BrandColors.PureWhite,
+                                color = if (selected) pal.chipSelectedContent else pal.chipUnselectedContent,
                                 style = MaterialTheme.typography.labelMedium,
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                fontWeight = FontWeight.Bold,
                                 maxLines = 1
                             )
                         }
@@ -355,8 +358,8 @@ fun StudyVisualStudioScreen(
                         },
                         shape = CircleShape,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = BrandColors.DeepPine,
-                            contentColor = BrandColors.PureWhite
+                            containerColor = pal.primaryBtnContainer,
+                            contentColor = pal.primaryBtnContent
                         ),
                         modifier = Modifier.fillMaxWidth().height(48.dp)
                     ) {

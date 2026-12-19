@@ -58,6 +58,7 @@ import com.kathirmunai.ui.components.KathirmunaiIcons
 import com.kathirmunai.ui.components.KathirmunaiLogo
 import com.kathirmunai.ui.theme.BrandColors
 import com.kathirmunai.ui.theme.LocalIsDarkTheme
+import com.kathirmunai.ui.theme.LocalKathirmunaiPalette
 import kotlin.math.roundToInt
 
 @Composable
@@ -73,9 +74,9 @@ internal fun HomeScreenContent(
     onStartStudy: (Int) -> Unit,
     onOpenAiTutor: () -> Unit
 ) {
-    val isDark = LocalIsDarkTheme.current
-    val cardText = if (isDark) BrandColors.OffWhite else BrandColors.DeepPine
-    val subText = if (isDark) BrandColors.SlateLight else BrandColors.Slate
+    val pal = LocalKathirmunaiPalette.current
+    val cardText = pal.cardText
+    val subText = pal.cardSubText
 
     var searchQuery by remember { mutableStateOf("") }
     val searchHits = remember(searchQuery, allQuestions, isTamil) {
@@ -151,8 +152,8 @@ internal fun HomeScreenContent(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Surface(
                     shape = CircleShape,
-                    color = Color(0x33FFFFFF),
-                    border = BorderStroke(1.dp, Color(0x55FFFFFF)),
+                    color = pal.navInactiveContainer,
+                    border = BorderStroke(1.dp, pal.outline),
                     modifier = Modifier
                         .size(40.dp)
                         .clip(CircleShape)
@@ -161,7 +162,7 @@ internal fun HomeScreenContent(
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             text = if (isTamil) "EN" else "த",
-                            color = BrandColors.PureWhite,
+                            color = pal.navInactiveContent,
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp
                         )
@@ -169,8 +170,8 @@ internal fun HomeScreenContent(
                 }
                 Surface(
                     shape = CircleShape,
-                    color = Color(0x33FFFFFF),
-                    border = BorderStroke(1.dp, Color(0x55FFFFFF)),
+                    color = pal.navInactiveContainer,
+                    border = BorderStroke(1.dp, pal.outline),
                     modifier = Modifier
                         .size(40.dp)
                         .clip(CircleShape)
@@ -180,15 +181,15 @@ internal fun HomeScreenContent(
                         Icon(
                             imageVector = KathirmunaiIcons.Poster,
                             contentDescription = stringResource(R.string.ai_visual_studio),
-                            tint = BrandColors.PureWhite,
+                            tint = pal.navInactiveContent,
                             modifier = Modifier.size(19.dp)
                         )
                     }
                 }
                 Surface(
                     shape = CircleShape,
-                    color = Color(0x33FFFFFF),
-                    border = BorderStroke(1.dp, Color(0x55FFFFFF)),
+                    color = pal.navInactiveContainer,
+                    border = BorderStroke(1.dp, pal.outline),
                     modifier = Modifier.size(40.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
@@ -285,7 +286,8 @@ internal fun HomeScreenContent(
                         searchHits.forEach { q ->
                             Surface(
                                 shape = RoundedCornerShape(14.dp),
-                                color = if (isDark) Color(0x28FFFFFF) else Color(0x18103438),
+                                color = pal.secondaryBtnContainer,
+                                border = BorderStroke(1.dp, pal.outline.copy(alpha = 0.6f)),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clickable { onStartStudy(0) }
@@ -294,13 +296,13 @@ internal fun HomeScreenContent(
                                     Text(
                                         text = "Q${q.questionNo} • ${q.subject} (${q.year})",
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = BrandColors.DawnGoldDark,
+                                        color = pal.secondaryBtnContent,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
                                         text = if (isTamil) q.questionTa else (q.questionEn ?: q.questionTa),
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = cardText,
+                                        color = pal.cardText,
                                         maxLines = 2,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -329,7 +331,7 @@ internal fun HomeScreenContent(
                 label = stringResource(R.string.home_stat_bank),
                 valueText = "${bankStats.totalQuestions}",
                 progress = (bankStats.totalQuestions / 100f).coerceIn(0.08f, 1f),
-                subLabel = if (isTamil) "${bankStats.needsReviewCount} ஆய்வில்" else "${bankStats.needsReviewCount} review",
+                subLabel = if (isTamil) "${bankStats.verifiedCount} ✓ / ${bankStats.needsReviewCount} !" else "${bankStats.verifiedCount} ok / ${bankStats.needsReviewCount} OCR",
                 accent = BrandColors.AmberRing,
                 onClick = { onStartStudy(0) }
             )
@@ -429,8 +431,8 @@ internal fun HomeScreenContent(
                         onClick = { onStartStudy(0) },
                         shape = CircleShape,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = BrandColors.DeepPine,
-                            contentColor = BrandColors.PureWhite
+                            containerColor = pal.primaryBtnContainer,
+                            contentColor = pal.primaryBtnContent
                         ),
                         modifier = Modifier.weight(1f)
                     ) {
@@ -438,7 +440,8 @@ internal fun HomeScreenContent(
                     }
                     Surface(
                         shape = CircleShape,
-                        color = if (isDark) Color(0x33FFFFFF) else Color(0x1F103438),
+                        color = pal.secondaryBtnContainer,
+                        border = BorderStroke(1.dp, pal.outline),
                         modifier = Modifier
                             .clip(CircleShape)
                             .clickable(onClick = onOpenAiTutor)
@@ -449,16 +452,16 @@ internal fun HomeScreenContent(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(
-                                imageVector = KathirmunaiIcons.AiTutor,
+                                imageVector = KathirmunaiIcons.Search,
                                 contentDescription = null,
-                                tint = cardText,
+                                tint = pal.secondaryBtnContent,
                                 modifier = Modifier.size(16.dp)
                             )
                             Text(
-                                text = if (isTamil) "AI கேள்" else "Ask AI",
+                                text = stringResource(R.string.nav_ai_tutor),
                                 style = MaterialTheme.typography.labelLarge,
-                                color = cardText,
-                                fontWeight = FontWeight.SemiBold
+                                color = pal.secondaryBtnContent,
+                                fontWeight = FontWeight.Bold
                             )
                         }
                     }
@@ -496,11 +499,12 @@ internal fun HomeScreenContent(
         }
 
         // Privacy Pill Footer
+        val isDarkFooter = LocalIsDarkTheme.current
         Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             Text(
                 text = stringResource(R.string.home_offline_badge),
                 style = MaterialTheme.typography.labelSmall,
-                color = if (isDark) BrandColors.SlateLight else BrandColors.DeepPine,
+                color = if (isDarkFooter) BrandColors.SlateLight else BrandColors.DeepPine,
                 fontWeight = FontWeight.SemiBold
             )
         }
@@ -561,9 +565,9 @@ internal fun StatsScreenContent(
     allAnswers: List<MockAnswerEntity>,
     syllabus: List<SyllabusTopicEntity>
 ) {
-    val isDark = LocalIsDarkTheme.current
-    val cardText = if (isDark) BrandColors.OffWhite else BrandColors.DeepPine
-    val subText = if (isDark) BrandColors.SlateLight else BrandColors.Slate
+    val pal = LocalKathirmunaiPalette.current
+    val cardText = pal.cardText
+    val subText = pal.cardSubText
 
     val subjectAccuracy = remember(allAnswers) {
         if (allAnswers.isEmpty()) {
@@ -723,8 +727,8 @@ internal fun StatsScreenContent(
                     ) {
                         Column {
                             Text(
-                                text = if (a.mode == "mock_preview") {
-                                    if (isTamil) "முன்னோட்ட மாதிரித் தேர்வு" else "Preview Mock Test"
+                                text = if (a.mode == "mock_unverified" || a.mode == "mock_preview") {
+                                    if (isTamil) "மாதிரித் தேர்வு (OCR)" else "Mock Test (Unverified OCR)"
                                 } else {
                                     if (isTamil) "மாதிரித் தேர்வு" else "Verified Mock Test"
                                 },

@@ -53,7 +53,7 @@ import com.kathirmunai.ui.R
 import com.kathirmunai.ui.components.GlassCard
 import com.kathirmunai.ui.components.KathirmunaiIcons
 import com.kathirmunai.ui.theme.BrandColors
-import com.kathirmunai.ui.theme.LocalIsDarkTheme
+import com.kathirmunai.ui.theme.LocalKathirmunaiPalette
 import com.kathirmunai.voice.OfflineSttController
 
 @Composable
@@ -68,25 +68,23 @@ internal fun AiTutorScreenContent(
     onOpenVisualStudio: () -> Unit
 ) {
     val context = LocalContext.current
-    val isDark = LocalIsDarkTheme.current
-    val cardText = if (isDark) BrandColors.OffWhite else BrandColors.DeepPine
-    val subText = if (isDark) BrandColors.SlateLight else BrandColors.Slate
+    val pal = LocalKathirmunaiPalette.current
 
     var input by remember { mutableStateOf("") }
     var listening by remember { mutableStateOf(false) }
     var voiceStatus by remember { mutableStateOf<String?>(null) }
 
-    val messages = remember {
+    val messages = remember(isTamil) {
         mutableStateListOf(
             ChatMessage(
                 id = "welcome",
                 isUser = false,
                 text = if (isTamil) {
-                    "வணக்கம்! நான் உங்கள் இணையமில்லா AI ஆய்வுத் துணைவன். தமிழ் அல்லது ஆங்கிலத்தில் வினா, இலக்கணம், பாடத்திட்டம் குறித்து கேட்கலாம் — அல்லது உங்கள் .txt/.md குறிப்பை இறக்குமதி செய்யலாம்."
+                    "இது BM25 முக்கியச் சொல் தேடல் மட்டுமே (உருவாக்கும் AI மாடல் இல்லை). பதில்கள் உங்கள் வினாத்தொகுப்பு, பாடத்திட்டம் மற்றும் இறக்குமதி செய்த குறிப்புகளிலிருந்து மட்டுமே தேடப்படுகின்றன."
                 } else {
-                    "Hello! I am your 100% offline AI study tutor. Ask anything about your TNUSRB SI syllabus, questions, or imported .txt/.md notes — zero internet calls."
+                    "This is retrieval-only BM25 search (not a generative AI model). Answers are found from your question bank, syllabus and imported .txt/.md notes."
                 },
-                citations = listOf("offline_rag_bm25")
+                citations = listOf("offline_bm25_retrieval")
             )
         )
     }
@@ -98,12 +96,8 @@ internal fun AiTutorScreenContent(
                 input = spoken
                 voiceStatus = null
             },
-            onError = { err ->
-                voiceStatus = err
-            },
-            onListeningChanged = { active ->
-                listening = active
-            }
+            onError = { err -> voiceStatus = err },
+            onListeningChanged = { active -> listening = active }
         )
     }
 
@@ -114,19 +108,15 @@ internal fun AiTutorScreenContent(
     val micPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
-        if (granted) {
-            sttController.startListening(isTamil = isTamil)
-        } else {
-            voiceStatus = if (isTamil) "மைக்ரோஃபோன் அனுமதி மறுக்கப்பட்டது" else "Microphone permission denied"
-        }
+        if (granted) sttController.startListening(isTamil = isTamil)
+        else voiceStatus = if (isTamil) "மைக்ரோஃபோன் அனுமதி மறுக்கப்பட்டது" else "Microphone permission denied"
     }
 
     fun sendQuery(text: String) {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return
         messages += ChatMessage(id = "u-${System.nanoTime()}", isUser = true, text = trimmed)
-        val reply = OfflineRagEngine.answerQuery(trimmed, ragDocuments, isTamil = isTamil)
-        messages += reply
+        messages += OfflineRagEngine.answerQuery(trimmed, ragDocuments, isTamil = isTamil)
         input = ""
     }
 
@@ -141,15 +131,14 @@ internal fun AiTutorScreenContent(
             text = stringResource(R.string.ai_title),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
-            color = BrandColors.PureWhite
+            color = pal.headerText
         )
         Text(
             text = stringResource(R.string.ai_subtitle),
             style = MaterialTheme.typography.labelMedium,
-            color = Color(0xDDFFFFFF)
+            color = pal.headerSubText
         )
 
-        // Status & Quick Tools Row
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -161,13 +150,13 @@ internal fun AiTutorScreenContent(
             ActionChip(KathirmunaiIcons.Poster, stringResource(R.string.ai_visual_studio), onOpenVisualStudio)
         }
 
-        GlassCard(strong = false, modifier = Modifier.fillMaxWidth()) {
+        GlassCard(strong = true, modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
                 Text(
                     text = stringResource(R.string.ai_notes_count, ragDocuments.size),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = cardText
+                    color = pal.cardText
                 )
                 Text(
                     text = if (linkedModel == null) {
@@ -177,12 +166,11 @@ internal fun AiTutorScreenContent(
                         stringResource(R.string.ai_model_linked, linkedModel.fileName, mb)
                     },
                     style = MaterialTheme.typography.labelSmall,
-                    color = subText
+                    color = pal.cardSubText
                 )
             }
         }
 
-        // Chat Transcript
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -197,11 +185,9 @@ internal fun AiTutorScreenContent(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(18.dp),
-                        color = if (msg.isUser) BrandColors.DeepPine else {
-                            if (isDark) BrandColors.GlassDarkStrong else BrandColors.GlassLightStrong
-                        },
-                        border = BorderStroke(1.dp, if (msg.isUser) Color.Transparent else Color(0x88FFFFFF)),
-                        modifier = Modifier.fillMaxWidth(0.90f)
+                        color = if (msg.isUser) pal.primaryBtnContainer else pal.cardSurface,
+                        border = BorderStroke(1.dp, pal.outline),
+                        modifier = Modifier.fillMaxWidth(0.92f)
                     ) {
                         Column(
                             modifier = Modifier.padding(12.dp),
@@ -210,35 +196,42 @@ internal fun AiTutorScreenContent(
                             Text(
                                 text = msg.text,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = if (msg.isUser) BrandColors.PureWhite else cardText
+                                color = if (msg.isUser) pal.primaryBtnContent else pal.cardText
                             )
                             if (!msg.isUser && msg.citations.isNotEmpty()) {
                                 Text(
                                     text = msg.citations.joinToString(" • "),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = BrandColors.DawnGoldDark
+                                    color = pal.cardSubText
                                 )
                             }
                             if (!msg.isUser && voiceEnabled) {
-                                Row(
+                                Surface(
+                                    shape = CircleShape,
+                                    color = pal.secondaryBtnContainer,
+                                    border = BorderStroke(1.dp, pal.outline),
                                     modifier = Modifier
                                         .clip(CircleShape)
                                         .clickable { onSpeakText(msg.text) }
-                                        .padding(horizontal = 6.dp, vertical = 2.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
-                                    Icon(
-                                        imageVector = KathirmunaiIcons.Speaker,
-                                        contentDescription = stringResource(R.string.practice_speak),
-                                        tint = cardText.copy(alpha = 0.7f),
-                                        modifier = Modifier.size(14.dp)
-                                    )
-                                    Text(
-                                        text = stringResource(R.string.practice_speak),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = cardText.copy(alpha = 0.7f)
-                                    )
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = KathirmunaiIcons.Speaker,
+                                            contentDescription = stringResource(R.string.practice_speak),
+                                            tint = pal.secondaryBtnContent,
+                                            modifier = Modifier.size(14.dp)
+                                        )
+                                        Text(
+                                            text = stringResource(R.string.practice_speak),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = pal.secondaryBtnContent,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -255,7 +248,6 @@ internal fun AiTutorScreenContent(
             )
         }
 
-        // Input Composer Bar
         GlassCard(cornerRadius = 28.dp, strong = true, modifier = Modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier
@@ -266,7 +258,8 @@ internal fun AiTutorScreenContent(
             ) {
                 Surface(
                     shape = CircleShape,
-                    color = if (listening) BrandColors.DangerRed else BrandColors.DawnGold,
+                    color = if (listening) BrandColors.DangerRed else pal.primaryBtnContainer,
+                    border = BorderStroke(1.dp, pal.outline),
                     modifier = Modifier
                         .size(40.dp)
                         .clip(CircleShape)
@@ -277,11 +270,8 @@ internal fun AiTutorScreenContent(
                                 val granted = ContextCompat.checkSelfPermission(
                                     context, Manifest.permission.RECORD_AUDIO
                                 ) == PackageManager.PERMISSION_GRANTED
-                                if (granted) {
-                                    sttController.startListening(isTamil = isTamil)
-                                } else {
-                                    micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                                }
+                                if (granted) sttController.startListening(isTamil = isTamil)
+                                else micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
                             }
                         }
                 ) {
@@ -289,7 +279,7 @@ internal fun AiTutorScreenContent(
                         Icon(
                             imageVector = KathirmunaiIcons.Mic,
                             contentDescription = "Voice Input",
-                            tint = if (listening) BrandColors.PureWhite else BrandColors.DeepNavy,
+                            tint = if (listening) BrandColors.PureWhite else pal.primaryBtnContent,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -300,22 +290,26 @@ internal fun AiTutorScreenContent(
                     placeholder = {
                         Text(
                             text = stringResource(R.string.ai_input_hint),
-                            style = MaterialTheme.typography.bodySmall
+                            style = MaterialTheme.typography.bodySmall,
+                            color = pal.cardSubText
                         )
                     },
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Color.Transparent,
                         unfocusedBorderColor = Color.Transparent,
-                        focusedTextColor = cardText,
-                        unfocusedTextColor = cardText
+                        focusedTextColor = pal.cardText,
+                        unfocusedTextColor = pal.cardText
                     ),
                     modifier = Modifier.weight(1f)
                 )
                 Button(
                     onClick = { sendQuery(input) },
                     shape = CircleShape,
-                    colors = ButtonDefaults.buttonColors(containerColor = BrandColors.DeepPine)
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = pal.primaryBtnContainer,
+                        contentColor = pal.primaryBtnContent
+                    )
                 ) {
                     Text(stringResource(R.string.ai_send), fontWeight = FontWeight.Bold)
                 }
@@ -331,10 +325,11 @@ private fun ActionChip(
     label: String,
     onClick: () -> Unit
 ) {
+    val pal = LocalKathirmunaiPalette.current
     Surface(
         shape = CircleShape,
-        color = Color(0x33FFFFFF),
-        border = BorderStroke(1.dp, Color(0x55FFFFFF)),
+        color = pal.secondaryBtnContainer,
+        border = BorderStroke(1.dp, pal.outline),
         modifier = Modifier
             .clip(CircleShape)
             .clickable(onClick = onClick)
@@ -344,8 +339,8 @@ private fun ActionChip(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Icon(imageVector = icon, contentDescription = label, tint = BrandColors.PureWhite, modifier = Modifier.size(16.dp))
-            Text(text = label, color = BrandColors.PureWhite, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+            Icon(imageVector = icon, contentDescription = label, tint = pal.secondaryBtnContent, modifier = Modifier.size(16.dp))
+            Text(text = label, color = pal.secondaryBtnContent, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, maxLines = 1)
         }
     }
 }

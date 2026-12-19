@@ -34,7 +34,8 @@ data class UiSessionState(
     val language: AppLanguage = AppLanguage.DEFAULT,
     val introSeen: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val voiceEnabled: Boolean = true
+    val voiceEnabled: Boolean = true,
+    val includeUnverified: Boolean = false
 )
 
 object UiSessionReducer {
@@ -52,4 +53,7 @@ object UiSessionReducer {
 
     fun selectTheme(state: UiSessionState, mode: ThemeMode): UiSessionState =
         state.copy(themeMode = mode)
+
+    fun setIncludeUnverified(state: UiSessionState, include: Boolean): UiSessionState =
+        state.copy(includeUnverified = include)
 }

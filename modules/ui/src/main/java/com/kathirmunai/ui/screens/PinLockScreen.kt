@@ -33,6 +33,7 @@ import com.kathirmunai.ui.components.GlassBackdrop
 import com.kathirmunai.ui.components.GlassCard
 import com.kathirmunai.ui.components.KathirmunaiLogo
 import com.kathirmunai.ui.theme.BrandColors
+import com.kathirmunai.ui.theme.LocalKathirmunaiPalette
 
 /**
  * Clean frosted 4-digit PIN lock / setup screen (zero hardcoded PINs).
@@ -47,6 +48,7 @@ fun PinLockScreen(
     onCancel: (() -> Unit)? = null
 ) {
     var entered by remember { mutableStateOf("") }
+    val pal = LocalKathirmunaiPalette.current
 
     GlassBackdrop {
         Column(
@@ -117,8 +119,8 @@ fun PinLockScreen(
                             row.forEach { key ->
                                 Surface(
                                     shape = CircleShape,
-                                    color = Color(0x33FFFFFF),
-                                    border = BorderStroke(1.dp, Color(0x55FFFFFF)),
+                                    color = pal.keypadContainer,
+                                    border = BorderStroke(1.dp, pal.outline),
                                     modifier = Modifier
                                         .size(64.dp)
                                         .clickable {
@@ -141,7 +143,7 @@ fun PinLockScreen(
                                             text = key,
                                             fontSize = 22.sp,
                                             fontWeight = FontWeight.SemiBold,
-                                            color = BrandColors.DeepPine
+                                            color = pal.keypadContent
                                         )
                                     }
                                 }

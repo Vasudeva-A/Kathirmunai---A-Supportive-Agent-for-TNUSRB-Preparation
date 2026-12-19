@@ -43,11 +43,24 @@ class KathirmunaiPreferences(context: Context) {
         prefs.edit().putBoolean(KEY_VOICE_ENABLED, enabled).apply()
     }
 
-    fun loadSessionState(): UiSessionState = UiSessionState(
+    /**
+     * Persisted opt-in toggle for unverified (OCR) questions.
+     * Defaults to BuildConfig.DEBUG (ON in debug builds, OFF in release builds).
+     */
+    fun getIncludeUnverified(defaultValue: Boolean): Boolean =
+        if (prefs.contains(KEY_INCLUDE_UNVERIFIED)) prefs.getBoolean(KEY_INCLUDE_UNVERIFIED, defaultValue)
+        else defaultValue
+
+    fun setIncludeUnverified(include: Boolean) {
+        prefs.edit().putBoolean(KEY_INCLUDE_UNVERIFIED, include).apply()
+    }
+
+    fun loadSessionState(defaultIncludeUnverified: Boolean = false): UiSessionState = UiSessionState(
         language = getLanguage(),
         introSeen = isIntroSeen(),
         themeMode = getThemeMode(),
-        voiceEnabled = isVoiceEnabled()
+        voiceEnabled = isVoiceEnabled(),
+        includeUnverified = getIncludeUnverified(defaultIncludeUnverified)
     )
 
     companion object {
@@ -56,5 +69,6 @@ class KathirmunaiPreferences(context: Context) {
         const val KEY_INTRO_SEEN = "intro_seen"
         const val KEY_THEME = "theme_mode"
         const val KEY_VOICE_ENABLED = "voice_enabled"
+        const val KEY_INCLUDE_UNVERIFIED = "include_unverified_ocr"
     }
 }

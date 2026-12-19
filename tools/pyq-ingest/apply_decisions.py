@@ -45,6 +45,9 @@ def apply_decisions(
         qno = int(rec["question_no"])
         dec = dec_by_qno.get(qno, {})
         action = dec.get("decision", "pending")
+        verification_method = dec.get("verification_method")
+        if action in ("approve", "fix", "reject") and verification_method not in ("individual", "sample_checked_bulk"):
+            verification_method = "individual"
         corr = dec.get("corrected_fields") or {}
         ts = dec.get("timestamp")
         orig_ocr = dec.get("original_ocr_text") or rec.get("raw_block", "")
@@ -55,6 +58,7 @@ def apply_decisions(
                 "id": rec["id"],
                 "question_no": qno,
                 "decision": "reject",
+                "verification_method": verification_method,
                 "review_status": "excluded",
                 "changed": False,
                 "original_ocr_text": orig_ocr,
@@ -121,6 +125,7 @@ def apply_decisions(
             "id": rec["id"],
             "question_no": qno,
             "decision": action,
+            "verification_method": verification_method if action in ("approve", "fix") else None,
             "review_status": review_status,
             "changed": changed,
             "original_ocr_text": orig_ocr,

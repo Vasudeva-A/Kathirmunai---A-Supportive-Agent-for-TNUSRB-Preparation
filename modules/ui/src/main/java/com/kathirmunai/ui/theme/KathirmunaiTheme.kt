@@ -9,8 +9,75 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.kathirmunai.ui.state.ThemeMode
+
+data class KathirmunaiResolvedPalette(
+    val backdropTop: Color,
+    val backdropBottom: Color,
+    val cardSurface: Color,
+    val cardText: Color,
+    val cardSubText: Color,
+    val outline: Color,
+    val primaryBtnContainer: Color,
+    val primaryBtnContent: Color,
+    val secondaryBtnContainer: Color,
+    val secondaryBtnContent: Color,
+    val disabledBtnContainer: Color,
+    val disabledBtnContent: Color,
+    val chipSelectedContainer: Color,
+    val chipSelectedContent: Color,
+    val chipUnselectedContainer: Color,
+    val chipUnselectedContent: Color,
+    val navBarContainer: Color,
+    val navActiveContainer: Color,
+    val navActiveContent: Color,
+    val navInactiveContainer: Color,
+    val navInactiveContent: Color,
+    val badgeWarningBg: Color,
+    val badgeWarningFg: Color,
+    val badgeVerifiedBg: Color,
+    val badgeVerifiedFg: Color,
+    val keypadContainer: Color,
+    val keypadContent: Color,
+    val headerText: Color,
+    val headerSubText: Color
+)
+
+private fun KathirmunaiPaletteHex.toComposePalette() = KathirmunaiResolvedPalette(
+    backdropTop = Color(backdropTop),
+    backdropBottom = Color(backdropBottom),
+    cardSurface = Color(cardSurface),
+    cardText = Color(cardText),
+    cardSubText = Color(cardSubText),
+    outline = Color(outline),
+    primaryBtnContainer = Color(primaryBtnContainer),
+    primaryBtnContent = Color(primaryBtnContent),
+    secondaryBtnContainer = Color(secondaryBtnContainer),
+    secondaryBtnContent = Color(secondaryBtnContent),
+    disabledBtnContainer = Color(disabledBtnContainer),
+    disabledBtnContent = Color(disabledBtnContent),
+    chipSelectedContainer = Color(chipSelectedContainer),
+    chipSelectedContent = Color(chipSelectedContent),
+    chipUnselectedContainer = Color(chipUnselectedContainer),
+    chipUnselectedContent = Color(chipUnselectedContent),
+    navBarContainer = Color(navBarContainer),
+    navActiveContainer = Color(navActiveContainer),
+    navActiveContent = Color(navActiveContent),
+    navInactiveContainer = Color(navInactiveContainer),
+    navInactiveContent = Color(navInactiveContent),
+    badgeWarningBg = Color(badgeWarningBg),
+    badgeWarningFg = Color(badgeWarningFg),
+    badgeVerifiedBg = Color(badgeVerifiedBg),
+    badgeVerifiedFg = Color(badgeVerifiedFg),
+    keypadContainer = Color(keypadContainer),
+    keypadContent = Color(keypadContent),
+    headerText = Color(headerText),
+    headerSubText = Color(headerSubText)
+)
+
+val LocalKathirmunaiPalette = staticCompositionLocalOf { KathirmunaiPaletteTokens.Light.toComposePalette() }
 
 object KathirmunaiSpacing {
     val xs = 4.dp
@@ -82,7 +149,11 @@ fun KathirmunaiTheme(
         ThemeMode.DARK -> true
     }
     val colorScheme = if (isDark) DarkColorScheme else LightColorScheme
-    CompositionLocalProvider(LocalIsDarkTheme provides isDark) {
+    val resolvedPalette = (if (isDark) KathirmunaiPaletteTokens.Dark else KathirmunaiPaletteTokens.Light).toComposePalette()
+    CompositionLocalProvider(
+        LocalIsDarkTheme provides isDark,
+        LocalKathirmunaiPalette provides resolvedPalette
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = kathirmunaiTypography(isTamil = isTamil),

@@ -26,7 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -39,7 +38,7 @@ import com.kathirmunai.ui.components.KathirmunaiLogo
 import com.kathirmunai.ui.state.AppLanguage
 import com.kathirmunai.ui.state.ThemeMode
 import com.kathirmunai.ui.theme.BrandColors
-import com.kathirmunai.ui.theme.LocalIsDarkTheme
+import com.kathirmunai.ui.theme.LocalKathirmunaiPalette
 
 @Composable
 internal fun ProfileSettingsScreenContent(
@@ -47,6 +46,7 @@ internal fun ProfileSettingsScreenContent(
     currentLanguage: AppLanguage,
     themeMode: ThemeMode,
     voiceEnabled: Boolean,
+    includeUnverified: Boolean,
     pinLockEnabled: Boolean,
     bankStats: QuestionBankStats,
     syllabusDone: Int,
@@ -54,14 +54,13 @@ internal fun ProfileSettingsScreenContent(
     onSelectLanguage: (AppLanguage) -> Unit,
     onSelectTheme: (ThemeMode) -> Unit,
     onToggleVoice: (Boolean) -> Unit,
+    onToggleIncludeUnverified: (Boolean) -> Unit,
     onTogglePinLock: () -> Unit,
     onImportPackClicked: () -> Unit,
     onReplayIntro: () -> Unit,
     statusMessage: String? = null
 ) {
-    val isDark = LocalIsDarkTheme.current
-    val cardText = if (isDark) BrandColors.OffWhite else BrandColors.DeepPine
-    val subText = if (isDark) BrandColors.SlateLight else BrandColors.Slate
+    val pal = LocalKathirmunaiPalette.current
 
     Column(
         modifier = Modifier
@@ -75,10 +74,10 @@ internal fun ProfileSettingsScreenContent(
             text = stringResource(R.string.settings_title),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
-            color = BrandColors.PureWhite
+            color = pal.headerText
         )
 
-        // Profile Header Card (matching assets/design.jpg Profile screen)
+        // Profile Header Card
         GlassCard(strong = true, modifier = Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier.padding(18.dp),
@@ -103,41 +102,63 @@ internal fun ProfileSettingsScreenContent(
                             text = stringResource(R.string.settings_profile_name),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = cardText
+                            color = pal.cardText
                         )
                         Text(
                             text = stringResource(R.string.settings_profile_sub),
                             style = MaterialTheme.typography.labelSmall,
-                            color = subText
+                            color = pal.cardSubText
                         )
                     }
                 }
 
-                // 3 Metric Tiles
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    MetricTile(
-                        title = "${bankStats.totalQuestions}",
-                        label = stringResource(R.string.home_stat_bank),
-                        modifier = Modifier.weight(1f)
-                    )
-                    MetricTile(
-                        title = "$syllabusDone/$syllabusTotal",
-                        label = stringResource(R.string.home_stat_syllabus),
-                        modifier = Modifier.weight(1f)
-                    )
-                    MetricTile(
-                        title = "${bankStats.attemptCount}",
-                        label = stringResource(R.string.stats_attempts),
-                        modifier = Modifier.weight(1f)
-                    )
+                    MetricTile("${bankStats.totalQuestions}", stringResource(R.string.home_stat_bank), Modifier.weight(1f))
+                    MetricTile("$syllabusDone/$syllabusTotal", stringResource(R.string.home_stat_syllabus), Modifier.weight(1f))
+                    MetricTile("${bankStats.attemptCount}", stringResource(R.string.stats_attempts), Modifier.weight(1f))
                 }
             }
         }
 
-        // Language Picker Card
+        // Unverified OCR Question Toggle (Persisted!)
+        GlassCard(strong = true, modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
+                    Text(
+                        text = stringResource(R.string.practice_include_review),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = pal.cardText
+                    )
+                    Text(
+                        text = stringResource(R.string.practice_include_review_desc),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = pal.cardSubText
+                    )
+                }
+                Switch(
+                    checked = includeUnverified,
+                    onCheckedChange = onToggleIncludeUnverified,
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = pal.primaryBtnContent,
+                        checkedTrackColor = pal.primaryBtnContainer,
+                        uncheckedThumbColor = pal.cardText,
+                        uncheckedTrackColor = pal.disabledBtnContainer
+                    )
+                )
+            }
+        }
+
+        // Language Picker
         GlassCard(strong = true, modifier = Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier.padding(16.dp),
@@ -147,7 +168,7 @@ internal fun ProfileSettingsScreenContent(
                     text = stringResource(R.string.settings_language_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = cardText
+                    color = pal.cardText
                 )
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -169,12 +190,12 @@ internal fun ProfileSettingsScreenContent(
                 Text(
                     text = stringResource(R.string.settings_language_desc),
                     style = MaterialTheme.typography.labelSmall,
-                    color = subText
+                    color = pal.cardSubText
                 )
             }
         }
 
-        // Theme Mode Card
+        // Theme Mode Picker
         GlassCard(strong = true, modifier = Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier.padding(16.dp),
@@ -184,7 +205,7 @@ internal fun ProfileSettingsScreenContent(
                     text = stringResource(R.string.settings_theme_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = cardText
+                    color = pal.cardText
                 )
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -212,7 +233,7 @@ internal fun ProfileSettingsScreenContent(
             }
         }
 
-        // Grouped Toggle & Action Rows (matching assets/design.jpg Settings screen)
+        // Grouped Toggle & Action Rows
         GlassCard(strong = true, modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(vertical = 6.dp)) {
                 Row(
@@ -226,17 +247,22 @@ internal fun ProfileSettingsScreenContent(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Icon(KathirmunaiIcons.Speaker, null, tint = cardText, modifier = Modifier.size(20.dp))
+                        Icon(KathirmunaiIcons.Speaker, null, tint = pal.cardText, modifier = Modifier.size(20.dp))
                         Text(
                             text = stringResource(R.string.settings_voice_title),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = cardText
+                            color = pal.cardText
                         )
                     }
                     Switch(
                         checked = voiceEnabled,
                         onCheckedChange = onToggleVoice,
-                        colors = SwitchDefaults.colors(checkedTrackColor = BrandColors.DeepPine)
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = pal.primaryBtnContent,
+                            checkedTrackColor = pal.primaryBtnContainer,
+                            uncheckedThumbColor = pal.cardText,
+                            uncheckedTrackColor = pal.disabledBtnContainer
+                        )
                     )
                 }
 
@@ -265,11 +291,11 @@ internal fun ProfileSettingsScreenContent(
         }
 
         if (statusMessage != null) {
-            GlassCard(strong = false, modifier = Modifier.fillMaxWidth()) {
+            GlassCard(strong = true, modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = statusMessage,
                     style = MaterialTheme.typography.labelMedium,
-                    color = BrandColors.SuccessGreen,
+                    color = pal.cardText,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(14.dp)
                 )
@@ -277,7 +303,7 @@ internal fun ProfileSettingsScreenContent(
         }
 
         // Encrypted DB Status
-        GlassCard(strong = false, modifier = Modifier.fillMaxWidth()) {
+        GlassCard(strong = true, modifier = Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -286,20 +312,28 @@ internal fun ProfileSettingsScreenContent(
                     text = stringResource(R.string.bank_status_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = cardText
+                    color = pal.cardText
                 )
                 Text(
-                    text = "${stringResource(R.string.bank_packs_count, bankStats.importedPacks)} • " +
-                        "${stringResource(R.string.bank_verified_count, bankStats.verifiedCount)} • " +
-                        stringResource(R.string.bank_review_count, bankStats.needsReviewCount),
+                    text = stringResource(
+                        R.string.bank_counts_line,
+                        bankStats.verifiedCount,
+                        bankStats.needsReviewCount,
+                        bankStats.totalQuestions
+                    ),
                     style = MaterialTheme.typography.labelSmall,
-                    color = subText
+                    color = pal.cardSubText
+                )
+                Text(
+                    text = stringResource(R.string.bank_packs_count, bankStats.importedPacks),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = pal.cardSubText
                 )
             }
         }
 
         // Privacy & Security Card
-        GlassCard(strong = false, modifier = Modifier.fillMaxWidth()) {
+        GlassCard(strong = true, modifier = Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -308,24 +342,24 @@ internal fun ProfileSettingsScreenContent(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Icon(KathirmunaiIcons.Shield, null, tint = BrandColors.DawnGoldDark, modifier = Modifier.size(18.dp))
+                    Icon(KathirmunaiIcons.Shield, null, tint = BrandColors.AmberRing, modifier = Modifier.size(18.dp))
                     Text(
                         text = stringResource(R.string.settings_privacy_title),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
-                        color = cardText
+                        color = pal.cardText
                     )
                 }
                 Text(
                     text = stringResource(R.string.settings_privacy_body),
                     style = MaterialTheme.typography.bodySmall,
-                    color = subText
+                    color = pal.cardSubText
                 )
                 Text(
                     text = stringResource(R.string.settings_version_label),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = cardText.copy(alpha = 0.72f)
+                    color = pal.cardText
                 )
             }
         }
@@ -336,10 +370,11 @@ internal fun ProfileSettingsScreenContent(
 
 @Composable
 private fun MetricTile(title: String, label: String, modifier: Modifier = Modifier) {
-    val isDark = LocalIsDarkTheme.current
+    val pal = LocalKathirmunaiPalette.current
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = if (isDark) Color(0x28FFFFFF) else Color(0x14103438),
+        color = pal.secondaryBtnContainer,
+        border = BorderStroke(1.dp, pal.outline.copy(alpha = 0.7f)),
         modifier = modifier
     ) {
         Column(
@@ -350,12 +385,12 @@ private fun MetricTile(title: String, label: String, modifier: Modifier = Modifi
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = if (isDark) BrandColors.DawnGoldBright else BrandColors.DeepPine
+                color = pal.secondaryBtnContent
             )
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall,
-                color = if (isDark) BrandColors.SlateLight else BrandColors.Slate,
+                color = pal.cardSubText,
                 maxLines = 1
             )
         }
@@ -369,10 +404,11 @@ private fun SegmentedChoice(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val pal = LocalKathirmunaiPalette.current
     Surface(
         shape = CircleShape,
-        color = if (selected) BrandColors.DeepPine else Color(0x1F103438),
-        border = BorderStroke(1.dp, if (selected) BrandColors.DawnGold else Color.Transparent),
+        color = if (selected) pal.chipSelectedContainer else pal.chipUnselectedContainer,
+        border = BorderStroke(1.dp, pal.outline),
         modifier = modifier
             .clip(CircleShape)
             .clickable(onClick = onClick)
@@ -384,10 +420,8 @@ private fun SegmentedChoice(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                color = if (selected) BrandColors.PureWhite else {
-                    if (LocalIsDarkTheme.current) BrandColors.OffWhite else BrandColors.DeepPine
-                },
+                fontWeight = FontWeight.Bold,
+                color = if (selected) pal.chipSelectedContent else pal.chipUnselectedContent,
                 maxLines = 1
             )
         }
@@ -401,10 +435,7 @@ private fun SettingsRow(
     subtitle: String,
     onClick: () -> Unit
 ) {
-    val isDark = LocalIsDarkTheme.current
-    val cardText = if (isDark) BrandColors.OffWhite else BrandColors.DeepPine
-    val subText = if (isDark) BrandColors.SlateLight else BrandColors.Slate
-
+    val pal = LocalKathirmunaiPalette.current
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -413,11 +444,11 @@ private fun SettingsRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = cardText, modifier = Modifier.size(20.dp))
+        Icon(imageVector = icon, contentDescription = null, tint = pal.cardText, modifier = Modifier.size(20.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, style = MaterialTheme.typography.bodyMedium, color = cardText, fontWeight = FontWeight.Medium)
-            Text(text = subtitle, style = MaterialTheme.typography.labelSmall, color = subText)
+            Text(text = title, style = MaterialTheme.typography.bodyMedium, color = pal.cardText, fontWeight = FontWeight.Medium)
+            Text(text = subtitle, style = MaterialTheme.typography.labelSmall, color = pal.cardSubText)
         }
-        Icon(imageVector = KathirmunaiIcons.ChevronRight, contentDescription = null, tint = subText, modifier = Modifier.size(18.dp))
+        Icon(imageVector = KathirmunaiIcons.ChevronRight, contentDescription = null, tint = pal.cardSubText, modifier = Modifier.size(18.dp))
     }
 }

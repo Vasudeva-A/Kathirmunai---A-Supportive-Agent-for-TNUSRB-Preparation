@@ -14,13 +14,51 @@ An **offline-first, privacy-first Tamil & English AI study assistant** for Tamil
 
 | Phase | Scope | Status |
 |---|---|---|
-| **Phase 0** | Portable isolated toolchain (`cmdline-tools 19.0`, JDK 17, Gradle 8.13, SDK API 36), `.gitignore`, env scripts, `scripts/report-space`, README, scaffold, blank APK, initial Git push | **Complete** |
-| **Phase 1** | Branding (Variant A "Nib of Dawn"), small-size & safe-zone icons, Android 13 monochrome icon, 5.5s pure Compose Canvas intro, `:ui` module, Noto variable fonts, bilingual Tamil/English switcher, bottom-nav shell, unit tests | **Complete** |
-| **Phase 2A** | `:security` (Android Keystore AES-256-GCM + SHA-256 verifier), `:data` (Room + SQLCipher `4.12.0`, canonical JSON schema, verified pack importer), `:exam` (mock test engine, evaluation, weak-area analyzer, daily planner), UI status & attribution wiring | **Complete** |
-| **Phase 2B** | Official TNUSRB 2021–2025 SI PYQ ingestion (`tools/pyq-ingest/`): config-driven parser, review HTML, `apply_decisions.py`, schema tests, neutral Vision vs Google OCR benchmark (`ocr_benchmark_tet.html`); `JR_2023_TET` (`100` Qs, `83` valid 4-option rows seeded as `needs_review`) & `SI_2025_Syllabus` (`20` topics) bundled; `JR_2023_Open` split into 10 chunks | **Bundled (TET + Syllabus); Open ready for OCR** |
-| **Phase 3** | On-device AI tutor: pure-Kotlin offline BM25/TF-IDF RAG (`:ai`), SAF `.txt`/`.md` note chunking, optional `.gguf` local model slot with SHA-256 verification, offline exam guidance & notifications | **Complete** |
-| **Phase 4** | Offline Tamil/English voice chat (`:voice`): built-in `TextToSpeech` + `SpeechRecognizer` (`EXTRA_PREFER_OFFLINE = true`), runtime `RECORD_AUDIO` requested only on mic tap | **Complete** |
-| **Phase 5** | Offline Study Visual Generator (pure Compose/Canvas 1080×1350 PNG revision cards), Keystore-backed 4-digit PIN lock (`PBKDF2-HMAC-SHA256`), frosted sage-teal glassmorphic animated UI (`assets/design.jpg`), `arm64-v8a` release split (`9.40 MB`) | **Complete** |
+| **Phase 0** | Portable isolated toolchain (`cmdline-tools 19.0`, JDK 17, Gradle 8.13, SDK API 36), `.gitignore`, env scripts, `scripts/report-space`, README, scaffold, blank APK, initial Git push | Done |
+| **Phase 1** | Branding (Variant A "Nib of Dawn"), small-size & safe-zone icons, Android 13 monochrome icon, 5.5s pure Compose Canvas intro, `:ui` module, Noto variable fonts, bilingual Tamil/English switcher, bottom-nav shell, unit tests | Done |
+| **Phase 2A** | `:security` (Android Keystore AES-256-GCM + SHA-256 verifier), `:data` (Room + SQLCipher `4.12.0`, canonical JSON schema, verified pack importer with version upgrade support), `:exam` (mock test engine, evaluation, weak-area analyzer, daily planner) | Done |
+| **Phase 2B** | Official TNUSRB 2021–2025 SI PYQ ingestion (`tools/pyq-ingest/`): config-driven parser, gated review HTML (`20/20` sample check before bulk unflagged approval), `apply_decisions.py` (`verification_method` audit), `JR_2023_TET` (`83` valid 4-option rows seeded as `needs_review`) & `SI_2025_Syllabus` (`20` topics) bundled | Partial — TET unverified OCR bundled; Open/Dept/2022 pending |
+| **Phase 3** | Offline **retrieval-only** search (`:ai`, BM25/TF-IDF with relevance threshold & citations, SAF `.txt`/`.md` note chunking, `.gguf` metadata slot only — **no generative LLM integrated yet**) | Partial — retrieval search only |
+| **Phase 4** | Offline Tamil/English voice wrappers (`:voice`): Android `TextToSpeech` + `SpeechRecognizer` (`EXTRA_PREFER_OFFLINE = true`), runtime `RECORD_AUDIO` on mic tap | Needs device testing |
+| **Phase 5** | Offline Study Visual Studio (Compose/Canvas `1080×1350` PNG revision cards), Keystore-backed 4-digit PIN lock (`PBKDF2-HMAC-SHA256`), frosted UI + WCAG-audited dark/light opaque controls | Built — needs device QA |
+| **v1.0.1** | Stabilisation pass addressing real-device feedback (`docs/bug-triage.md`): persistent `BuildConfig.DEBUG`-default unverified toggle, pack version upgrades, mock flow fixes, opaque dark-theme controls + WCAG test, honest BM25 retrieval threshold + 10+10 tests, gated review HTML | Verified on JVM & debug APK build |
+
+---
+
+## Honest Status (`v1.0.1`, `versionCode = 5`)
+
+### What works today (unit-tested / code-verified)
+- Offline bilingual Tamil/English UI (`res/values` + `res/values-ta`), System/Light/Dark themes with **WCAG-verified opaque buttons, chips, keypad & nav bar** (`ContrastAuditTest`).
+- Bundled official `SI_2025_Syllabus.json` (`20` topics) and `JR_2023_TET` (`83` valid 4-option OCR rows imported verbatim as `needs_review`; `17` blank-option rows safely skipped).
+- Persistent `"Include unverified (OCR) questions"` toggle (ON by default in **debug** builds via `BuildConfig.DEBUG`, OFF by default in **release** builds), clearly shown in both **Study** and **Profile**, with `"Unverified (OCR): check the source"` badge and TNUSRB attribution on every unverified item.
+- Study screen shows live counts (`Verified X • Unverified Y • Total Z`) and helpful filter-specific empty states.
+- Pack importer supports **version upgrades** (`1.0.0` → `1.1.0`) updating question rows by primary key ID without deleting `mock_attempts`, `mock_answers`, `bookmarks`, or `syllabus_topics`.
+- Timed Mock Test uses the shared toggle, safely runs `min(requested, available)` with a visible notice when shortened, supports Prev/Next, Mark for Review, Pause/Resume, auto-submit on timer end, and persists attempts safely via `LaunchedEffect`.
+- Offline Source Search (`:ai`) performs **BM25/TF-IDF keyword retrieval only** (NOT a generative LLM), enforces a minimum relevance threshold (`1.6`), prints exact source citations (`year`, `paper`, `Q#`), and replies `"I could not find this in my sources"` below threshold.
+- Human review HTML (`data/review/jr2023_tet.html`) gates `"Approve all unflagged"` behind checking all 20 items of a random sample (`Sample checked: 20/20`), recording `verification_method="sample_checked_bulk"` vs `"individual"` in `apply_decisions.py` audit output.
+
+### Known limitations
+- **Zero human-verified questions bundled yet:** all 83 seeded `JR_2023_TET` items remain `needs_review` until reviewed via `data/review/jr2023_tet.html`.
+- **No generative on-device LLM yet:** the **Search** tab is BM25 keyword retrieval, not a conversational AI model. Linking a `.gguf` file only records its name/size/SHA-256 metadata — no inference runtime is bundled.
+- **No 2023 Open/Dept or 2022 question packs bundled yet** (`JR_2023_Open_Qns.pdf` is split into 10 chunks in `data/raw/split/jr2023_open/`).
+- **Release APK not updated/signed in v1.0.1:** this stabilisation pass built & verified the **debug APK** (`37.07 MB`).
+
+### Tested by automated unit tests (`30/30` JVM + `1/1` Python schema)
+- `ContrastAuditTest` (`2/2`): WCAG 2.1 contrast (`text >= 4.5:1`, `UI boundary >= 3.0:1`) for Light and Dark palettes.
+- `OfflineRagEngineTest` (`5/5`): 10 Tamil + 10 English real-data queries against bundled TET + Syllabus, threshold fallback, note chunking.
+- `ExamEnginesTest` (`6/6`): strict verified filtering, shortened pool, empty pool, pause/resume/auto-submit, full lifecycle -> attempt/answers history, weak areas & planner.
+- `QuestionPackImporterTest` (`5/5`): checksum verification, tampered rejection, duplicate/invalid detection, semver comparison, **upgrade-preserves-progress**.
+- `AppLanguageTest` (`8/8`): Tamil/English tag parsing, reducer updates, `ThemeMode`, `includeUnverified`.
+- `HashVerifierTest` (`2/2`) & `PinHasherTest` (`2/2`): SHA-256 constant-time check & PBKDF2-HMAC-SHA256 PIN hashing.
+- `tools/pyq-ingest/test_pack_schema.py` (`1/1`): Python pack schema compatibility with Kotlin `ignoreUnknownKeys = false`.
+
+### Needs real-phone testing (cannot be verified on headless JVM)
+- SQLCipher `4.12.0` native library load & Keystore AES-256-GCM DB open/re-open on Android API 26+.
+- On-device visual rendering of Light/Dark themes, Tamil variable font shaping, and Compose animations.
+- Actual Android `TextToSpeech` and offline `SpeechRecognizer` Tamil (`ta-IN`) language-pack availability & runtime `RECORD_AUDIO` prompt.
+- SAF document pickers (`.txt`/`.md` notes, `.gguf` hashing on large files, `.json` + manifest pack import).
+- End-to-end 4-digit PIN lock screen unlock/restart persistence and `1080×1350` PNG poster export on device storage.
+- Live Room SQLite `OnConflictStrategy.REPLACE` upgrade preserving real phone rows across app update.
 
 ---
 
@@ -40,17 +78,6 @@ An **offline-first, privacy-first Tamil & English AI study assistant** for Tamil
 
 ### Phase 0, Phase 1 & Phase 2A
 - Portable isolated toolchain (`.tools/`), Variant A branding + 4-ray adaptive/monochrome icons inside 66dp safe zone, 5.5s pure Compose Canvas intro, `:ui`, `:security`, `:data` (Room `2.7.2` + SQLCipher `4.12.0`), `:exam`, verified pack importer, **15/15 unit tests passing**, debug APK `36.74 MB` (`versionName 0.3.0`), `aapt2` verified (zero runtime/network permissions).
-
-### Full Offline App (`v1.0.0`, `versionCode = 4`)
-- **Modules:** `:app`, `:ui`, `:security`, `:data`, `:exam`, `:ai`, `:voice`.
-- **UI & Design:** Frosted sage-teal glassmorphic animated UI modeled on `assets/design.jpg` (`GlassBackdrop`, `GlassCard`, `GlassCircularRing`, `GlassBarChart`, `GlassWaveSparkline`, and floating pill bottom nav: **Home**, **Study**, **Stats**, **AI**, **Profile**), System/Light/Dark theme toggle, bilingual Tamil/English switching everywhere, and 5.5s Variant A Canvas intro.
-- **Data & Exam Engine (`AssetPackSeeder`):** Auto-seeds official `SI_2025_Syllabus` (`20` topics) and `JR_2023_TET` (`100` rows in pack; `83` valid 4-option rows imported verbatim as `needs_review` with SHA-256 verification; `17` blank-option rows safely skipped). Practice offers an explicit opt-in **"Include needs-review items"** toggle (OFF by default); Mock Tests strictly filter to `verified` with an explicit Preview Mock button.
-- **AI Tutor (`:ai`) & Voice (`:voice`):** Pure-Kotlin BM25/TF-IDF RAG over live questions + syllabus + SAF-imported `.txt`/`.md` notes (zero network calls, 0 MB model), optional `.gguf` local model slot (SHA-256 verified), offline-preferring Android TTS & STT (runtime `RECORD_AUDIO` requested only on mic tap).
-- **Study Visual Studio (Phase 5):** Pure Compose + Android Canvas `1080×1350` revision flashcard / formula poster generator with Variant A branding and 3 theme presets, saving PNGs to app-private storage (zero storage permissions).
-- **Security Hardening:** Optional 4-digit PIN lock (`PBKDF2-HMAC-SHA256`, 120k iterations, random 16-byte salt, wrapped in Android Keystore AES-256-GCM), SQLCipher `4.12.0` encrypted Room DB, `allowBackup=false`, `usesCleartextTraffic=false`, **zero** `INTERNET`/storage/location/camera/telemetry permissions (only optional `RECORD_AUDIO` + AndroidX `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`).
-- **Verification:** **21/21 unit tests passing** (`OfflineRagEngineTest`: 3, `QuestionPackImporterTest`: 3, `ExamEnginesTest`: 4, `HashVerifierTest`: 2, `PinHasherTest`: 2, `AppLanguageTest`: 7).
-  - Universal Debug APK: **`37.05 MB`** (`38,844,972` bytes)
-  - `arm64-v8a` Release APK (R8 minified + resource-shrunk, unsigned): **`9.40 MB`** (`9,860,843` bytes)
 
 ### Phase 2B — Current Status
 - All 13 approved official TNUSRB PDFs downloaded into `data/raw/` (gitignored, `77.47 MB`) and hashed in **Sources**.
@@ -108,14 +135,14 @@ All PDFs are stored locally in `data/raw/` (gitignored; **never committed**).
 | Folder | Size |
 |---|---:|
 | `.tools/` (portable JDK, Android SDK, Gradle) | 859.96 MB |
-| `.cache/` (Gradle, Android, tool caches) | 1.71 GB |
+| `.cache/` (Gradle, Android, tool caches) | 1.73 GB |
 | `models/` (offline AI models) | 63 B |
-| `build/` (all project build outputs) | 341.59 MB |
-| `.git/` (repository metadata) | 1.93 MB |
-| Source, scripts & docs _(incl. gitignored `data/raw/`, `data/review/`, `.venv/`)_ | 120.88 MB |
-| **Total project folder** | **3.00 GB** |
+| `build/` (all project build outputs) | 341.94 MB |
+| `.git/` (repository metadata) | 2.03 MB |
+| Source, scripts & docs _(incl. gitignored `data/raw/`, `data/review/`, `.venv/`)_ | 121.25 MB |
+| **Total project folder** | **3.03 GB** |
 
-_Generated on 2026-12-19 21:06:45 +05:30 by `scripts/report-space.ps1`._
+_Generated on 2026-12-19 21:25:48 +05:30 by `scripts/report-space.ps1`._
 
 ---
 

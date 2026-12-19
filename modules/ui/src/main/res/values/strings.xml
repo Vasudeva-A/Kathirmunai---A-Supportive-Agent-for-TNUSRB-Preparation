@@ -11,7 +11,7 @@
     <string name="nav_home">Home</string>
     <string name="nav_study">Study</string>
     <string name="nav_stats">Stats</string>
-    <string name="nav_ai_tutor">AI</string>
+    <string name="nav_ai_tutor">Search</string>
     <string name="nav_settings">Profile</string>
 
     <!-- Home -->
@@ -32,8 +32,11 @@
     <string name="tab_practice">Practice</string>
     <string name="tab_mock">Mock Test</string>
     <string name="tab_syllabus">Syllabus</string>
-    <string name="practice_include_review">Include needs-review items</string>
-    <string name="practice_empty_verified">No human-verified questions yet. Turn on "Include needs-review items" above to preview the bundled JR 2023 TET questions.</string>
+    <string name="practice_include_review">Include unverified (OCR) questions</string>
+    <string name="practice_include_review_desc">OCR-extracted questions have not been manually verified yet. Check the printed TNUSRB source.</string>
+    <string name="bank_counts_line">Verified: %1$d  •  Unverified: %2$d  •  Total: %3$d</string>
+    <string name="practice_empty_verified">0 verified questions match your current filters (%1$d unverified OCR questions exist in the bank). Turn on "Include unverified (OCR) questions" to practice them.</string>
+    <string name="practice_empty_filter">No questions match year %1$s with the current filter. Reset filters or enable unverified questions.</string>
     <string name="practice_bookmark">Bookmark</string>
     <string name="practice_speak">Read aloud</string>
     <string name="practice_next">Next</string>
@@ -42,15 +45,17 @@
     <string name="practice_correct">Correct!</string>
     <string name="practice_wrong">Answer: %1$s</string>
     <string name="question_source_format">TNUSRB • %1$d • %2$s • Series %3$s • Q%4$d</string>
-    <string name="badge_needs_review">Needs Review</string>
+    <string name="badge_needs_review">Unverified (OCR): check the source</string>
     <string name="badge_verified">Verified</string>
 
     <!-- Mock Test -->
     <string name="mock_title">Timed Mock Test</string>
-    <string name="mock_subtitle">Default uses verified questions only. Use quick preview when practising needs-review items.</string>
+    <string name="mock_subtitle">Uses your "Include unverified (OCR) questions" setting. Runs with available questions if fewer than requested.</string>
     <string name="mock_start_10">Start 10-Question Drill (10m)</string>
     <string name="mock_start_20">Start 20-Question Drill (20m)</string>
-    <string name="mock_start_preview">Start Preview Mock (includes needs-review)</string>
+    <string name="mock_start_preview">Start Quick Drill (all eligible, up to 15 Qs)</string>
+    <string name="mock_shortened_notice">Note: Only %1$d eligible question(s) available for the %2$d-question drill. Running with %1$d.</string>
+    <string name="mock_empty_notice">0 eligible questions available. Turn on "Include unverified (OCR) questions" to take a drill.</string>
     <string name="mock_pause">Pause</string>
     <string name="mock_resume">Resume</string>
     <string name="mock_mark_review">Mark for review</string>
@@ -73,17 +78,17 @@
     <string name="stats_weak_area">Focus area</string>
     <string name="stats_none_yet">Complete a mock test to see analytics</string>
 
-    <!-- AI Tutor & Visual Studio -->
-    <string name="ai_title">Offline AI Tutor</string>
-    <string name="ai_subtitle">Built-in BM25 RAG + optional local GGUF model slot</string>
-    <string name="ai_input_hint">Ask in Tamil or English…</string>
-    <string name="ai_send">Ask</string>
+    <!-- Offline Retrieval Search & Visual Studio -->
+    <string name="ai_title">Offline Source Search</string>
+    <string name="ai_subtitle">Answers are found from your question bank, syllabus and notes (BM25 retrieval — no generative LLM yet)</string>
+    <string name="ai_input_hint">Search keywords in Tamil or English…</string>
+    <string name="ai_send">Find</string>
     <string name="ai_import_note">Import Note (.txt/.md)</string>
     <string name="ai_import_gguf">Link Local Model (.gguf)</string>
     <string name="ai_visual_studio">Study Poster</string>
-    <string name="ai_notes_count">Indexed docs: %1$d</string>
-    <string name="ai_model_none">No external LLM linked (using built-in offline RAG)</string>
-    <string name="ai_model_linked">Model linked: %1$s (%2$s)</string>
+    <string name="ai_notes_count">Indexed sources: %1$d</string>
+    <string name="ai_model_none">Retrieval-only mode (BM25 keyword search; no generative model loaded)</string>
+    <string name="ai_model_linked">Model metadata saved: %1$s (%2$s) — inference runtime not yet integrated</string>
     <string name="ai_voice_listening">Listening…</string>
     <string name="poster_title">Offline Revision Card</string>
     <string name="poster_save">Save PNG Locally</string>
@@ -109,7 +114,7 @@
     <string name="settings_replay_intro">Replay Intro Animation</string>
     <string name="settings_privacy_title">Privacy &amp; Security</string>
     <string name="settings_privacy_body">AES-256 SQLCipher DB with Keystore key. Zero INTERNET permission, zero ads, zero telemetry. Microphone requested only when you tap Voice.</string>
-    <string name="settings_version_label">Version 1.0.0 (Offline Complete Build)</string>
+    <string name="settings_version_label">Version 1.0.1 (Stabilisation Pass)</string>
     <string name="bank_status_title">Encrypted Question Bank</string>
     <string name="bank_verified_count">Verified: %1$d</string>
     <string name="bank_review_count">Needs review: %1$d</string>

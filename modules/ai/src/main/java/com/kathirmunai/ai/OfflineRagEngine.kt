@@ -3,7 +3,10 @@ package com.kathirmunai.ai
 import kotlin.math.ln
 
 /**
- * Pure-Kotlin offline BM25 / TF-IDF retrieval engine for Tamil & English text.
+ * Pure-Kotlin offline RETRIEVAL-ONLY search engine (BM25/TF-IDF) for Tamil & English text.
+ * NOT a generative LLM — it finds matching passages from your local question bank,
+ * syllabus, and imported notes, and returns their exact source citations.
+ *
  * Runs 100% on-device with ZERO network calls and ZERO model download required.
  */
 data class RagDocument(
@@ -25,7 +28,7 @@ data class ChatMessage(
     val isUser: Boolean,
     val text: String,
     val citations: List<String> = emptyList(),
-    val engineLabel: String = "offline_rag_bm25",
+    val engineLabel: String = "offline_bm25_retrieval",
     val timestampMs: Long = System.currentTimeMillis()
 )
 
@@ -41,6 +44,23 @@ object OfflineRagEngine {
     private const val K1 = 1.5
     private const val B = 0.75
 
+    /**
+     * Minimum BM25 relevance score required to show a result.
+     * Queries scoring below this return an honest "I could not find this in my sources" message.
+     */
+    const val DEFAULT_MIN_SCORE = 1.6
+
+    private val EN_STOPWORDS = setOf(
+        "the", "is", "are", "was", "were", "what", "which", "who", "how", "when", "where",
+        "why", "and", "for", "from", "with", "about", "that", "this", "into", "does", "did",
+        "can", "will", "you", "your", "tell", "give", "find", "show", "explain", "mean", "meaning"
+    )
+
+    private val TA_STOPWORDS = setOf(
+        "என்ன", "எது", "யார்", "எங்கே", "எப்போது", "எப்படி", "மற்றும்", "அல்லது",
+        "என்ற", "இது", "அந்த", "இந்த", "ஒரு", "பற்றி", "சொல்", "கூறுக", "ஆகும்"
+    )
+
     // Unicode-aware tokenizer supporting Tamil (\u0B80-\u0BFF) + Latin + digits
     private val TOKEN_REGEX = Regex("[\\p{L}\\p{M}\\p{N}]+")
 
@@ -50,8 +70,19 @@ object OfflineRagEngine {
             .filter { it.length >= 2 }
             .toList()
 
-    fun search(query: String, documents: List<RagDocument>, topK: Int = 5): List<RagHit> {
-        val queryTokens = tokenize(query).distinct()
+    private fun tokenizeQuery(query: String): List<String> {
+        val raw = tokenize(query).distinct()
+        val filtered = raw.filter { it !in EN_STOPWORDS && it !in TA_STOPWORDS }
+        return if (filtered.isNotEmpty()) filtered else raw
+    }
+
+    fun search(
+        query: String,
+        documents: List<RagDocument>,
+        topK: Int = 5,
+        minScore: Double = DEFAULT_MIN_SCORE
+    ): List<RagHit> {
+        val queryTokens = tokenizeQuery(query)
         if (queryTokens.isEmpty() || documents.isEmpty()) return emptyList()
 
         val tokenizedDocs = documents.map { tokenize(it.title + " " + it.text) }
@@ -83,7 +114,7 @@ object OfflineRagEngine {
                 score += idf * ((tf * (K1 + 1.0)) / denom)
             }
 
-            if (score > 0.0) {
+            if (score >= minScore) {
                 val snippet = buildSnippet(documents[idx].text, queryTokens)
                 hits += RagHit(documents[idx], score, snippet)
             }
@@ -108,52 +139,54 @@ object OfflineRagEngine {
     }
 
     /**
-     * Generates a strictly grounded offline answer with citations (never hallucinates).
+     * Returns matching passages with explicit citations (year, paper, Q# / syllabus / note).
+     * Never fabricates or generates prose — returns an explicit "not found" message when below threshold.
      */
     fun answerQuery(
         query: String,
         documents: List<RagDocument>,
-        isTamil: Boolean
+        isTamil: Boolean,
+        minScore: Double = DEFAULT_MIN_SCORE
     ): ChatMessage {
-        val hits = search(query, documents, topK = 3)
+        val hits = search(query, documents, topK = 3, minScore = minScore)
         if (hits.isEmpty()) {
             val fallback = if (isTamil) {
-                "உள்ளூர் வினாத்தொகுப்பு மற்றும் பாடத்திட்டத்தில் இதற்குப் பொருத்தமான தகவல் கிடைக்கவில்லை. கீழ்க்கண்ட முக்கியச் சொற்கள் அல்லது உங்கள் சொந்த குறிப்பு (.txt/.md) கோப்பைச் சேர்த்து மீண்டும் முயற்சிக்கவும்."
+                "எனது உள்ளூர் ஆதாரங்களில் இதைக் கண்டறிய முடியவில்லை. வேறு முக்கியச் சொல்லை முயற்சிக்கவும் அல்லது .txt/.md குறிப்பைச் சேர்க்கவும்."
             } else {
-                "No grounded match was found in your offline syllabus, question bank, or imported notes. Try another keyword or import a .txt/.md study note below."
+                "I could not find this in my sources. Try a specific Tamil or English keyword from the syllabus, question bank, or import a .txt/.md note."
             }
             return ChatMessage(
-                id = "ai-${System.nanoTime()}",
+                id = "ret-${System.nanoTime()}",
                 isUser = false,
                 text = fallback,
                 citations = emptyList(),
-                engineLabel = "offline_rag_bm25"
+                engineLabel = "offline_bm25_retrieval"
             )
         }
 
         val header = if (isTamil) {
-            "உள்ளூர் தரவுகளிலிருந்து கண்டறிந்த தகவல்கள்:\n\n"
+            "உங்கள் உள்ளூர் ஆதாரங்களிலிருந்து கிடைத்த பொருத்தங்கள் (தேடல் மட்டும்):\n\n"
         } else {
-            "Grounded matches from your offline library:\n\n"
+            "Found in your offline sources (retrieval only):\n\n"
         }
         val body = hits.mapIndexed { idx, h ->
-            val tag = if (h.document.reviewStatus == "verified") "" else {
-                if (isTamil) " [ஆய்வில்]" else " [needs_review]"
+            val statusTag = if (h.document.reviewStatus == "verified") "" else {
+                if (isTamil) " [சரிபார்க்கப்படாத OCR]" else " [Unverified OCR]"
             }
-            "${idx + 1}. ${h.document.title}$tag\n${h.snippet}"
+            "${idx + 1}. ${h.document.sourceCitation}$statusTag\n${h.snippet}"
         }.joinToString("\n\n")
 
         return ChatMessage(
-            id = "ai-${System.nanoTime()}",
+            id = "ret-${System.nanoTime()}",
             isUser = false,
             text = header + body,
             citations = hits.map { it.document.sourceCitation },
-            engineLabel = "offline_rag_bm25"
+            engineLabel = "offline_bm25_retrieval"
         )
     }
 
     /**
-     * Splits an imported plain-text study note into overlapping RAG chunks.
+     * Splits an imported plain-text study note into overlapping retrieval chunks.
      */
     fun chunkTextNote(
         noteTitle: String,
@@ -187,7 +220,7 @@ object OfflineRagEngine {
 }
 
 /**
- * Curated offline exam guidance ("How to Crack TNUSRB SI") & local exam notification feed.
+ * Curated offline exam guidance ("How to Crack TNUSRB SI") & local exam info cards.
  */
 object OfflineGuidance {
     data class GuideCard(

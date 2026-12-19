@@ -67,7 +67,9 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContent {
             val scope = rememberCoroutineScope()
-            var session by remember { mutableStateOf(prefs.loadSessionState()) }
+            var session by remember {
+                mutableStateOf(prefs.loadSessionState(defaultIncludeUnverified = BuildConfig.DEBUG))
+            }
 
             var pinLockEnabled by remember { mutableStateOf(pinLockManager.isLockEnabled()) }
             var isUnlocked by remember { mutableStateOf(!pinLockManager.isLockEnabled()) }
@@ -295,6 +297,7 @@ class MainActivity : AppCompatActivity() {
                                 currentLanguage = session.language,
                                 themeMode = session.themeMode,
                                 voiceEnabled = session.voiceEnabled,
+                                includeUnverified = session.includeUnverified,
                                 pinLockEnabled = pinLockEnabled,
                                 bankStats = bankStats,
                                 allQuestions = allQuestions,
@@ -319,6 +322,10 @@ class MainActivity : AppCompatActivity() {
                                     session = session.copy(voiceEnabled = enabled)
                                     prefs.setVoiceEnabled(enabled)
                                     if (!enabled) ttsController?.stop()
+                                },
+                                onToggleIncludeUnverified = { include ->
+                                    session = UiSessionReducer.setIncludeUnverified(session, include)
+                                    prefs.setIncludeUnverified(include)
                                 },
                                 onTogglePinLock = {
                                     pinError = null

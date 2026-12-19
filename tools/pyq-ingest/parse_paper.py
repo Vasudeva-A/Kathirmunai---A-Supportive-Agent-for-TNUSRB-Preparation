@@ -462,14 +462,36 @@ def build_review_html(cfg: dict, records: list[dict], norm_log: dict[str, int]) 
   <button onclick="filterCards('needs-review')">Flagged ({flagged})</button>
   <button onclick="filterCards('clean-candidate')">Unflagged ({clean_struct})</button>
   <button onclick="sampleUnflagged20()">Random sample of 20 unflagged</button>
+  <span id="sampleCounter" style="font-size:12px;font-weight:700;padding:6px 10px;background:#fef3c7;color:#664100;border-radius:8px;border:1px solid #f4b942;">Sample checked: 0/20</span>
+  <button id="approveAllUnflaggedBtn" disabled onclick="approveAllUnflagged()" title="Check all 20 items in the random sample first">Approve all unflagged</button>
   <button class="primary" onclick="exportDecisions()">Export Decisions JSON</button>
 </div>
 {''.join(cards)}
 <script>
+const sampleQnos = new Set();
+const bulkApprovedQnos = new Set();
+
 function filterCards(mode) {{
   document.querySelectorAll('.card').forEach(c => {{
     c.style.display = (mode === 'all' || c.dataset.status === mode) ? '' : 'none';
   }});
+}}
+function updateSampleCounter() {{
+  let checked = 0;
+  sampleQnos.forEach(qno => {{
+    const chosen = document.querySelector(`input[name="dec_${{qno}}"]:checked`)?.value || 'pending';
+    if (chosen === 'approve' || chosen === 'fix' || chosen === 'reject') checked++;
+  }});
+  const badge = document.getElementById('sampleCounter');
+  const btn = document.getElementById('approveAllUnflaggedBtn');
+  if (sampleQnos.size === 0) {{
+    badge.textContent = 'Sample checked: 0/20';
+    btn.disabled = true;
+    return;
+  }}
+  const target = Math.min(20, sampleQnos.size);
+  badge.textContent = `Sample checked: ${{checked}}/${{target}}`;
+  btn.disabled = checked < target;
 }}
 function sampleUnflagged20() {{
   const unflagged = Array.from(document.querySelectorAll('.card.clean-candidate'));
@@ -478,10 +500,43 @@ function sampleUnflagged20() {{
     [unflagged[i], unflagged[j]] = [unflagged[j], unflagged[i]];
   }}
   const picked = new Set(unflagged.slice(0, 20));
+  sampleQnos.clear();
+  picked.forEach(c => sampleQnos.add(Number(c.dataset.qno)));
   document.querySelectorAll('.card').forEach(c => {{
     c.style.display = picked.has(c) ? '' : 'none';
   }});
+  updateSampleCounter();
 }}
+function approveAllUnflagged() {{
+  const target = Math.min(20, sampleQnos.size);
+  let checked = 0;
+  sampleQnos.forEach(qno => {{
+    const chosen = document.querySelector(`input[name="dec_${{qno}}"]:checked`)?.value || 'pending';
+    if (chosen === 'approve' || chosen === 'fix' || chosen === 'reject') checked++;
+  }});
+  if (target === 0 || checked < target) return;
+  document.querySelectorAll('.card.clean-candidate').forEach(c => {{
+    const qno = Number(c.dataset.qno);
+    const current = document.querySelector(`input[name="dec_${{qno}}"]:checked`)?.value || 'pending';
+    if (current === 'pending') {{
+      const approveRadio = document.querySelector(`input[name="dec_${{qno}}"][value="approve"]`);
+      if (approveRadio) {{
+        approveRadio.checked = true;
+        bulkApprovedQnos.add(qno);
+      }}
+    }}
+  }});
+  filterCards('clean-candidate');
+  updateSampleCounter();
+}}
+document.addEventListener('change', (ev) => {{
+  if (ev.target && ev.target.type === 'radio' && ev.target.name.startsWith('dec_')) {{
+    const qno = Number(ev.target.name.replace('dec_', ''));
+    // Any manual change marks the question as individually reviewed
+    bulkApprovedQnos.delete(qno);
+    updateSampleCounter();
+  }}
+}});
 function exportDecisions() {{
   const ts = new Date().toISOString();
   const decisions = [];
@@ -500,9 +555,13 @@ function exportDecisions() {{
     if (qFix) corrected_fields.question_ta = qFix;
     if (Object.keys(optFixes).length > 0) corrected_fields.options_ta = optFixes;
     if (note) corrected_fields.note = note;
+    const verification_method = (chosen === 'pending')
+      ? null
+      : (bulkApprovedQnos.has(qno) ? 'sample_checked_bulk' : 'individual');
     decisions.push({{
       question_no: qno,
       decision: chosen,
+      verification_method,
       corrected_fields,
       original_ocr_text: orig.raw_block || '',
       timestamp: ts

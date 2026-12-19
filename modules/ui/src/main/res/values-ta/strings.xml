@@ -11,7 +11,7 @@
     <string name="nav_home">முகப்பு</string>
     <string name="nav_study">படிப்பு</string>
     <string name="nav_stats">புள்ளிவிவரம்</string>
-    <string name="nav_ai_tutor">AI</string>
+    <string name="nav_ai_tutor">தேடல்</string>
     <string name="nav_settings">சுயவிவரம்</string>
 
     <!-- Home -->
@@ -32,8 +32,11 @@
     <string name="tab_practice">பயிற்சி</string>
     <string name="tab_mock">மாதிரி</string>
     <string name="tab_syllabus">பாடத்திட்டம்</string>
-    <string name="practice_include_review">ஆய்வில் உள்ள வினாக்களையும் காட்டு</string>
-    <string name="practice_empty_verified">மனித சரிபார்ப்பு முடிந்த வினாக்கள் இன்னும் இல்லை. இணைக்கப்பட்ட JR 2023 TET வினாக்களைக் காண மேலுள்ள தேர்வுப்பெட்டியை இயக்கவும்.</string>
+    <string name="practice_include_review">சரிபார்க்கப்படாத (OCR) வினாக்களையும் காட்டு</string>
+    <string name="practice_include_review_desc">OCR வினாக்கள் இன்னும் மனித சரிபார்ப்பு செய்யப்படவில்லை. அசல் TNUSRB வினாத்தாளைச் சரிபார்க்கவும்.</string>
+    <string name="bank_counts_line">சரிபார்த்தவை: %1$d  •  சரிபார்க்கப்படாதவை: %2$d  •  மொத்தம்: %3$d</string>
+    <string name="practice_empty_verified">தேர்ந்தெடுத்த வடிகட்டலில் சரிபார்க்கப்பட்ட வினாக்கள் இல்லை (%1$d சரிபார்க்கப்படாத OCR வினாக்கள் உள்ளன). பயிற்சி செய்ய மேலுள்ள தேர்வுப்பெட்டியை இயக்கவும்.</string>
+    <string name="practice_empty_filter">%1$s ஆண்டிற்குப் பொருந்தும் வினாக்கள் இல்லை. வடிகட்டலை மாற்றவும்.</string>
     <string name="practice_bookmark">சேமி</string>
     <string name="practice_speak">வாசித்துக் காட்டு</string>
     <string name="practice_next">அடுத்தது</string>
@@ -42,15 +45,17 @@
     <string name="practice_correct">சரியான விடை!</string>
     <string name="practice_wrong">சரியான விடை: %1$s</string>
     <string name="question_source_format">TNUSRB • %1$d • %2$s • தொடர் %3$s • வினா %4$d</string>
-    <string name="badge_needs_review">ஆய்வில் உள்ளது</string>
+    <string name="badge_needs_review">சரிபார்க்கப்படாத (OCR): மூலத்தைச் சரிபார்க்கவும்</string>
     <string name="badge_verified">சரிபார்க்கப்பட்டது</string>
 
     <!-- Mock Test -->
     <string name="mock_title">நேரக்கட்டுப்பாட்டு மாதிரித் தேர்வு</string>
-    <string name="mock_subtitle">இயல்புநிலையில் சரிபார்க்கப்பட்ட வினாக்கள் மட்டுமே. ஆய்வு வினாக்களுக்கு முன்னோட்டத்தை இயக்கவும்.</string>
+    <string name="mock_subtitle">சரிபார்க்கப்படாத OCR அமைப்பைப் பின்பற்றுகிறது. குறைவான வினாக்கள் இருந்தால் கிடைப்பவற்றைக்கொண்டு நடத்தும்.</string>
     <string name="mock_start_10">10 வினாப் பயிற்சி (10 நிமி)</string>
     <string name="mock_start_20">20 வினாப் பயிற்சி (20 நிமி)</string>
-    <string name="mock_start_preview">முன்னோட்டத் தேர்வு (ஆய்வு வினாக்களுடன்)</string>
+    <string name="mock_start_preview">விரைவுத் தேர்வு (கிடைக்கும் 15 வினாக்கள் வரை)</string>
+    <string name="mock_shortened_notice">குறிப்பு: %2$d வினாத் தேர்வுக்கு %1$d வினாக்கள் மட்டுமே உள்ளன. %1$d வினாக்களுடன் தொடங்குகிறது.</string>
+    <string name="mock_empty_notice">தகுதியான வினாக்கள் இல்லை. பயிற்சி செய்ய சரிபார்க்கப்படாத OCR அமைப்பை இயக்கவும்.</string>
     <string name="mock_pause">இடைநிறுத்து</string>
     <string name="mock_resume">தொடர்</string>
     <string name="mock_mark_review">மீள்ஆய்விற்குக் குறி</string>
@@ -73,17 +78,17 @@
     <string name="stats_weak_area">கவனப் பகுதி</string>
     <string name="stats_none_yet">பகுப்பாய்வைக் காண மாதிரித் தேர்வை எழுதவும்</string>
 
-    <!-- AI Tutor & Visual Studio -->
-    <string name="ai_title">இணையமில்லா AI ஆசிரியர்</string>
-    <string name="ai_subtitle">உள்ளமைந்த BM25 RAG + விருப்பமான GGUF மாடல் இடம்</string>
-    <string name="ai_input_hint">தமிழ் அல்லது ஆங்கிலத்தில் கேட்கவும்…</string>
-    <string name="ai_send">கேள்</string>
+    <!-- Offline Retrieval Search & Visual Studio -->
+    <string name="ai_title">இணையமில்லா ஆதாரத் தேடல்</string>
+    <string name="ai_subtitle">வினாத்தொகுப்பு, பாடத்திட்டம் மற்றும் குறிப்புகளிலிருந்து பதில்கள் தேடப்படுகின்றன (BM25 தேடல் — உருவாக்கும் LLM இல்லை)</string>
+    <string name="ai_input_hint">தமிழ் அல்லது ஆங்கிலத்தில் முக்கியச் சொல்…</string>
+    <string name="ai_send">தேடு</string>
     <string name="ai_import_note">குறிப்பு சேர் (.txt/.md)</string>
     <string name="ai_import_gguf">உள்ளூர் மாடல் (.gguf)</string>
     <string name="ai_visual_studio">படிப்பு அட்டை</string>
-    <string name="ai_notes_count">ஆவணங்கள்: %1$d</string>
-    <string name="ai_model_none">வெளிப்புற LLM இணைக்கப்படவில்லை (உள்ளமைந்த RAG இயங்குகிறது)</string>
-    <string name="ai_model_linked">இணைக்கப்பட்ட மாடல்: %1$s (%2$s)</string>
+    <string name="ai_notes_count">ஆதாரங்கள்: %1$d</string>
+    <string name="ai_model_none">தேடல் முறை மட்டும் (BM25 முக்கியச் சொல் தேடல்; உருவாக்கும் மாடல் இல்லை)</string>
+    <string name="ai_model_linked">மாடல் தகவல் சேமிக்கப்பட்டது: %1$s (%2$s) — இயக்கி இன்னும் இணைக்கப்படவில்லை</string>
     <string name="ai_voice_listening">கேட்கிறேன்…</string>
     <string name="poster_title">இணையமில்லா நினைவூட்டல் அட்டை</string>
     <string name="poster_save">PNG ஆக சேமி</string>
@@ -109,7 +114,7 @@
     <string name="settings_replay_intro">அறிமுக அனிமேஷனை மீண்டும் காண்க</string>
     <string name="settings_privacy_title">தனியுரிமை &amp; பாதுகாப்பு</string>
     <string name="settings_privacy_body">AES-256 SQLCipher + Keystore திறவுகோல். இணைய அனுமதி இல்லை, விளம்பரம் இல்லை, கண்காணிப்பு இல்லை.</string>
-    <string name="settings_version_label">பதிப்பு 1.0.0 (இணையமில்லா முழுப் பதிப்பு)</string>
+    <string name="settings_version_label">பதிப்பு 1.0.1 (நிலைப்படுத்தல் திருத்தம்)</string>
     <string name="bank_status_title">மறைகுறியாக்கப்பட்ட வினாத்தொகுப்பு</string>
     <string name="bank_verified_count">சரிபார்க்கப்பட்டது: %1$d</string>
     <string name="bank_review_count">ஆய்வில் உள்ளது: %1$d</string>

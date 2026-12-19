@@ -140,6 +140,9 @@ interface ImportedPackDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertPack(pack: ImportedPackEntity)
 
+    @Query("SELECT * FROM imported_packs WHERE pack_id = :packId LIMIT 1")
+    suspend fun getPackById(packId: String): ImportedPackEntity?
+
     @Query("SELECT * FROM imported_packs ORDER BY imported_at_ms DESC")
     suspend fun getAllPacks(): List<ImportedPackEntity>
 

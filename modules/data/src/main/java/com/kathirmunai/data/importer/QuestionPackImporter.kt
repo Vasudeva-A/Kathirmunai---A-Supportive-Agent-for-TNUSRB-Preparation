@@ -24,13 +24,16 @@ data class PackValidationResult(
 
 data class ImportReport(
     val packId: String,
+    val version: String,
     val packSha256: String,
     val totalInPack: Int,
     val importedCount: Int,
     val verifiedCount: Int,
     val needsReviewCount: Int,
     val duplicateIds: List<String>,
-    val invalidIds: Set<String>
+    val invalidIds: Set<String>,
+    val upgradedFromVersion: String? = null,
+    val skippedAlreadyCurrent: Boolean = false
 )
 
 sealed class PackImportException(message: String) : Exception(message) {
@@ -135,18 +138,72 @@ object QuestionPackImporter {
         )
     }
 
+    /**
+     * Compares numeric dot-separated version strings (e.g. "1.0.0" vs "1.1.0" vs "1.0.10").
+     * Returns > 0 if [a] > [b], < 0 if [a] < [b], 0 if equal.
+     */
+    fun compareVersions(a: String, b: String): Int {
+        val pa = a.trim().substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 }
+        val pb = b.trim().substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 }
+        val len = maxOf(pa.size, pb.size)
+        for (i in 0 until len) {
+            val va = pa.getOrElse(i) { 0 }
+            val vb = pb.getOrElse(i) { 0 }
+            if (va != vb) return va.compareTo(vb)
+        }
+        return 0
+    }
+
+    fun shouldImportOrUpgrade(existingVersion: String?, incomingVersion: String): Boolean =
+        existingVersion == null || compareVersions(incomingVersion, existingVersion) > 0
+
+    /**
+     * Pure-Kotlin helper used by both unit tests and database upgrade verification.
+     * Merges upgraded question records by ID (updating status/text/options) without touching
+     * any caller-owned attempts, bookmarks, or syllabus progress collections.
+     */
+    fun mergeQuestionsPreservingIds(
+        existing: List<QuestionEntity>,
+        incoming: List<QuestionEntity>
+    ): List<QuestionEntity> {
+        val byId = LinkedHashMap<String, QuestionEntity>(existing.size + incoming.size)
+        for (q in existing) byId[q.id] = q
+        for (q in incoming) byId[q.id] = q
+        return byId.values.toList()
+    }
+
     suspend fun importIntoDatabase(
         database: KathirmunaiDatabase,
         manifestJson: String,
         packBytes: ByteArray,
+        force: Boolean = false,
         nowEpochMs: Long = System.currentTimeMillis()
     ): ImportReport {
         val manifest = parseManifest(manifestJson)
+        val existingPack = database.importedPackDao().getPackById(manifest.packId)
+        if (!force && !shouldImportOrUpgrade(existingPack?.version, manifest.version)) {
+            return ImportReport(
+                packId = manifest.packId,
+                version = manifest.version,
+                packSha256 = manifest.packSha256.lowercase(),
+                totalInPack = manifest.totalQuestions,
+                importedCount = 0,
+                verifiedCount = existingPack?.verifiedCount ?: 0,
+                needsReviewCount = existingPack?.needsReviewCount ?: 0,
+                duplicateIds = emptyList(),
+                invalidIds = emptySet(),
+                upgradedFromVersion = null,
+                skippedAlreadyCurrent = true
+            )
+        }
+
         val records = verifyAndParsePack(manifest, packBytes)
         val validation = validateRecords(records)
 
         val entities = validation.validRecords.map { it.toEntity(manifest.packId) }
         if (entities.isNotEmpty()) {
+            // OnConflictStrategy.REPLACE updates matching question rows by ID ONLY.
+            // User tables (mock_attempts, mock_answers, bookmarks, syllabus_topics) are untouched.
             database.questionDao().upsertAll(entities)
         }
         database.importedPackDao().upsertPack(
@@ -164,15 +221,24 @@ object QuestionPackImporter {
 
         return ImportReport(
             packId = manifest.packId,
+            version = manifest.version,
             packSha256 = manifest.packSha256.lowercase(),
             totalInPack = records.size,
             importedCount = entities.size,
             verifiedCount = validation.verifiedCount,
             needsReviewCount = validation.needsReviewCount,
             duplicateIds = validation.duplicateIds,
-            invalidIds = validation.invalidReasons.keys
+            invalidIds = validation.invalidReasons.keys,
+            upgradedFromVersion = existingPack?.version,
+            skippedAlreadyCurrent = false
         )
     }
+
+    /**
+     * Converts validated records to Room entities for a pack (public for JVM upgrade tests).
+     */
+    fun toEntities(records: List<QuestionRecord>, packId: String): List<QuestionEntity> =
+        records.map { it.toEntity(packId) }
 
     private fun QuestionRecord.toEntity(packId: String): QuestionEntity = QuestionEntity(
         id = id,

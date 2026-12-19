@@ -5,7 +5,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -18,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -55,7 +53,6 @@ import com.kathirmunai.data.db.MockAttemptEntity
 import com.kathirmunai.data.db.QuestionEntity
 import com.kathirmunai.data.db.SyllabusTopicEntity
 import com.kathirmunai.data.model.QuestionSchemaConstants
-import com.kathirmunai.exam.EvaluationSummary
 import com.kathirmunai.exam.MockSessionState
 import com.kathirmunai.exam.MockTestConfig
 import com.kathirmunai.exam.MockTestEngine
@@ -64,23 +61,26 @@ import com.kathirmunai.ui.components.GlassCard
 import com.kathirmunai.ui.components.GlassCircularRing
 import com.kathirmunai.ui.components.KathirmunaiIcons
 import com.kathirmunai.ui.theme.BrandColors
-import com.kathirmunai.ui.theme.LocalIsDarkTheme
+import com.kathirmunai.ui.theme.LocalKathirmunaiPalette
 import kotlinx.coroutines.delay
 
 @Composable
 internal fun StudyScreenContent(
     isTamil: Boolean,
     initialTab: Int,
+    includeUnverified: Boolean,
     allQuestions: List<QuestionEntity>,
     bookmarkedIds: Set<String>,
     syllabus: List<SyllabusTopicEntity>,
     voiceEnabled: Boolean,
+    onToggleIncludeUnverified: (Boolean) -> Unit,
     onToggleBookmark: (String, Boolean) -> Unit,
     onSpeakText: (String) -> Unit,
     onMakePoster: (title: String, points: String) -> Unit,
     onSaveMockAttempt: (MockAttemptEntity, List<MockAnswerEntity>) -> Unit,
     onToggleSyllabusTopic: (String, Boolean) -> Unit
 ) {
+    val pal = LocalKathirmunaiPalette.current
     var selectedTab by remember(initialTab) { mutableIntStateOf(initialTab.coerceIn(0, 2)) }
     val tabs = listOf(
         stringResource(R.string.tab_practice),
@@ -88,25 +88,30 @@ internal fun StudyScreenContent(
         stringResource(R.string.tab_syllabus)
     )
 
+    val verifiedCount = remember(allQuestions) {
+        allQuestions.count { it.reviewStatus == QuestionSchemaConstants.REVIEW_VERIFIED }
+    }
+    val unverifiedCount = allQuestions.size - verifiedCount
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp)
     ) {
         Spacer(modifier = Modifier.height(14.dp))
-        // Segmented Frosted Pills
+        // Opaque high-contrast Segmented Tabs
         Surface(
             shape = CircleShape,
-            color = Color(0x30FFFFFF),
-            border = BorderStroke(1.dp, Color(0x44FFFFFF)),
+            color = pal.navBarContainer,
+            border = BorderStroke(1.dp, pal.outline),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Row(modifier = Modifier.padding(4.dp)) {
+            Row(modifier = Modifier.padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 tabs.forEachIndexed { idx, title ->
                     val active = idx == selectedTab
                     Surface(
                         shape = CircleShape,
-                        color = if (active) BrandColors.PureWhite else Color.Transparent,
+                        color = if (active) pal.navActiveContainer else pal.navInactiveContainer,
                         modifier = Modifier
                             .weight(1f)
                             .clip(CircleShape)
@@ -119,8 +124,8 @@ internal fun StudyScreenContent(
                             Text(
                                 text = title,
                                 style = MaterialTheme.typography.labelLarge,
-                                fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                                color = if (active) BrandColors.DeepPine else BrandColors.PureWhite,
+                                fontWeight = FontWeight.Bold,
+                                color = if (active) pal.navActiveContent else pal.navInactiveContent,
                                 maxLines = 1
                             )
                         }
@@ -128,7 +133,24 @@ internal fun StudyScreenContent(
                 }
             }
         }
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(8.dp))
+
+        // Always-visible bank count strip
+        Surface(
+            shape = CircleShape,
+            color = pal.cardSurface,
+            border = BorderStroke(1.dp, pal.outline),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                text = stringResource(R.string.bank_counts_line, verifiedCount, unverifiedCount, allQuestions.size),
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                color = pal.cardText,
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
+            )
+        }
+        Spacer(modifier = Modifier.height(10.dp))
 
         AnimatedContent(
             targetState = selectedTab,
@@ -138,16 +160,21 @@ internal fun StudyScreenContent(
             when (tab) {
                 0 -> PracticeTab(
                     isTamil = isTamil,
+                    includeUnverified = includeUnverified,
                     allQuestions = allQuestions,
+                    unverifiedCount = unverifiedCount,
                     bookmarkedIds = bookmarkedIds,
                     voiceEnabled = voiceEnabled,
+                    onToggleIncludeUnverified = onToggleIncludeUnverified,
                     onToggleBookmark = onToggleBookmark,
                     onSpeakText = onSpeakText,
                     onMakePoster = onMakePoster
                 )
                 1 -> MockTestTab(
                     isTamil = isTamil,
+                    includeUnverified = includeUnverified,
                     allQuestions = allQuestions,
+                    onToggleIncludeUnverified = onToggleIncludeUnverified,
                     onSaveMockAttempt = onSaveMockAttempt,
                     onBackToStudy = { selectedTab = 0 }
                 )
@@ -164,25 +191,24 @@ internal fun StudyScreenContent(
 @Composable
 private fun PracticeTab(
     isTamil: Boolean,
+    includeUnverified: Boolean,
     allQuestions: List<QuestionEntity>,
+    unverifiedCount: Int,
     bookmarkedIds: Set<String>,
     voiceEnabled: Boolean,
+    onToggleIncludeUnverified: (Boolean) -> Unit,
     onToggleBookmark: (String, Boolean) -> Unit,
     onSpeakText: (String) -> Unit,
     onMakePoster: (String, String) -> Unit
 ) {
-    val isDark = LocalIsDarkTheme.current
-    val cardText = if (isDark) BrandColors.OffWhite else BrandColors.DeepPine
-    val subText = if (isDark) BrandColors.SlateLight else BrandColors.Slate
-
-    var includeNeedsReview by remember { mutableStateOf(false) }
+    val pal = LocalKathirmunaiPalette.current
     var selectedYear by remember { mutableStateOf<Int?>(null) }
     var currentIndex by remember { mutableIntStateOf(0) }
     var pickedOption by remember { mutableStateOf<String?>(null) }
     var revealed by remember { mutableStateOf(false) }
 
-    val visibleBase = remember(allQuestions, includeNeedsReview) {
-        if (includeNeedsReview) allQuestions
+    val visibleBase = remember(allQuestions, includeUnverified) {
+        if (includeUnverified) allQuestions
         else allQuestions.filter { it.reviewStatus == QuestionSchemaConstants.REVIEW_VERIFIED }
     }
     val years = remember(visibleBase) { visibleBase.map { it.year }.distinct().sortedDescending() }
@@ -199,8 +225,7 @@ private fun PracticeTab(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Explicit opt-in toggle for needs-review questions
-        GlassCard(strong = false, modifier = Modifier.fillMaxWidth()) {
+        GlassCard(strong = true, modifier = Modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -208,23 +233,32 @@ private fun PracticeTab(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(
-                    text = stringResource(R.string.practice_include_review),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = cardText,
-                    modifier = Modifier.weight(1f)
-                )
+                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                    Text(
+                        text = stringResource(R.string.practice_include_review),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = pal.cardText
+                    )
+                    Text(
+                        text = stringResource(R.string.practice_include_review_desc),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = pal.cardSubText
+                    )
+                }
                 Switch(
-                    checked = includeNeedsReview,
+                    checked = includeUnverified,
                     onCheckedChange = {
-                        includeNeedsReview = it
+                        onToggleIncludeUnverified(it)
                         currentIndex = 0
                         pickedOption = null
                         revealed = false
                     },
                     colors = SwitchDefaults.colors(
-                        checkedThumbColor = BrandColors.PureWhite,
-                        checkedTrackColor = BrandColors.AmberRing
+                        checkedThumbColor = pal.primaryBtnContent,
+                        checkedTrackColor = pal.primaryBtnContainer,
+                        uncheckedThumbColor = pal.cardText,
+                        uncheckedTrackColor = pal.disabledBtnContainer
                     )
                 )
             }
@@ -257,17 +291,33 @@ private fun PracticeTab(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
+                    val emptyMsg = if (!includeUnverified) {
+                        stringResource(R.string.practice_empty_verified, unverifiedCount)
+                    } else {
+                        stringResource(R.string.practice_empty_filter, selectedYear?.toString() ?: "-")
+                    }
                     Text(
-                        text = stringResource(R.string.practice_empty_verified),
+                        text = emptyMsg,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = cardText
+                        color = pal.cardText
                     )
                     Button(
-                        onClick = { includeNeedsReview = true },
+                        onClick = {
+                            if (!includeUnverified) onToggleIncludeUnverified(true)
+                            else selectedYear = null
+                            currentIndex = 0
+                        },
                         shape = CircleShape,
-                        colors = ButtonDefaults.buttonColors(containerColor = BrandColors.DeepPine)
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = pal.primaryBtnContainer,
+                            contentColor = pal.primaryBtnContent
+                        )
                     ) {
-                        Text(if (isTamil) "முன்னோட்டத்தை இயக்கு" else "Enable Review Preview")
+                        Text(
+                            text = if (!includeUnverified) stringResource(R.string.practice_include_review)
+                            else (if (isTamil) "வடிகட்டலை நீக்கு" else "Reset Filters"),
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
             }
@@ -287,24 +337,26 @@ private fun PracticeTab(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Surface(
-                            shape = CircleShape,
-                            color = if (isVerified) BrandColors.SuccessGreen.copy(alpha = 0.16f)
-                            else BrandColors.AmberRing.copy(alpha = 0.18f)
+                            shape = RoundedCornerShape(10.dp),
+                            color = if (isVerified) pal.badgeVerifiedBg else pal.badgeWarningBg,
+                            border = BorderStroke(1.dp, pal.outline.copy(alpha = 0.5f)),
+                            modifier = Modifier.weight(1f, fill = false)
                         ) {
                             Text(
                                 text = if (isVerified) stringResource(R.string.badge_verified)
                                 else stringResource(R.string.badge_needs_review),
-                                color = if (isVerified) BrandColors.SuccessGreen else BrandColors.DawnGoldDark,
+                                color = if (isVerified) pal.badgeVerifiedFg else pal.badgeWarningFg,
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                             )
                         }
                         Text(
                             text = "${safeIndex + 1} / ${filtered.size}",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
-                            color = subText
+                            color = pal.cardSubText,
+                            modifier = Modifier.padding(start = 8.dp)
                         )
                     }
 
@@ -318,7 +370,7 @@ private fun PracticeTab(
                             currentQuestion.questionNo
                         ),
                         style = MaterialTheme.typography.labelSmall,
-                        color = subText
+                        color = pal.cardSubText
                     )
 
                     // Question stem
@@ -328,7 +380,7 @@ private fun PracticeTab(
                         text = qText,
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
-                        color = cardText,
+                        color = pal.cardText,
                         lineHeight = 25.sp
                     )
 
@@ -343,27 +395,24 @@ private fun PracticeTab(
                         val isPicked = pickedOption == letter
                         val isCorrect = letter == currentQuestion.correctOption
                         val bg = when {
-                            revealed && isCorrect -> BrandColors.SuccessGreen.copy(alpha = 0.20f)
-                            revealed && isPicked && !isCorrect -> BrandColors.DangerRed.copy(alpha = 0.16f)
-                            isPicked -> BrandColors.DawnGold.copy(alpha = 0.28f)
-                            isDark -> Color(0x1EFFFFFF)
-                            else -> Color(0x14103438)
+                            revealed && isCorrect -> pal.badgeVerifiedBg
+                            revealed && isPicked && !isCorrect -> Color(0xFFFEE2E2)
+                            isPicked -> pal.chipSelectedContainer
+                            else -> pal.secondaryBtnContainer
                         }
-                        val border = when {
-                            revealed && isCorrect -> BrandColors.SuccessGreen
-                            revealed && isPicked && !isCorrect -> BrandColors.DangerRed
-                            isPicked -> BrandColors.DawnGoldDark
-                            else -> Color.Transparent
+                        val fg = when {
+                            revealed && isCorrect -> pal.badgeVerifiedFg
+                            revealed && isPicked && !isCorrect -> Color(0xFF991B1B)
+                            isPicked -> pal.chipSelectedContent
+                            else -> pal.secondaryBtnContent
                         }
                         Surface(
                             shape = RoundedCornerShape(14.dp),
                             color = bg,
-                            border = BorderStroke(1.2.dp, border),
+                            border = BorderStroke(1.dp, if (isPicked || revealed) pal.outline else pal.outline.copy(alpha = 0.7f)),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable {
-                                    if (!revealed) pickedOption = letter
-                                }
+                                .clickable { if (!revealed) pickedOption = letter }
                         ) {
                             Row(
                                 modifier = Modifier.padding(12.dp),
@@ -372,13 +421,14 @@ private fun PracticeTab(
                             ) {
                                 Surface(
                                     shape = CircleShape,
-                                    color = if (isPicked) BrandColors.DeepPine else Color(0x33FFFFFF),
+                                    color = if (isPicked) pal.cardSurface else pal.cardSurface.copy(alpha = 0.85f),
+                                    border = BorderStroke(1.dp, pal.outline),
                                     modifier = Modifier.size(28.dp)
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Text(
                                             text = letter,
-                                            color = if (isPicked) BrandColors.PureWhite else cardText,
+                                            color = pal.cardText,
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 13.sp
                                         )
@@ -387,14 +437,13 @@ private fun PracticeTab(
                                 Text(
                                     text = text,
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = cardText,
+                                    color = fg,
                                     modifier = Modifier.weight(1f)
                                 )
                             }
                         }
                     }
 
-                    // Feedback banner
                     if (revealed) {
                         val right = pickedOption == currentQuestion.correctOption
                         Text(
@@ -406,9 +455,11 @@ private fun PracticeTab(
                         )
                     }
 
-                    // Action Icons Row
+                    // Action Row
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         SmallIconAction(
@@ -458,9 +509,16 @@ private fun PracticeTab(
                             },
                             enabled = safeIndex > 0,
                             shape = CircleShape,
+                            border = BorderStroke(1.dp, pal.outline),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = pal.secondaryBtnContainer,
+                                contentColor = pal.secondaryBtnContent,
+                                disabledContainerColor = pal.disabledBtnContainer,
+                                disabledContentColor = pal.disabledBtnContent
+                            ),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text(stringResource(R.string.practice_prev))
+                            Text(stringResource(R.string.practice_prev), fontWeight = FontWeight.Bold)
                         }
                         Button(
                             onClick = {
@@ -474,8 +532,10 @@ private fun PracticeTab(
                             },
                             shape = CircleShape,
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = BrandColors.DeepPine,
-                                contentColor = BrandColors.PureWhite
+                                containerColor = pal.primaryBtnContainer,
+                                contentColor = pal.primaryBtnContent,
+                                disabledContainerColor = pal.disabledBtnContainer,
+                                disabledContentColor = pal.disabledBtnContent
                             ),
                             modifier = Modifier.weight(1.3f)
                         ) {
@@ -496,19 +556,22 @@ private fun PracticeTab(
 @Composable
 private fun MockTestTab(
     isTamil: Boolean,
+    includeUnverified: Boolean,
     allQuestions: List<QuestionEntity>,
+    onToggleIncludeUnverified: (Boolean) -> Unit,
     onSaveMockAttempt: (MockAttemptEntity, List<MockAnswerEntity>) -> Unit,
     onBackToStudy: () -> Unit
 ) {
-    val isDark = LocalIsDarkTheme.current
-    val cardText = if (isDark) BrandColors.OffWhite else BrandColors.DeepPine
-    val subText = if (isDark) BrandColors.SlateLight else BrandColors.Slate
-
+    val pal = LocalKathirmunaiPalette.current
     var session by remember { mutableStateOf<MockSessionState?>(null) }
-    var isPreviewMode by remember { mutableStateOf(false) }
     var startTimeMs by remember { mutableStateOf(0L) }
     var totalDurationSec by remember { mutableStateOf(600L) }
-    var summary by remember { mutableStateOf<EvaluationSummary?>(null) }
+    var savedAttemptKey by remember { mutableStateOf<Long?>(null) }
+
+    val eligiblePool = remember(allQuestions, includeUnverified) {
+        if (includeUnverified) allQuestions
+        else allQuestions.filter { it.reviewStatus == QuestionSchemaConstants.REVIEW_VERIFIED }
+    }
 
     // Active countdown timer
     LaunchedEffect(session?.isPaused, session?.isSubmitted, session != null) {
@@ -518,9 +581,35 @@ private fun MockTestTab(
         }
     }
 
+    // Persist finished attempt ONCE via LaunchedEffect (never inside composition remember{})
+    LaunchedEffect(session?.isSubmitted, startTimeMs) {
+        val finished = session
+        if (finished != null && finished.isSubmitted && !finished.isEmpty && savedAttemptKey != startTimeMs) {
+            savedAttemptKey = startTimeMs
+            val (attempt, answers) = MockTestEngine.toAttemptAndAnswers(
+                state = finished,
+                totalDurationSeconds = totalDurationSec,
+                startedAtMs = startTimeMs,
+                submittedAtMs = System.currentTimeMillis()
+            )
+            onSaveMockAttempt(attempt, answers)
+        }
+    }
+
+    fun launchDrill(requested: Int, durationSec: Long) {
+        if (eligiblePool.isEmpty()) return
+        totalDurationSec = durationSec
+        startTimeMs = System.currentTimeMillis()
+        savedAttemptKey = null
+        session = MockTestEngine.createSession(
+            pool = allQuestions,
+            config = MockTestConfig("$requested-Q Drill", requested, durationSec),
+            includeNeedsReview = includeUnverified
+        )
+    }
+
     val active = session
     if (active == null) {
-        val verifiedCount = allQuestions.count { it.reviewStatus == QuestionSchemaConstants.REVIEW_VERIFIED }
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -536,73 +625,82 @@ private fun MockTestTab(
                         text = stringResource(R.string.mock_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
-                        color = cardText
+                        color = pal.cardText
                     )
                     Text(
                         text = stringResource(R.string.mock_subtitle),
                         style = MaterialTheme.typography.bodySmall,
-                        color = subText
+                        color = pal.cardSubText
                     )
-                    Button(
-                        onClick = {
-                            val pool = allQuestions.filter { it.reviewStatus == QuestionSchemaConstants.REVIEW_VERIFIED }
-                            if (pool.isNotEmpty()) {
-                                isPreviewMode = false
-                                totalDurationSec = 600L
-                                startTimeMs = System.currentTimeMillis()
-                                summary = null
-                                session = MockTestEngine.createSession(pool, MockTestConfig("10-Q Drill", 10, 600L))
-                            }
-                        },
-                        enabled = verifiedCount > 0,
-                        shape = CircleShape,
-                        colors = ButtonDefaults.buttonColors(containerColor = BrandColors.DeepPine),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(stringResource(R.string.mock_start_10))
-                    }
-                    Button(
-                        onClick = {
-                            val pool = allQuestions.filter { it.reviewStatus == QuestionSchemaConstants.REVIEW_VERIFIED }
-                            if (pool.isNotEmpty()) {
-                                isPreviewMode = false
-                                totalDurationSec = 1200L
-                                startTimeMs = System.currentTimeMillis()
-                                summary = null
-                                session = MockTestEngine.createSession(pool, MockTestConfig("20-Q Drill", 20, 1200L))
-                            }
-                        },
-                        enabled = verifiedCount > 0,
-                        shape = CircleShape,
-                        colors = ButtonDefaults.buttonColors(containerColor = BrandColors.DeepNavy),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(stringResource(R.string.mock_start_20))
-                    }
-                    if (allQuestions.isNotEmpty()) {
-                        OutlinedButton(
-                            onClick = {
-                                val selected = allQuestions.take(15)
-                                isPreviewMode = true
-                                totalDurationSec = 900L
-                                startTimeMs = System.currentTimeMillis()
-                                summary = null
-                                // Explicit preview mode bypasses strict verified filter per user decision
-                                session = MockSessionState(
-                                    questions = selected,
-                                    remainingSeconds = 900L
-                                )
-                            },
-                            shape = CircleShape,
-                            border = BorderStroke(1.2.dp, BrandColors.AmberRing),
-                            modifier = Modifier.fillMaxWidth()
+                    if (eligiblePool.isEmpty()) {
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = pal.badgeWarningBg,
+                            border = BorderStroke(1.dp, pal.outline)
                         ) {
                             Text(
-                                text = stringResource(R.string.mock_start_preview),
-                                color = BrandColors.DawnGoldDark,
-                                fontWeight = FontWeight.Bold
+                                text = stringResource(R.string.mock_empty_notice),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = pal.badgeWarningFg,
+                                modifier = Modifier.padding(12.dp)
                             )
                         }
+                        Button(
+                            onClick = { onToggleIncludeUnverified(true) },
+                            shape = CircleShape,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = pal.primaryBtnContainer,
+                                contentColor = pal.primaryBtnContent
+                            ),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(stringResource(R.string.practice_include_review), fontWeight = FontWeight.Bold)
+                        }
+                    }
+
+                    Button(
+                        onClick = { launchDrill(10, 600L) },
+                        enabled = eligiblePool.isNotEmpty(),
+                        shape = CircleShape,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = pal.primaryBtnContainer,
+                            contentColor = pal.primaryBtnContent,
+                            disabledContainerColor = pal.disabledBtnContainer,
+                            disabledContentColor = pal.disabledBtnContent
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.mock_start_10), fontWeight = FontWeight.Bold)
+                    }
+                    Button(
+                        onClick = { launchDrill(20, 1200L) },
+                        enabled = eligiblePool.isNotEmpty(),
+                        shape = CircleShape,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = pal.secondaryBtnContainer,
+                            contentColor = pal.secondaryBtnContent,
+                            disabledContainerColor = pal.disabledBtnContainer,
+                            disabledContentColor = pal.disabledBtnContent
+                        ),
+                        border = BorderStroke(1.dp, pal.outline),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.mock_start_20), fontWeight = FontWeight.Bold)
+                    }
+                    OutlinedButton(
+                        onClick = { launchDrill(15, 900L) },
+                        enabled = eligiblePool.isNotEmpty(),
+                        shape = CircleShape,
+                        border = BorderStroke(1.dp, pal.outline),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = pal.secondaryBtnContainer,
+                            contentColor = pal.secondaryBtnContent,
+                            disabledContainerColor = pal.disabledBtnContainer,
+                            disabledContentColor = pal.disabledBtnContent
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.mock_start_preview), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -610,34 +708,7 @@ private fun MockTestTab(
         }
     } else if (active.isSubmitted) {
         val eval = remember(active) {
-            summary ?: MockTestEngine.evaluate(active, marksPerCorrect = 1.0, negativeMarksPerWrong = 0.0).also {
-                summary = it
-                val now = System.currentTimeMillis()
-                val attempt = MockAttemptEntity(
-                    exam = "TNUSRB-SI",
-                    mode = if (isPreviewMode) "mock_preview" else "mock",
-                    totalQuestions = it.totalQuestions,
-                    correctCount = it.correctCount,
-                    wrongCount = it.wrongCount,
-                    skippedCount = it.skippedCount,
-                    durationSeconds = (totalDurationSec - active.remainingSeconds).coerceAtLeast(1L),
-                    startedAtMs = startTimeMs,
-                    submittedAtMs = now
-                )
-                val answers = active.questions.map { q ->
-                    val ans = active.answers[q.id]
-                    MockAnswerEntity(
-                        attemptId = 0,
-                        questionId = q.id,
-                        subject = q.subject,
-                        topic = q.topic,
-                        selectedOption = ans?.selectedOption,
-                        isCorrect = ans?.selectedOption == q.correctOption,
-                        markedForReview = ans?.markedForReview == true
-                    )
-                }
-                onSaveMockAttempt(attempt, answers)
-            }
+            MockTestEngine.evaluate(active, marksPerCorrect = 1.0, negativeMarksPerWrong = 0.0)
         }
         Column(
             modifier = Modifier
@@ -655,7 +726,7 @@ private fun MockTestTab(
                         text = stringResource(R.string.mock_result_title),
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
-                        color = cardText
+                        color = pal.cardText
                     )
                     GlassCircularRing(
                         progress = (eval.accuracyPercent / 100.0).toFloat(),
@@ -668,24 +739,41 @@ private fun MockTestTab(
                         text = stringResource(R.string.mock_score, eval.score, eval.maxScore),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = cardText
+                        color = pal.cardText
                     )
                     Text(
                         text = stringResource(R.string.mock_breakdown, eval.correctCount, eval.wrongCount, eval.skippedCount),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = subText
+                        color = pal.cardSubText
                     )
                     Button(
-                        onClick = { session = null; summary = null; onBackToStudy() },
+                        onClick = { session = null; onBackToStudy() },
                         shape = CircleShape,
-                        colors = ButtonDefaults.buttonColors(containerColor = BrandColors.DeepPine),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = pal.primaryBtnContainer,
+                            contentColor = pal.primaryBtnContent
+                        ),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(stringResource(R.string.mock_done))
+                        Text(stringResource(R.string.mock_done), fontWeight = FontWeight.Bold)
                     }
                 }
             }
             Spacer(modifier = Modifier.height(92.dp))
+        }
+    } else if (active.isEmpty) {
+        GlassCard(strong = true, modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(stringResource(R.string.mock_empty_notice), color = pal.cardText)
+                Button(
+                    onClick = { session = null },
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = pal.primaryBtnContainer,
+                        contentColor = pal.primaryBtnContent
+                    )
+                ) { Text(stringResource(R.string.mock_done)) }
+            }
         }
     } else {
         val q = active.questions[active.currentIndex.coerceIn(0, active.questions.lastIndex)]
@@ -699,8 +787,25 @@ private fun MockTestTab(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            if (active.isShortened) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = pal.badgeWarningBg,
+                    border = BorderStroke(1.dp, pal.outline),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = stringResource(R.string.mock_shortened_notice, active.questions.size, active.requestedCount),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = pal.badgeWarningFg,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(10.dp)
+                    )
+                }
+            }
+
             // Timer & Pause Bar
-            GlassCard(strong = false, modifier = Modifier.fillMaxWidth()) {
+            GlassCard(strong = true, modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -714,7 +819,7 @@ private fun MockTestTab(
                     ) {
                         GlassCircularRing(
                             progress = active.remainingSeconds.toFloat() / totalDurationSec.coerceAtLeast(1L).toFloat(),
-                            size = 44.dp,
+                            size = 46.dp,
                             strokeWidth = 5.dp,
                             accentColor = if (active.remainingSeconds < 60L) BrandColors.DangerRed else BrandColors.DawnGold,
                             centerText = "%d:%02d".format(mm, ss)
@@ -723,29 +828,36 @@ private fun MockTestTab(
                             Text(
                                 text = "Q${active.currentIndex + 1} / ${active.questions.size}",
                                 fontWeight = FontWeight.Bold,
-                                color = cardText
+                                color = pal.cardText
                             )
-                            if (isPreviewMode) {
+                            if (q.reviewStatus != QuestionSchemaConstants.REVIEW_VERIFIED) {
                                 Text(
                                     text = stringResource(R.string.badge_needs_review),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = BrandColors.DawnGoldDark
+                                    color = pal.badgeWarningFg
                                 )
                             }
                         }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(
-                            onClick = { session = MockTestEngine.setPaused(active, !active.isPaused) },
-                            shape = CircleShape
-                        ) {
-                            Text(if (active.isPaused) stringResource(R.string.mock_resume) else stringResource(R.string.mock_pause))
-                        }
+                    OutlinedButton(
+                        onClick = { session = MockTestEngine.setPaused(active, !active.isPaused) },
+                        shape = CircleShape,
+                        border = BorderStroke(1.dp, pal.outline),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = pal.secondaryBtnContainer,
+                            contentColor = pal.secondaryBtnContent
+                        )
+                    ) {
+                        Text(
+                            text = if (active.isPaused) stringResource(R.string.mock_resume)
+                            else stringResource(R.string.mock_pause),
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
             }
 
-            // Palette Row
+            // Palette Row (opaque high-contrast circles)
             Row(
                 modifier = Modifier.horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -753,25 +865,33 @@ private fun MockTestTab(
                 active.questions.forEachIndexed { i, item ->
                     val a = active.answers[item.id]
                     val bg = when {
-                        i == active.currentIndex -> BrandColors.DeepPine
+                        i == active.currentIndex -> pal.primaryBtnContainer
                         a?.markedForReview == true -> BrandColors.AmberRing
                         a?.selectedOption != null -> BrandColors.SuccessGreen
-                        else -> Color(0x44FFFFFF)
+                        else -> pal.secondaryBtnContainer
                     }
-                    Box(
+                    val fg = when {
+                        i == active.currentIndex -> pal.primaryBtnContent
+                        a?.markedForReview == true -> BrandColors.DeepNavy
+                        a?.selectedOption != null -> BrandColors.PureWhite
+                        else -> pal.secondaryBtnContent
+                    }
+                    Surface(
+                        shape = CircleShape,
+                        color = bg,
+                        border = BorderStroke(1.dp, pal.outline),
                         modifier = Modifier
-                            .size(34.dp)
-                            .clip(CircleShape)
-                            .background(bg)
-                            .clickable { session = active.copy(currentIndex = i) },
-                        contentAlignment = Alignment.Center
+                            .size(36.dp)
+                            .clickable { session = MockTestEngine.goToIndex(active, i) }
                     ) {
-                        Text(
-                            text = "${i + 1}",
-                            color = BrandColors.PureWhite,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold
-                        )
+                        Box(contentAlignment = Alignment.Center) {
+                            Text(
+                                text = "${i + 1}",
+                                color = fg,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                     }
                 }
             }
@@ -783,10 +903,15 @@ private fun MockTestTab(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
+                        text = stringResource(R.string.question_source_format, q.year, q.paper, q.bookletSeries, q.questionNo),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = pal.cardSubText
+                    )
+                    Text(
                         text = if (isTamil) q.questionTa else (q.questionEn ?: q.questionTa),
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
-                        color = cardText
+                        color = pal.cardText
                     )
                     listOf(
                         "A" to (if (isTamil) q.optionATa else (q.optionAEn ?: q.optionATa)),
@@ -797,20 +922,58 @@ private fun MockTestTab(
                         val picked = ansState?.selectedOption == letter
                         Surface(
                             shape = RoundedCornerShape(14.dp),
-                            color = if (picked) BrandColors.DawnGold.copy(alpha = 0.30f) else Color(0x18103438),
-                            border = BorderStroke(1.2.dp, if (picked) BrandColors.DawnGoldDark else Color.Transparent),
+                            color = if (picked) pal.chipSelectedContainer else pal.secondaryBtnContainer,
+                            border = BorderStroke(1.dp, pal.outline),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable { session = MockTestEngine.selectOption(active, q.id, letter) }
                         ) {
                             Text(
                                 text = "($letter) $label",
-                                color = cardText,
+                                color = if (picked) pal.chipSelectedContent else pal.secondaryBtnContent,
                                 modifier = Modifier.padding(12.dp)
                             )
                         }
                     }
 
+                    // Navigation Prev / Next
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = { session = MockTestEngine.goToIndex(active, active.currentIndex - 1) },
+                            enabled = active.currentIndex > 0,
+                            shape = CircleShape,
+                            border = BorderStroke(1.dp, pal.outline),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = pal.secondaryBtnContainer,
+                                contentColor = pal.secondaryBtnContent,
+                                disabledContainerColor = pal.disabledBtnContainer,
+                                disabledContentColor = pal.disabledBtnContent
+                            ),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(stringResource(R.string.practice_prev), fontWeight = FontWeight.Bold)
+                        }
+                        OutlinedButton(
+                            onClick = { session = MockTestEngine.goToIndex(active, active.currentIndex + 1) },
+                            enabled = active.currentIndex < active.questions.lastIndex,
+                            shape = CircleShape,
+                            border = BorderStroke(1.dp, pal.outline),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = pal.secondaryBtnContainer,
+                                contentColor = pal.secondaryBtnContent,
+                                disabledContainerColor = pal.disabledBtnContainer,
+                                disabledContentColor = pal.disabledBtnContent
+                            ),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(stringResource(R.string.practice_next), fontWeight = FontWeight.Bold)
+                        }
+                    }
+
+                    // Mark for Review / Submit
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -818,14 +981,22 @@ private fun MockTestTab(
                         OutlinedButton(
                             onClick = { session = MockTestEngine.toggleMarkForReview(active, q.id) },
                             shape = CircleShape,
+                            border = BorderStroke(1.dp, pal.outline),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = if (ansState?.markedForReview == true) pal.badgeWarningBg else pal.secondaryBtnContainer,
+                                contentColor = if (ansState?.markedForReview == true) pal.badgeWarningFg else pal.secondaryBtnContent
+                            ),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text(stringResource(R.string.mock_mark_review), maxLines = 1)
+                            Text(stringResource(R.string.mock_mark_review), maxLines = 1, fontWeight = FontWeight.Bold)
                         }
                         Button(
                             onClick = { session = MockTestEngine.submit(active) },
                             shape = CircleShape,
-                            colors = ButtonDefaults.buttonColors(containerColor = BrandColors.DeepNavy),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = pal.primaryBtnContainer,
+                                contentColor = pal.primaryBtnContent
+                            ),
                             modifier = Modifier.weight(1f)
                         ) {
                             Text(stringResource(R.string.mock_submit), fontWeight = FontWeight.Bold)
@@ -844,10 +1015,7 @@ private fun SyllabusTab(
     syllabus: List<SyllabusTopicEntity>,
     onToggleTopic: (String, Boolean) -> Unit
 ) {
-    val isDark = LocalIsDarkTheme.current
-    val cardText = if (isDark) BrandColors.OffWhite else BrandColors.DeepPine
-    val subText = if (isDark) BrandColors.SlateLight else BrandColors.Slate
-
+    val pal = LocalKathirmunaiPalette.current
     val done = syllabus.count { it.completed }
     val total = syllabus.size.coerceAtLeast(1)
     val grouped = remember(syllabus) { syllabus.groupBy { it.paper } }
@@ -867,17 +1035,17 @@ private fun SyllabusTab(
                     text = stringResource(R.string.syllabus_header),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = cardText
+                    color = pal.cardText
                 )
                 Text(
                     text = stringResource(R.string.syllabus_progress, done, syllabus.size),
                     style = MaterialTheme.typography.labelMedium,
-                    color = subText
+                    color = pal.cardSubText
                 )
                 LinearProgressIndicator(
                     progress = { done.toFloat() / total.toFloat() },
-                    color = BrandColors.DawnGoldDark,
-                    trackColor = Color(0x330D2B45),
+                    color = pal.primaryBtnContainer,
+                    trackColor = pal.disabledBtnContainer,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(8.dp)
@@ -891,10 +1059,10 @@ private fun SyllabusTab(
                 text = paper,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
-                color = BrandColors.PureWhite
+                color = pal.headerText
             )
             items.forEach { topic ->
-                GlassCard(strong = false, modifier = Modifier.fillMaxWidth()) {
+                GlassCard(strong = true, modifier = Modifier.fillMaxWidth()) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -905,19 +1073,23 @@ private fun SyllabusTab(
                         Checkbox(
                             checked = topic.completed,
                             onCheckedChange = { onToggleTopic(topic.id, it) },
-                            colors = CheckboxDefaults.colors(checkedColor = BrandColors.DeepPine)
+                            colors = CheckboxDefaults.colors(
+                                checkedColor = pal.primaryBtnContainer,
+                                checkmarkColor = pal.primaryBtnContent,
+                                uncheckedColor = pal.outline
+                            )
                         )
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = if (isTamil) topic.titleTa else topic.titleEn,
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium,
-                                color = cardText
+                                color = pal.cardText
                             )
                             Text(
                                 text = topic.subject,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = subText
+                                color = pal.cardSubText
                             )
                         }
                     }
@@ -930,17 +1102,18 @@ private fun SyllabusTab(
 
 @Composable
 private fun FilterChipPill(label: String, selected: Boolean, onClick: () -> Unit) {
+    val pal = LocalKathirmunaiPalette.current
     Surface(
         shape = CircleShape,
-        color = if (selected) BrandColors.DawnGold else Color(0x33FFFFFF),
-        border = BorderStroke(1.dp, if (selected) BrandColors.PureWhite else Color(0x44FFFFFF)),
+        color = if (selected) pal.chipSelectedContainer else pal.chipUnselectedContainer,
+        border = BorderStroke(1.dp, pal.outline),
         modifier = Modifier
             .clip(CircleShape)
             .clickable(onClick = onClick)
     ) {
         Text(
             text = label,
-            color = if (selected) BrandColors.DeepNavy else BrandColors.PureWhite,
+            color = if (selected) pal.chipSelectedContent else pal.chipUnselectedContent,
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
@@ -955,22 +1128,33 @@ private fun SmallIconAction(
     active: Boolean,
     onClick: () -> Unit
 ) {
-    val isDark = LocalIsDarkTheme.current
-    val fg = if (active) BrandColors.DawnGoldDark else if (isDark) BrandColors.OffWhite else BrandColors.DeepPine
+    val pal = LocalKathirmunaiPalette.current
     Surface(
         shape = CircleShape,
-        color = if (active) BrandColors.DawnGold.copy(alpha = 0.25f) else Color(0x18103438),
+        color = if (active) pal.chipSelectedContainer else pal.secondaryBtnContainer,
+        border = BorderStroke(1.dp, pal.outline),
         modifier = Modifier
             .clip(CircleShape)
             .clickable(onClick = onClick)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-            Icon(imageVector = icon, contentDescription = label, tint = fg, modifier = Modifier.size(15.dp))
-            Text(text = label, style = MaterialTheme.typography.labelSmall, color = fg, maxLines = 1)
+            Icon(
+                imageVector = icon,
+                contentDescription = label,
+                tint = if (active) pal.chipSelectedContent else pal.secondaryBtnContent,
+                modifier = Modifier.size(15.dp)
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = if (active) pal.chipSelectedContent else pal.secondaryBtnContent,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1
+            )
         }
     }
 }

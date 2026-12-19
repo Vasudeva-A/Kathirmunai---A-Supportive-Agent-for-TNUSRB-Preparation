@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import com.kathirmunai.ui.navigation.KathirmunaiDestination
 import com.kathirmunai.ui.theme.BrandColors
 import com.kathirmunai.ui.theme.LocalIsDarkTheme
+import com.kathirmunai.ui.theme.LocalKathirmunaiPalette
 
 /**
  * Full-bleed frosted sage-teal-navy atmospheric backdrop matching assets/design.jpg.
@@ -111,13 +112,13 @@ fun GlassCard(
     content: @Composable BoxScope.() -> Unit
 ) {
     val isDark = LocalIsDarkTheme.current
+    val pal = LocalKathirmunaiPalette.current
     val bg = when {
-        isDark && strong -> BrandColors.GlassDarkStrong
-        isDark -> BrandColors.GlassDark
+        isDark -> pal.cardSurface
         strong -> BrandColors.GlassLightStrong
-        else -> BrandColors.GlassLight
+        else -> Color(0xEAF4F8F7)
     }
-    val borderColor = if (isDark) BrandColors.GlassBorderDark else BrandColors.GlassBorderLight
+    val borderColor = if (isDark) pal.outline.copy(alpha = 0.65f) else BrandColors.GlassBorderLight
 
     val baseModifier = if (onClick != null) modifier.clickable(onClick = onClick) else modifier
 
@@ -333,11 +334,12 @@ fun FloatingPillBottomNav(
     onSelect: (KathirmunaiDestination) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isDark = LocalIsDarkTheme.current
-    val pillBg = if (isDark) Color(0xEB0E2736) else Color(0xEB133136)
-    val activeChipBg = if (isDark) BrandColors.DawnGold else BrandColors.PureWhite
-    val activeChipFg = BrandColors.DeepPine
-    val inactiveFg = Color(0xCCFFFFFF)
+    val pal = LocalKathirmunaiPalette.current
+    val pillBg = pal.navBarContainer
+    val activeChipBg = pal.navActiveContainer
+    val activeChipFg = pal.navActiveContent
+    val inactiveFg = pal.navInactiveContent
+    val inactiveBg = pal.navInactiveContainer
 
     Box(
         modifier = modifier
@@ -348,7 +350,7 @@ fun FloatingPillBottomNav(
         Surface(
             shape = CircleShape,
             color = pillBg,
-            border = BorderStroke(1.dp, Color(0x33FFFFFF)),
+            border = BorderStroke(1.dp, pal.outline),
             shadowElevation = 10.dp
         ) {
             Row(
@@ -386,20 +388,22 @@ fun FloatingPillBottomNav(
                             }
                         }
                     } else {
-                        Box(
+                        Surface(
+                            shape = CircleShape,
+                            color = inactiveBg,
+                            border = BorderStroke(1.dp, pal.outline.copy(alpha = 0.65f)),
                             modifier = Modifier
                                 .size(42.dp)
-                                .clip(CircleShape)
-                                .background(Color(0x18FFFFFF))
-                                .clickable { onSelect(dest) },
-                            contentAlignment = Alignment.Center
+                                .clickable { onSelect(dest) }
                         ) {
-                            Icon(
-                                imageVector = dest.icon,
-                                contentDescription = label,
-                                tint = inactiveFg,
-                                modifier = Modifier.size(20.dp)
-                            )
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = dest.icon,
+                                    contentDescription = label,
+                                    tint = inactiveFg,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
                         }
                     }
                 }

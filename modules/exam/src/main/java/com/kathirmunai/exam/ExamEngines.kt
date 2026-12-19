@@ -26,8 +26,13 @@ data class MockSessionState(
     val currentIndex: Int = 0,
     val remainingSeconds: Long,
     val isPaused: Boolean = false,
-    val isSubmitted: Boolean = false
-)
+    val isSubmitted: Boolean = false,
+    val requestedCount: Int = questions.size,
+    val includesNeedsReview: Boolean = false
+) {
+    val isShortened: Boolean get() = questions.size < requestedCount
+    val isEmpty: Boolean get() = questions.isEmpty()
+}
 
 data class SubjectBreakdown(
     val subject: String,
@@ -69,22 +74,66 @@ data class StudyPlanItem(
 object MockTestEngine {
 
     /**
-     * Filters strictly to verified questions before building a mock test session.
+     * Builds a mock test session using [min(requested, available)] questions.
+     * Enforces verified-only unless [includeNeedsReview] is explicitly enabled by the caller.
      */
     fun createSession(
         pool: List<QuestionEntity>,
-        config: MockTestConfig
+        config: MockTestConfig,
+        includeNeedsReview: Boolean = false
     ): MockSessionState {
-        val verifiedOnly = pool.filter { it.reviewStatus == QuestionSchemaConstants.REVIEW_VERIFIED }
-        val selected = verifiedOnly.take(config.questionCount.coerceAtLeast(0))
+        val eligible = if (includeNeedsReview) pool
+        else pool.filter { it.reviewStatus == QuestionSchemaConstants.REVIEW_VERIFIED }
+        val requested = config.questionCount.coerceAtLeast(0)
+        val selected = eligible.take(requested)
         return MockSessionState(
             questions = selected,
             answers = emptyMap(),
             currentIndex = 0,
             remainingSeconds = config.durationSeconds.coerceAtLeast(0L),
             isPaused = false,
-            isSubmitted = false
+            isSubmitted = false,
+            requestedCount = requested,
+            includesNeedsReview = includeNeedsReview
         )
+    }
+
+    fun goToIndex(state: MockSessionState, index: Int): MockSessionState {
+        if (state.questions.isEmpty()) return state
+        return state.copy(currentIndex = index.coerceIn(0, state.questions.lastIndex))
+    }
+
+    fun toAttemptAndAnswers(
+        state: MockSessionState,
+        totalDurationSeconds: Long,
+        startedAtMs: Long,
+        submittedAtMs: Long
+    ): Pair<com.kathirmunai.data.db.MockAttemptEntity, List<com.kathirmunai.data.db.MockAnswerEntity>> {
+        val eval = evaluate(state, marksPerCorrect = 1.0, negativeMarksPerWrong = 0.0)
+        val attempt = com.kathirmunai.data.db.MockAttemptEntity(
+            exam = QuestionSchemaConstants.EXAM_TNUSRB_SI,
+            mode = if (state.includesNeedsReview) "mock_unverified" else "mock",
+            totalQuestions = eval.totalQuestions,
+            correctCount = eval.correctCount,
+            wrongCount = eval.wrongCount,
+            skippedCount = eval.skippedCount,
+            durationSeconds = (totalDurationSeconds - state.remainingSeconds).coerceAtLeast(1L),
+            startedAtMs = startedAtMs,
+            submittedAtMs = submittedAtMs
+        )
+        val answers = state.questions.map { q ->
+            val ans = state.answers[q.id]
+            com.kathirmunai.data.db.MockAnswerEntity(
+                attemptId = 0,
+                questionId = q.id,
+                subject = q.subject,
+                topic = q.topic,
+                selectedOption = ans?.selectedOption,
+                isCorrect = ans?.selectedOption == q.correctOption,
+                markedForReview = ans?.markedForReview == true
+            )
+        }
+        return attempt to answers
     }
 
     fun selectOption(state: MockSessionState, questionId: String, option: String): MockSessionState {
