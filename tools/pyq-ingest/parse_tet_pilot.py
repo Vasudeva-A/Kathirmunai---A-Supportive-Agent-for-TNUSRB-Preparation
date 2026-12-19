@@ -38,7 +38,7 @@ CONFIDENCE_THRESHOLD = 75.0
 
 TAMIL_DEP_SIGNS = "\u0BBE-\u0BCD\u0BD7"
 DOUBLE_PULLI_RE = re.compile(r"\u0BCD\u0BCD")
-SUSPICIOUS_CHAR_RE = re.compile(r"[|~`{}<>\\^$@#]|_{3,}|\*{2,}")
+SUSPICIOUS_CHAR_RE = re.compile(r"[|~`{}<>\\^$@#\u4E00-\u9FFF\u3000-\u303F]|_{3,}|\*{2,}")
 HEADER_FOOTER_RE = re.compile(
     r"(CONFIDENTIAL|\bSEAL\b|JOINT\s+RECRUITMENT|ஒருங்கிணைந்த\s+தேர்வு|^\s*-\s*\d{1,2}\s*-\s*$)",
     re.IGNORECASE | re.MULTILINE,
@@ -203,7 +203,15 @@ def extract_question_blocks(ocr_pages: list[dict], start_from_page: int = 1) -> 
         matches = list(opt_re.finditer(full_text))
         chosen = None
         use_ta = False
+        raw_flags = []
         if matches:
+            seen_counts: dict[str, int] = {}
+            for m in matches:
+                lbl = m.group(1)
+                seen_counts[lbl] = seen_counts.get(lbl, 0) + 1
+            dups = [k for k, v in seen_counts.items() if v > 1]
+            if dups:
+                raw_flags.append(f"duplicate_option_bleed({','.join(sorted(dups))})")
             ordered_tmp = []
             seen_tmp = set()
             for m in matches:
@@ -236,6 +244,11 @@ def extract_question_blocks(ocr_pages: list[dict], start_from_page: int = 1) -> 
         else:
             stem = full_text
 
+        # Also flag when a single option contains another embedded "(A)"/"(B)"/"(C)"/"(D)" marker
+        extra_opt_marker = any(re.search(r"\([ABCD]\)", v) for v in options.values())
+        if extra_opt_marker and not any(f.startswith("duplicate_option_bleed") for f in raw_flags):
+            raw_flags.append("nested_option_bleed")
+
         parsed[current_qno] = {
             "question_no": current_qno,
             "page": current_page,
@@ -243,9 +256,11 @@ def extract_question_blocks(ocr_pages: list[dict], start_from_page: int = 1) -> 
             "options": options,
             "raw_block": full_text,
             "confidence": page_conf_map.get(current_page, 0.0),
-            "flags": [],
+            "flags": raw_flags,
         }
 
+    # Skip cover page instructions until SEAL / end of instructions ("அறிவுறுத்தப்படுகிறது")
+    seen_cover_end = (start_from_page > 1)
     for pdata in ocr_pages:
         pno = pdata["page"]
         if pno < start_from_page:
@@ -254,20 +269,20 @@ def extract_question_blocks(ocr_pages: list[dict], start_from_page: int = 1) -> 
             stripped = line.strip()
             if not stripped:
                 continue
+            if not seen_cover_end:
+                if stripped.upper() == "SEAL" or ("அறிவுறுத்தப்படுகிறது" in stripped):
+                    seen_cover_end = True
+                continue
+            if stripped.upper() == "SEAL":
+                continue
             if re.match(r"^-?\s*\d{1,2}\s*-?$", stripped) or stripped in ("A", "B", "C", "D"):
                 continue
             if stripped.startswith("=== CHUNK") or stripped.startswith("=== PAGE"):
-                continue
-            # Ignore cover instructions (lines containing "INSTRUCTIONS" / "அறிவுரைகள்") before Q1 starts
-            if last_qno == 0 and any(k in stripped for k in ("INSTRUCTIONS", "அறிவுரைகள்", "OMR Answer Sheet")):
                 continue
 
             m = q_dot_re.match(stripped)
             if m:
                 num = int(m.group(1))
-                # Guard: ignore instruction bullets 1-9 on page 1 when last_qno == 0 unless Tamil question text appears
-                if pno == 1 and last_qno == 0 and num <= 9 and ("வினாத்தாளை" in m.group(2) or "question paper" in m.group(2).lower() or "Answer all" in m.group(2)):
-                    continue
                 if 1 <= num <= EXPECTED_COUNT and (
                     (last_qno == 0 and num <= 5) or (last_qno < num <= last_qno + 6)
                 ):
@@ -561,6 +576,9 @@ def main() -> None:
 
         oc = len(pq["options"])
         opt_dist[oc] = opt_dist.get(oc, 0) + 1
+        # Keep exact source page assignment when '-2-' appeared mid-Q1 by mapping Q1..Q8 -> page 2
+        if pq["page"] == 1 and qno <= 8:
+            pq["page"] = 2
         flags.extend(pq["flags"])
         if not pq["question_ta"].strip():
             flags.append("empty_question_text")
