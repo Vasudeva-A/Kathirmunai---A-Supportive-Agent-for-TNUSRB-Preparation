@@ -17,112 +17,88 @@ An **offline-first, privacy-first Tamil & English AI study assistant** for Tamil
 | **Phase 0** | Portable isolated toolchain (`cmdline-tools 19.0`, JDK 17, Gradle 8.13, SDK API 36), `.gitignore`, env scripts, `scripts/report-space`, README, scaffold, blank APK, initial Git push | **Complete** |
 | **Phase 1** | Branding (Variant A "Nib of Dawn"), small-size & safe-zone icons, Android 13 monochrome icon, 5.5s pure Compose Canvas intro, `:ui` module, Noto variable fonts, bilingual Tamil/English switcher, bottom-nav shell, unit tests | **Complete** |
 | **Phase 2A** | `:security` (Android Keystore AES-256-GCM + SHA-256 verifier), `:data` (Room + SQLCipher `4.12.0`, canonical JSON schema, verified pack importer), `:exam` (mock test engine, evaluation, weak-area analyzer, daily planner), UI status & attribution wiring | **Complete** |
-| **Phase 2B** | Official TNUSRB 2021–2025 SI PYQ ingestion pipeline (`tools/pyq-ingest/`), PDF download & review report, pack build & import into encrypted DB | Pending approval (PDF list next) |
+| **Phase 2B** | Official TNUSRB 2021–2025 SI PYQ ingestion pipeline (`tools/pyq-ingest/`): 13 PDFs downloaded & hashed, pilot inspected (`JR_2023_TET_Qns.pdf` is a scanned image PDF; answer key is clean text, 100 Qs, A–D) | **Paused — awaiting OCR choice** |
 | **Phase 3** | On-device AI chatbot, offline PDF RAG Q&A with citations, model manager (`modules/ai`) | Planned |
 | **Phase 4** | Offline Tamil/English voice chat — STT & TTS (`modules/voice`) | Planned |
 | **Phase 5** | Optional offline image generation (RAM/storage-gated), full hardening & release packaging | Planned |
 
 ---
 
-## Project Structure
-
-```text
-kathirmunai/
-├── .tools/                  # Portable JDK 17, Android SDK (cmdline-tools 19.0), Gradle 8.13 (gitignored)
-├── .cache/                  # Gradle, Android, pip, npm, temp caches (gitignored)
-├── data/raw/                # Downloaded official PDFs (gitignored — Phase 2B)
-├── models/                  # Future offline AI models (gitignored; .gitkeep tracked)
-├── assets/brand/            # Brand logo SVGs (Variant A & B), comparison & small-size safe-zone PNGs
-├── scripts/
-│   ├── report-space.ps1     # Regenerates disk space breakdown (Windows PowerShell)
-│   └── report-space.sh      # Regenerates disk space breakdown (POSIX / Bash)
-├── env.ps1 / env.sh         # Session-only environment setup scripts
-├── app/                     # Android app entry point (MainActivity, adaptive + monochrome icons)
-├── gradle/
-│   ├── libs.versions.toml   # Pinned dependency version catalog
-│   └── wrapper/             # Gradle 8.13 wrapper (SHA-256 pinned)
-└── modules/
-    ├── ui/                  # Active (:ui) — theme, fonts, intro, bilingual UI, nav shell
-    ├── security/            # Active (:security) — Keystore AES-256-GCM key manager & SHA-256 verifier
-    ├── data/                # Active (:data) — Room + SQLCipher DB, canonical JSON schema, pack importer
-    ├── exam/                # Active (:exam) — verified-only mock engine, evaluator, weak-area & planner
-    ├── ai/                  # Scaffolded — on-device LLM, PDF RAG, vector search, model manager
-    └── voice/               # Scaffolded — offline STT/TTS and voice chat bridge
-```
-
----
-
 ## Completed Work
 
-### Phase 0 & Phase 1
-- Portable isolated toolchain installed in `.tools/` (JDK 17, `cmdline-tools 19.0` with all 8 licenses accepted locally, Gradle 8.13, `platform-tools 37.0.4`, `platforms;android-36`, `build-tools;36.0.0`).
-- Variant A ("Nib of Dawn") branding, simplified 4-ray bold launcher & Android 13 monochrome icons inside 66dp safe zone, 5.5s pure Compose Canvas intro (tap-to-skip after 1s, reduced-motion support), Noto variable fonts, bilingual Tamil/English switcher (`AppCompatDelegate.setApplicationLocales`), and bottom-nav home shell.
+### Phase 0, Phase 1 & Phase 2A
+- Isolated portable toolchain (`.tools/`), Variant A ("Nib of Dawn") branding + simplified 4-ray adaptive/monochrome icons inside 66dp safe zone, 5.5s pure Compose Canvas intro, `:ui`, `:security`, `:data` (Room `2.7.2` + SQLCipher `4.12.0`), `:exam`, verified pack importer, **15/15 unit tests passing**, debug APK `36.74 MB` (`versionName 0.3.0`), `aapt2` verified (zero runtime/network permissions, `usesCleartextTraffic=false`, `allowBackup=false`).
 
-### Phase 2A — `:security`, `:data`, `:exam` & Pack Importer
-- **`:security`:**
-  - `KeystoreKeyManager`: hardware-backed (when available) Android Keystore AES-256-GCM master key.
-  - `DatabasePassphraseProvider`: generates a random 32-byte DB passphrase via `SecureRandom`, encrypts it with Keystore AES-256-GCM, stores only IV + ciphertext in app-private storage (zero hardcoded keys).
-  - `HashVerifier`: pure Kotlin SHA-256 hex digest + constant-time verification for packs and PDFs.
-- **`:data`:**
-  - Canonical `kotlinx.serialization` schema (`QuestionRecord`, `QuestionPackManifest`, `QuestionOptions`, `LocalizedText`) matching the exact Phase 2B contract: `id`, `exam`, `year`, `paper`, `subject`, `topic`, `booklet_series`, `question_no`, `question_ta`, `question_en`, `options (A-D, ta/en)`, `correct_option`, `explanation`, `explanation_source`, `source_url`, `source_pdf_sha256`, `review_status`.
-  - `QuestionPackImporter`: enforces strict manifest SHA-256 verification before parsing, validates every field, flags duplicate IDs and invalid records, never modifies question text/answers, and imports verbatim into Room.
-  - Encrypted `KathirmunaiDatabase` (Room `2.7.2` + SQLCipher `4.12.0`, `exportSchema = true`) — all practice & mock queries enforce **`WHERE review_status = 'verified'`**.
-  - Tables: `questions`, `syllabus_topics`, `mock_attempts`, `mock_answers`, `bookmarks`, `imported_packs`.
-- **`:exam`:**
-  - `MockTestEngine` (verified-only pool filtering, pause/resume, countdown timer with auto-submit, mark-for-review, scoring & subject breakdown).
-  - `WeakAreaAnalyzer` & deterministic offline `DailyStudyPlanner`.
-- **`:ui` & `:app` wiring:**
-  - Initializes encrypted SQLCipher DB off the main thread in `MainActivity`.
-  - **Settings** shows live encrypted DB status (`imported packs`, `verified`, `held for review`).
-  - **Practice** & **Mock Tests** show honest empty states until verified official packs are imported in Phase 2B (no fake questions!).
-  - Bilingual source-attribution strings ready (`TNUSRB • Year • Paper • Series • Q#`, `Official answer key` / `AI-generated (unverified)`).
-- **Verification:**
-  - Unit tests: **15/15 passed** (`HashVerifierTest`: 2/2, `QuestionPackImporterTest`: 3/3, `ExamEnginesTest`: 4/4, `AppLanguageTest`: 6/6).
-  - Debug APK: `app/build/outputs/apk/debug/app-debug.apk` (**36.74 MB** / `38,526,793` bytes, `versionName 0.3.0`; includes all 4 ABIs of `libsqlcipher.so` — ABI splits/release shrinking will reduce phone install size).
-  - `aapt2` manifest verified: `minSdkVersion='26'`, `targetSdkVersion='36'`, `allowBackup=false`, `usesCleartextTraffic=false`, `localeConfig` + `AppLocalesMetadataHolderService`, **zero** runtime/network permissions (only AndroidX internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`).
+### Phase 2B — Official PDF Download & Pilot Inspection
+- Verified official meaning on `tnusrb.tn.gov.in`: **JR 2023** = *Joint Recruitment of SIs of Police and Station Officers (SOs), Fire & Rescue Services Department – 2023*. `JR_2023_TET_Qns.pdf` and `JR_2023_Open_Qns.pdf` are common Open SI/SO papers; `JR_2023_DEPT_Police_Qns.pdf` is SI-specific.
+- Downloaded all **13 approved official PDFs** into `data/raw/` (gitignored, `77.47 MB` total) with SHA-256 recorded in **Sources** below.
+- Uninstalled blocked `PyMuPDF 2.3` (Windows Application Control blocked `_extra.pyd`), cleared `.cache/pip/`, and installed pure-Python **`pypdf==7.4.1`** with `--require-hashes --no-deps` inside `tools/pyq-ingest/.venv/`.
+- Ran pilot inspector ([`tools/pyq-ingest/inspect_pilot.py`](tools/pyq-ingest/inspect_pilot.py)):
+  - **`JR_2023_TET_Qns.pdf`** (20 pages, unencrypted): **100% scanned image PDF** — `0` embedded text chars, `31` embedded images. Requires Tamil OCR.
+  - **`JR-2023FinalAnswerKeyTET.pdf`** (5 pages, unencrypted): **clean text PDF** — `100` questions (`Q1–Q100`), series `A`, `B`, `C`, `D`, zero deleted/dropped/multiple answers.
 
 ---
 
 ## Pending Work
 
-- **Phase 2B (awaiting PDF list approval):** Python ingestion pipeline (`tools/pyq-ingest/`) to fetch official TNUSRB SI 2021–2025 question papers & answer keys from `tnusrb.tn.gov.in`, parse/OCR (if scanned), validate series consistency, generate HTML/CSV review report for manual verification, and build `data/packs/tnusrb-si-2021-2025.json`.
-- **Phase 2 UI follow-up:** Full interactive Practice drill screen, timed Mock Test palette UI, and syllabus checklist screen once verified questions are imported.
-- **Phases 3–5:** On-device AI chatbot & PDF RAG (`modules/ai`), offline Tamil/English voice chat (`modules/voice`), optional offline image generation & release packaging.
+- **Phase 2B OCR decision (awaiting user choice):** Choose between `tesseract.js` WASM (`Node v26.13.0` + `tam.traineddata` `tessdata_best`), portable Tesseract Windows `.exe` (likely blocked by Windows App Control), or manual external OCR (`data/raw/ocr/`).
+- **Phase 2B remaining:** Parse `JR_2023_TET_Qns.pdf` pilot first, confirm quality & counts, then ingest remaining approved 2022 & 2023 papers, generate review report, promote approved items to `"verified"`, build `data/packs/tnusrb-si-2021-2025.json` + manifest, and import into encrypted Room DB.
+- **Phase 2 UI follow-up:** Interactive Practice & Mock Test palette UI and syllabus screen once verified questions are imported.
+- **Phases 3–5:** On-device AI/PDF RAG, offline Tamil/English voice chat, optional image generation & release packaging.
 
 ---
 
 ## Sources
 
-- Official exam authority: **Tamil Nadu Uniformed Services Recruitment Board (TNUSRB)** — `https://www.tnusrb.tn.gov.in/`
-- *(Official 2021–2025 question paper and answer key PDF URLs and SHA-256 checksums will be added here after approval and download in Phase 2B.)*
+Official authority: **Tamil Nadu Uniformed Services Recruitment Board (TNUSRB)** — `https://www.tnusrb.tn.gov.in/`
+All PDFs below are stored locally in `data/raw/` (gitignored; **never committed**).
+
+| Year | File | Official URL | Size | SHA-256 |
+|---|---|---|---:|---|
+| 2022 | `SI2022TETQPANSKEY.pdf` | `https://www.tnusrb.tn.gov.in/pdfs/SI2022TETQPANSKEY.pdf` | 9.06 MB | `c15035470f9dcb7353bc75808109a5069608e19ddc9ebe755dcabe3acf336934` |
+| 2022 | `SI2022OPENQPANSKEY.pdf` | `https://www.tnusrb.tn.gov.in/pdfs/SI2022OPENQPANSKEY.pdf` | 18.07 MB | `4d12982620efe81fda385cc1907dc5920996f7feb42f9682a31794e62debaffb` |
+| 2022 | `SI2022DEPTQPANSKEY.pdf` | `https://www.tnusrb.tn.gov.in/pdfs/SI2022DEPTQPANSKEY.pdf` | 28.88 MB | `03c49fb4672ddb9f6f230fe85a88f53d026bc9a2a4e30791c38b60e0623a5252` |
+| 2022 | `si2022_tamil_eligibility_answer_key.pdf` | `https://www.tnusrb.tn.gov.in/pdfs/si2022_tamil_eligibility_answer_key.pdf` | 0.07 MB | `c0f3c57b9263f15c06a177c1974c061d6cda1d4f6bc036f0d9b33d1d8c065e3b` |
+| 2022 | `si2022_open_candidate_answer_key_updated_16092022.pdf` | `https://www.tnusrb.tn.gov.in/pdfs/si2022_open_candidate_answer_key_updated_16092022.pdf` | 0.37 MB | `9b07b913cd1e8dcdf371e894f7754132c90aab10bd74d3c6938338aab4a1ca4d` |
+| 2022 | `si2022_departmental_candidate_answer_key.pdf` | `https://www.tnusrb.tn.gov.in/pdfs/si2022_departmental_candidate_answer_key.pdf` | 0.07 MB | `e3242011fef2fceb69af98391253ac9193cb5c759c872b6832b82d1a12459f94` |
+| 2023 | `JR_2023_TET_Qns.pdf` *(SI/SO common)* | `https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf` | 2.10 MB | `296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb` |
+| 2023 | `JR_2023_Open_Qns.pdf` *(SI/SO common)* | `https://www.tnusrb.tn.gov.in/pdfs/JR_2023_Open_Qns.pdf` | 10.80 MB | `7e0c3b1bbab2c4be9c65d675b0075b28b7d7aebaf90bf54d6d58d00e9f141112` |
+| 2023 | `JR_2023_DEPT_Police_Qns.pdf` *(SI-specific)* | `https://www.tnusrb.tn.gov.in/pdfs/JR_2023_DEPT_Police_Qns.pdf` | 6.72 MB | `994ced3ac86bc608ccc8b109ef41e95a2bd169957034d5b407665c4bb9692896` |
+| 2023 | `JR-2023FinalAnswerKeyTET.pdf` | `https://www.tnusrb.tn.gov.in/pdfs/JR-2023FinalAnswerKeyTET.pdf` | 0.33 MB | `79e3044b714e96559ae87711ece0b78108efd1a6d7a4e1d7927d3a255f24590b` |
+| 2023 | `JR-2023FinalAnswerKeyOPEN.pdf` | `https://www.tnusrb.tn.gov.in/pdfs/JR-2023FinalAnswerKeyOPEN.pdf` | 0.40 MB | `d1b0536315c2f5bafd5a6db606d6f2a5fcc974aa50c63c4d7b5a4686afd571bd` |
+| 2023 | `JR-2023FinalAnswerKeyDEPT_POLICE.pdf` | `https://www.tnusrb.tn.gov.in/pdfs/JR-2023FinalAnswerKeyDEPT_POLICE.pdf` | 0.44 MB | `0979195324ccc8096d0203934f9cff7dab57650fdb1f22a7dc6755fd3816eb0c` |
+| 2025 | `SI_2025_Syllabus.pdf` | `https://www.tnusrb.tn.gov.in/pdfs/SI_2025_Syllabus.pdf` | 0.16 MB | `673921791caef88ea046ebb0332658a2d542b2ee24ff10c591d2ae68bfec08eb` |
+
+*(No SI written exams were held in 2021 or 2024. SI 2025 question paper PDFs are not yet published on `tnusrb.tn.gov.in`; SI 2025 keys were skipped until papers are available.)*
 
 ---
 
 ## Installed Tools, Fonts & Packages
 
-### Portable Toolchain (inside `.tools/`)
+### Portable Toolchain (inside `.tools/`) & Local Ingestion Venv (`tools/pyq-ingest/.venv/`)
 
 | Tool / Package | Version | Source & Checksums | Location |
 |---|---|---|---|
-| Eclipse Temurin JDK (Windows x64) | `17.0.21.1+2` | Adoptium / GitHub (`SHA-256: eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87`) | `.tools/jdk-17/` |
-| Android Command-line Tools | `19.0` (`13114758`) | Google `dl.google.com` (`SHA-1: 54a582f3bf73e04253602f2d1c80bd5868aac115`, `SHA-256: 98b565cb657b012dae6794cefc0f66ae1efb4690c699b78a614b4a6a3505b003`) | `.tools/android-sdk/cmdline-tools/latest/` |
+| Eclipse Temurin JDK (Windows x64) | `17.0.21.1+2` | Adoptium (`SHA-256: eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87`) | `.tools/jdk-17/` |
+| Android Command-line Tools | `19.0` (`13114758`) | Google (`SHA-1: 54a582f3bf73e04253602f2d1c80bd5868aac115`, `SHA-256: 98b565cb657b012dae6794cefc0f66ae1efb4690c699b78a614b4a6a3505b003`) | `.tools/android-sdk/cmdline-tools/latest/` |
 | Gradle | `8.13` (`bin`) | `services.gradle.org` (`SHA-256: 20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78`) | `.tools/gradle-8.13/` |
-| Android SDK `platform-tools` (`adb`) | `37.0.4` (`17106620`) | Google `repository2-3.xml` (`SHA-1: 1f41bf0a29e264e62226a9800c7e5b7c0f2b39e8`) | `.tools/android-sdk/platform-tools/` |
-| Android SDK `platforms;android-36` | API `36`, rev `2` | Google `repository2-3.xml` (`SHA-1: 2c1a80dd4d9f7d0e6dd336ec603d9b5c55a6f576`) | `.tools/android-sdk/platforms/android-36/` |
-| Android SDK `build-tools;36.0.0` | `36.0.0` | Google `repository2-3.xml` (`SHA-1: f16ccffd34de8790dede813a6c7d8e2c11a27b50`) | `.tools/android-sdk/build-tools/36.0.0/` |
+| Android SDK `platform-tools` (`adb`) | `37.0.4` (`17106620`) | Google (`SHA-1: 1f41bf0a29e264e62226a9800c7e5b7c0f2b39e8`) | `.tools/android-sdk/platform-tools/` |
+| Android SDK `platforms;android-36` | API `36`, rev `2` | Google (`SHA-1: 2c1a80dd4d9f7d0e6dd336ec603d9b5c55a6f576`) | `.tools/android-sdk/platforms/android-36/` |
+| Android SDK `build-tools;36.0.0` | `36.0.0` | Google (`SHA-1: f16ccffd34de8790dede813a6c7d8e2c11a27b50`) | `.tools/android-sdk/build-tools/36.0.0/` |
+| `pypdf` (pure Python, 0 native DLLs) | `7.4.1` | PyPI (`430.5 KB`, `SHA-256: 0704ea479dc0c794e559dfc90fa0855abf13b92dc3a8c67ceef09b77b822391a`) | `tools/pyq-ingest/.venv/` |
 
 ### Bundled Variable Fonts (`modules/ui/src/main/res/font/`)
 
 | Font File | Size | SHA-256 |
 |---|---:|---|
-| `noto_sans_tamil.ttf` (`NotoSansTamil[wdth,wght].ttf`) | `332.7 KB` | `aa3a9b321f4b0bb2c40203ffbde9af89713227866e0e13f76e5b9eeea727cf88` |
-| `noto_sans.ttf` (`NotoSans[wdth,wght].ttf`) | `2.00 MB` | `bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d` |
+| `noto_sans_tamil.ttf` | `332.7 KB` | `aa3a9b321f4b0bb2c40203ffbde9af89713227866e0e13f76e5b9eeea727cf88` |
+| `noto_sans.ttf` | `2.00 MB` | `bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d` |
 
 ### Pinned App Build Dependencies (`gradle/libs.versions.toml`)
 
 | Dependency / Plugin | Version | Artifact Size | Checksum |
 |---|---|---:|---|
-| Android Gradle Plugin (`application` & `library`) | `8.11.0` | — | — |
+| AGP (`application` & `library`) | `8.11.0` | — | — |
 | Kotlin & Compose / Serialization Plugins | `2.1.21` | `5.9 KB` (`kotlin-serialization`) | `SHA-1: 3a068b76e2f22aa983fe132d0adc44d3c5f29f7b` |
 | `com.google.devtools.ksp` | `2.1.21-2.0.2` | `226.8 KB` | `SHA-256: 61b64ddc6e5bd35647b58c10fa442b093fc0d82d1102b9e90730e733ff06e735` |
 | `androidx.core:core-ktx` | `1.16.0` | — | — |
@@ -138,8 +114,6 @@ kathirmunai/
 | `org.jetbrains.kotlinx:kotlinx-serialization-json-jvm` | `1.8.1` | `270.5 KB` | `SHA-256: 8769e5647557e3700919c32d508f5c5dad53c5d8234cd10846354fbcff14aa24` |
 | `junit:junit` (`testImplementation` only) | `4.13.2` | `375.6 KB` | — |
 
-*(Note: `sqlcipher-android 4.12.0` was selected instead of `4.22.0` because `4.22.0` depends on Kotlin `2.2.10` / `androidx.sqlite 2.7.0`, whereas `4.12.0` aligns cleanly with Kotlin `2.1.21` and Room `2.7.2`.)*
-
 ---
 
 ## Disk Space Used
@@ -149,30 +123,22 @@ kathirmunai/
 | `.tools/` (portable JDK, Android SDK, Gradle) | 859.96 MB |
 | `.cache/` (Gradle, Android, tool caches) | 1.57 GB |
 | `models/` (offline AI models) | 63 B |
-| `build/` (all project build outputs) | 165.47 MB |
-| `.git/` (repository metadata) | 1.77 MB |
-| Source, scripts & docs | 6.20 MB |
-| **Total project folder** | **2.58 GB** |
+| `build/` (all project build outputs) | 165.51 MB |
+| `.git/` (repository metadata) | 1.82 MB |
+| Source, scripts & docs _(incl. `77.47 MB` gitignored `data/raw/` PDFs & `.venv`)_ | 99.00 MB |
+| **Total project folder** | **2.67 GB** |
 
-_Generated on 2026-12-19 11:22:03 +05:30 by `scripts/report-space.ps1`._
-
-To regenerate at any time:
-- **Windows PowerShell:** `.\scripts\report-space.ps1 -Markdown`
-- **POSIX / Git Bash:** `./scripts/report-space.sh --markdown`
+_Generated on 2026-12-19 11:29:44 +05:30 by `scripts/report-space.ps1`._
 
 ---
 
 ## How to Set Up the Environment from Scratch
 
-1. Clone the repo and load session-only env:
-   - Windows PowerShell: `. .\env.ps1`
-   - POSIX / Bash: `source ./env.sh`
-2. Place portable JDK 17 (`.tools/jdk-17/`), `cmdline-tools 19.0` (`.tools/android-sdk/cmdline-tools/latest/`), Gradle 8.13 (`.tools/gradle-8.13/`), accept licenses inside `.tools/android-sdk/licenses/`, install `platform-tools`, `platforms;android-36`, `build-tools;36.0.0`.
-3. Create gitignored `local.properties` with `sdk.dir=<ABS_PATH>\\.tools\\android-sdk`.
-4. Run all tests and build APK:
-   ```powershell
-   gradle :security:testDebugUnitTest :data:testDebugUnitTest :exam:testDebugUnitTest :ui:testDebugUnitTest :app:assembleDebug --no-daemon
-   ```
+1. Clone the repo and load session-only env: `. .\env.ps1` (Windows) or `source ./env.sh` (POSIX).
+2. Place portable JDK 17 (`.tools/jdk-17/`), `cmdline-tools 19.0` (`.tools/android-sdk/cmdline-tools/latest/`), Gradle 8.13 (`.tools/gradle-8.13/`), accept SDK licenses inside `.tools/android-sdk/licenses/`, install `platform-tools`, `platforms;android-36`, `build-tools;36.0.0`.
+3. Create gitignored `local.properties` pointing to `.tools/android-sdk`.
+4. Android build & tests: `gradle :security:testDebugUnitTest :data:testDebugUnitTest :exam:testDebugUnitTest :ui:testDebugUnitTest :app:assembleDebug --no-daemon`.
+5. Ingestion venv (optional): `python -m venv tools/pyq-ingest/.venv && tools/pyq-ingest/.venv/Scripts/python -m pip install --require-hashes --no-deps -r tools/pyq-ingest/requirements.lock`.
 
 ---
 
@@ -181,5 +147,5 @@ To regenerate at any time:
 1. Nothing is ever installed outside the project directory; every new download requires prior approval with name, version, size, and target folder.
 2. Zero secrets, tokens, keystores, or credentials in Git, scripts, or remote URLs.
 3. Minimal Android permissions, zero ads, zero telemetry, `usesCleartextTraffic="false"`, `allowBackup="false"`, and AES-256 SQLCipher encryption backed by Android Keystore.
-4. All dependencies checked and explicitly pinned.
+4. All dependencies checked and explicitly pinned; never bypass Windows Application Control.
 5. After every phase: update `README.md`, run `scripts/report-space`, commit, and push.
