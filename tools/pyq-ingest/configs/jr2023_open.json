@@ -1,0 +1,26 @@
+{
+  "paper_id": "jr2023_open",
+  "exam": "TNUSRB-SI",
+  "year": 2023,
+  "paper": "Main Written Examination — Open (SI/SO common)",
+  "default_subject": "General Studies",
+  "default_topic": "Unclassified",
+  "source_pdf": "JR_2023_Open_Qns.pdf",
+  "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_Open_Qns.pdf",
+  "key_pdf": "JR-2023FinalAnswerKeyOPEN.pdf",
+  "series": "A",
+  "series_source": "manual",
+  "expected_questions": 140,
+  "question_page_end": 40,
+  "ocr_text_source": "external_ocr_google_drive",
+  "ocr_txt_path": "data/raw/ocr/JR_2023_Open_Qns.txt",
+  "pages_dir": "data/raw/pages/jr2023_open",
+  "review_html": "data/review/jr2023_open.html",
+  "parsed_json": "data/raw/ocr/jr2023_open/parsed_jr2023_open.json",
+  "layout_notes": "Bilingual General Knowledge + Psychology paper (Open SI/SO common); 40 question booklet pages; scanned key appended on pages 41-46 (skipped). Key has 17 multi-answer/dropped rows across series (5 in Series A: Q43, Q81, Q113, Q118, Q126).",
+  "sections": [
+    { "name": "General Knowledge", "start_q": 1, "end_q": 80, "subject": "General Studies" },
+    { "name": "Psychology", "start_q": 81, "end_q": 140, "subject": "Psychology" }
+  ],
+  "character_checks": []
+}

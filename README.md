@@ -17,37 +17,22 @@ An **offline-first, privacy-first Tamil & English AI study assistant** for Tamil
 | **Phase 0** | Portable isolated toolchain (`cmdline-tools 19.0`, JDK 17, Gradle 8.13, SDK API 36), `.gitignore`, env scripts, `scripts/report-space`, README, scaffold, blank APK, initial Git push | **Complete** |
 | **Phase 1** | Branding (Variant A "Nib of Dawn"), small-size & safe-zone icons, Android 13 monochrome icon, 5.5s pure Compose Canvas intro, `:ui` module, Noto variable fonts, bilingual Tamil/English switcher, bottom-nav shell, unit tests | **Complete** |
 | **Phase 2A** | `:security` (Android Keystore AES-256-GCM + SHA-256 verifier), `:data` (Room + SQLCipher `4.12.0`, canonical JSON schema, verified pack importer), `:exam` (mock test engine, evaluation, weak-area analyzer, daily planner), UI status & attribution wiring | **Complete** |
-| **Phase 2B** | Official TNUSRB 2021–2025 SI PYQ ingestion (`tools/pyq-ingest/`): **Option 3 (External Google Drive OCR) proven on `JR_2023_TET_Qns.pdf`** — 100/100 parsed, 59 clean candidates, 41 flagged `needs_review` (strict bleed & QR checks) | **Pilot complete — awaiting review of `jr2023_tet.html`** |
+| **Phase 2B** | Official TNUSRB 2021–2025 SI PYQ ingestion (`tools/pyq-ingest/`): config-driven parser, strict human-review HTML, `apply_decisions.py`, schema tests, `tesseract.js` retired; `JR_2023_TET` awaiting human review; `JR_2023_Open` split into 10 chunks for Google Drive OCR | **In progress** |
 | **Phase 3** | On-device AI chatbot, offline PDF RAG Q&A with citations, model manager (`modules/ai`) | Planned |
 | **Phase 4** | Offline Tamil/English voice chat — STT & TTS (`modules/voice`) | Planned |
 | **Phase 5** | Optional offline image generation (RAM/storage-gated), full hardening & release packaging | Planned |
 
 ---
 
-## External OCR Workflow (Option 3 — Approved Decision)
+## Review Workflow & OCR Decision
 
-Because the offline `tesseract.js` (`tessdata_fast`) pilot produced `0/100` clean candidates (corrupting Tamil spelling like `வென்றான்`→`வென்ரான்`, formulas like `சரி + ந் + த் + உ`, and `(B)/(C)/(D)` option labels despite `85.64%` avg word confidence), **Option 3 (external Google Drive OCR)** is the approved path.
-
-1. **For large PDFs (when ready):** Split into N-page chunks (default `10`) using pure-Python [`split_pdf.py`](tools/pyq-ingest/split_pdf.py):
-   ```powershell
-   tools\pyq-ingest\.venv\Scripts\python.exe tools\pyq-ingest\split_pdf.py JR_2023_Open_Qns.pdf --pages 10
-   ```
-   Chunks are saved to `data/raw/split/<slug>/part_01.pdf`, `part_02.pdf`, ... (gitignored) with sizes printed.
-2. **External OCR:** Upload each chunk (or full 20-page `JR_2023_TET_Qns.pdf`) to Google Drive → **Open with Google Docs** → **File → Download → Plain Text (.txt)**.
-3. **Merge chunks back in order** (for split PDFs):
-   ```powershell
-   tools\pyq-ingest\.venv\Scripts\python.exe tools\pyq-ingest\split_pdf.py merge <slug>
-   ```
-   Produces `data/raw/ocr/<PDF_NAME>.txt` with explicit `=== CHUNK part_XX (PAGES A-B) ===` boundary markers.
-4. **Parse & review** (`--series A` override records `"series_source": "manual"`; all non-letter noise normalization is logged in `normalisation_log`; zero Tamil letters are silently altered):
-   ```powershell
-   tools\pyq-ingest\.venv\Scripts\python.exe tools\pyq-ingest\parse_tet_pilot.py `
-     --ocr-source external_ocr_google_drive `
-     --external-txt data\raw\ocr\JR_2023_TET_Qns.txt `
-     --series A
-   ```
-5. Open `data/review/jr2023_tet.html` offline (uses bundled `noto_sans_tamil.ttf`), review each question against its source page image, and export decisions JSON.
-6. *(Once the external-OCR TET pilot is approved, retire `tools/pyq-ingest/ocr/node_modules/` and `tessdata/` to reclaim ~52 MB.)*
+- **Retired local OCR (`tesseract.js 7.0.0` + `tessdata_fast`):** Tried on `JR_2023_TET_Qns.pdf` pp. 1–15 (`16.93s`, `85.64%` avg word confidence, `0` runtime network attempts). Rejected for Tamil exam quality: `0/100` clean candidates, `7/100` with 4 options, corrupted Tamil words (`சீர்திருத்தவாதி`→`சிதருத்தவாதி`, `ஆகும்`→`46.`), formulas (`சரி + ந் + த் + உ`), and `(B)/(C)/(D)` option labels. Removed `tools/pyq-ingest/ocr/` (`56.31 MB`) and cleared `.cache/npm/` (`19.90 MB`) → **`76.21 MB` reclaimed**.
+- **Active external OCR path (Option 3 — Google Drive OCR):**
+  - Structurally cleaner than `tesseract.js` on `JR_2023_TET` (`100/100` parsed blocks, `83/100` with 4 options, `59/100` unflagged by automated structural checks, `41/100` flagged for bleed/QR glyphs). **Letter-level Tamil accuracy must always be verified by human review against the page image.**
+- **Strict verification gate:**
+  - Every question starts as `review_status = "needs_review"`. "Unflagged" means only that automated structure checks passed — **never auto-promoted to `"verified"`**.
+  - Review HTML includes source page image, zoomed character-check crops with exact Unicode code points, side-by-side neighbouring questions for bleed cases, read-only original OCR text beside correction fields, a **"Random sample of 20 unflagged"** button, and exports decisions JSON (`approve` / `fix` / `reject` / `pending`, `corrected_fields`, `original_ocr_text`, `timestamp`).
+  - [`apply_decisions.py`](tools/pyq-ingest/apply_decisions.py) promotes to `"verified"` **only** when the reviewer explicitly chose `approve` or `fix`, keeps a companion `*.audit.json` with `original_ocr_text` and `changed: true/false`, and is validated against `:data`'s Kotlin schema (`ignoreUnknownKeys = false`) by [`test_pack_schema.py`](tools/pyq-ingest/test_pack_schema.py).
 
 ---
 
@@ -56,24 +41,21 @@ Because the offline `tesseract.js` (`tessdata_fast`) pilot produced `0/100` clea
 ### Phase 0, Phase 1 & Phase 2A
 - Portable isolated toolchain (`.tools/`), Variant A branding + 4-ray adaptive/monochrome icons inside 66dp safe zone, 5.5s pure Compose Canvas intro, `:ui`, `:security`, `:data` (Room `2.7.2` + SQLCipher `4.12.0`), `:exam`, verified pack importer, **15/15 unit tests passing**, debug APK `36.74 MB` (`versionName 0.3.0`), `aapt2` verified (zero runtime/network permissions).
 
-### Phase 2B — External Google Drive OCR Pilot Complete (`JR_2023_TET_Qns.pdf`)
-- Split `JR_2023_TET_Qns.pdf` pp. 1–15 into 3 chunks (`part_01..03.pdf`), copied user's Google Drive OCR `.txt` exports into `data/raw/split/jr2023_tet/` (gitignored), recorded SHA-256 of each part + merged output inside `split_manifest.json`.
-- Upgraded [`split_pdf.py`](tools/pyq-ingest/split_pdf.py) with UTF-8 BOM / UTF-16 LE/BE detection, pure-Python `.docx` XML extraction, SHA-256 recording, and strict partial-merge refusal.
-- Upgraded [`parse_tet_pilot.py`](tools/pyq-ingest/parse_tet_pilot.py) with cover-page skip (`SEAL`), `--series A` override (`series_source="manual"`), explicit non-letter `normalisation_log`, duplicate/nested option-bleed detection, and QR-glyph (`回回` / CJK) detection.
-- **Pilot results (vs. `tesseract.js` `tessdata_fast`):**
-  - Parsed blocks: **`100 / 100`** (vs. `96 / 100`)
-  - All 4 options present: **`83 / 100`** (vs. `7 / 100`)
-  - Strictly clean candidates: **`59 / 100`** (vs. `0 / 100`)
-  - Flagged `needs_review`: **`41 / 100`** (`options_count_2`: 12, `options_count_3`: 5, `duplicate_option_bleed`: 14, `nested_option_bleed`: 1, `suspicious_chars`: 11 — mostly QR noise & Google Docs 2-column option reordering)
-  - Broken Tamil vowel signs: **`0`** (vs. `2`); stray ZWNJ: **`0`** (vs. hundreds)
-  - Offline review HTML regenerated at `data/review/jr2023_tet.html` (bundled `noto_sans_tamil.ttf`, zero CDN).
+### Phase 2B — Current Status
+- All 13 approved official TNUSRB PDFs downloaded into `data/raw/` (gitignored, `77.47 MB`) and hashed in **Sources**.
+- Removed `tools/pyq-ingest/ocr/` & cleared `.cache/npm/` (**`76.21 MB` reclaimed**).
+- Added config-driven [`parse_paper.py`](tools/pyq-ingest/parse_paper.py) + configs ([`jr2023_tet.json`](tools/pyq-ingest/configs/jr2023_tet.json), [`jr2023_open.json`](tools/pyq-ingest/configs/jr2023_open.json)), [`apply_decisions.py`](tools/pyq-ingest/apply_decisions.py), and [`test_pack_schema.py`](tools/pyq-ingest/test_pack_schema.py) (**passed**).
+- Regenerated offline `data/review/jr2023_tet.html` with Q6(B) zoomed crop + Unicode code points (`வென்ரான்`: `U+0BB0 TAMIL LETTER RA` in both Google OCR and `tesseract.js` — human eye verification needed against `page_02_frag_01.jpg`), side-by-side neighbours for bleed cases, and random-20 unflagged sampler.
+- Inspected **`JR_2023_Open_Qns.pdf`** (`46` pages scanned; pp. 1–40 questions, pp. 41–46 scanned key skipped) and **`JR-2023FinalAnswerKeyOPEN.pdf`** (`140` Qs, Series A–D, **`17` multi-answer/dropped rows across all series**, **`5` affecting Series A**: `Q43: A/B`, `Q81: A/B/C/D`, `Q113: A/B/C/D`, `Q118: C/D`, `Q126: B/D`).
+- Split `JR_2023_Open_Qns.pdf` pp. 1–40 into **10 chunks** (4 pages each, `0.58–1.22 MB`) in `data/raw/split/jr2023_open/` (gitignored).
 
 ---
 
 ## Pending Work
 
-- **Immediate (waiting for your review):** Open `data/review/jr2023_tet.html` offline, review/fix the 41 flagged items (and spot-check the 59 clean candidates), and export `jr2023_tet_decisions.json`.
-- **Next:** Proceed to `JR_2023_Open_Qns.pdf` (General Studies), then `JR_2023_DEPT_Police_Qns.pdf` and 2022 papers; retire `tools/pyq-ingest/ocr/node_modules/` & `tessdata/` (~52 MB) once ready; build `data/packs/tnusrb-si-2021-2025.json` + manifest and import into encrypted Room DB.
+- **Pending (`JR_2023_TET`):** Human review of `data/review/jr2023_tet.html` (including Q6(B) zoomed crop) and export of `jr2023_tet_decisions.json`.
+- **Immediate (`JR_2023_Open`):** Upload the 10 chunks in `data/raw/split/jr2023_open/` to Google Drive OCR and place `part_01.txt`–`part_10.txt` back for merge & parsing.
+- **Next papers:** `JR_2023_DEPT_Police_Qns.pdf`, 2022 papers (`SI2022TET`, `SI2022OPEN` using updated 16.09.2022 key, `SI2022DEPT`), and `SI_2025_Syllabus.pdf`.
 - **Phases 3–5:** On-device AI/PDF RAG, offline Tamil/English voice chat, optional image generation & release packaging.
 
 ---
@@ -101,11 +83,10 @@ All PDFs are stored locally in `data/raw/` (gitignored; **never committed**).
 
 ---
 
-## Installed Tools, Fonts, OCR Data & Packages
+## Installed Tools, Fonts & Packages
 
 - **Android portable toolchain (`.tools/`):** Temurin JDK `17.0.21.1+2`, Android `cmdline-tools 19.0`, Gradle `8.13`, `platform-tools 37.0.4`, `platforms;android-36` rev `2`, `build-tools;36.0.0`.
-- **Ingestion tools (`tools/pyq-ingest/`):** `pypdf==7.4.1` (`430.5 KB`, `SHA-256: 0704ea479dc0c794e559dfc90fa0855abf13b92dc3a8c67ceef09b77b822391a`), `inspect_pilot.py`, `extract_pages.py`, `split_pdf.py`, `parse_tet_pilot.py`.
-- **OCR packages (kept until retired after external OCR pilot):** `tesseract.js@7.0.0`, `tesseract.js-core@7.0.0`, `tessdata_fast` @ `87416418657359cb625c412a48b6e1d6d41c29bd` (`tam.traineddata`: `3,237,963 B`, `SHA-256: d02fbec24be4b07e32e80d0ccfc3b6b67a3c5d61c9d0a7c8532677990912c6ec`; `eng.traineddata`: `4,113,088 B`, `SHA-256: 7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2`).
+- **Ingestion tools (`tools/pyq-ingest/`):** `pypdf==7.4.1` (`430.5 KB`, `SHA-256: 0704ea479dc0c794e559dfc90fa0855abf13b92dc3a8c67ceef09b77b822391a`), `extract_pages.py`, `split_pdf.py`, `parse_paper.py`, `apply_decisions.py`, `test_pack_schema.py`, `configs/`.
 - **Bundled variable fonts (`modules/ui/src/main/res/font/`):** `noto_sans_tamil.ttf` (`332.7 KB`, `SHA-256: aa3a9b321f4b0bb2c40203ffbde9af89713227866e0e13f76e5b9eeea727cf88`), `noto_sans.ttf` (`2.00 MB`, `SHA-256: bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d`).
 - **App dependencies (`gradle/libs.versions.toml`):** AGP `8.11.0`, Kotlin `2.1.21`, KSP `2.1.21-2.0.2`, `core-ktx 1.16.0`, `appcompat 1.7.1`, `activity-compose 1.10.1`, `compose-bom 2025.12.00`, `navigation-compose 2.8.9`, `room 2.7.2`, `sqlcipher-android 4.12.0`, `sqlite-ktx 2.5.2`, `kotlinx-serialization-json 1.8.1`, `junit 4.13.2` (`testImplementation`).
 
@@ -116,14 +97,14 @@ All PDFs are stored locally in `data/raw/` (gitignored; **never committed**).
 | Folder | Size |
 |---|---:|
 | `.tools/` (portable JDK, Android SDK, Gradle) | 859.96 MB |
-| `.cache/` (Gradle, Android, tool caches) | 1.59 GB |
+| `.cache/` (Gradle, Android, tool caches) | 1.57 GB |
 | `models/` (offline AI models) | 63 B |
 | `build/` (all project build outputs) | 165.51 MB |
-| `.git/` (repository metadata) | 1.85 MB |
-| Source, scripts & docs _(incl. gitignored `data/raw/`, `data/review/`, `.venv/`, `node_modules/`, `tessdata/`)_ | 160.50 MB |
-| **Total project folder** | **2.75 GB** |
+| `.git/` (repository metadata) | 1.90 MB |
+| Source, scripts & docs _(incl. gitignored `data/raw/`, `data/review/`, `.venv/`)_ | 115.03 MB |
+| **Total project folder** | **2.69 GB** |
 
-_Generated on 2026-12-19 17:42:52 +05:30 by `scripts/report-space.ps1`._
+_Generated on 2026-12-19 17:46:36 +05:30 by `scripts/report-space.ps1`._
 
 ---
 

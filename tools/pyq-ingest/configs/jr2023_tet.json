@@ -1,0 +1,33 @@
+{
+  "paper_id": "jr2023_tet",
+  "exam": "TNUSRB-SI",
+  "year": 2023,
+  "paper": "Tamil Eligibility Test (SI/SO Open common)",
+  "default_subject": "Tamil",
+  "default_topic": "Unclassified",
+  "source_pdf": "JR_2023_TET_Qns.pdf",
+  "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+  "key_pdf": "JR-2023FinalAnswerKeyTET.pdf",
+  "series": "A",
+  "series_source": "manual",
+  "expected_questions": 100,
+  "question_page_end": 15,
+  "ocr_text_source": "external_ocr_google_drive",
+  "ocr_txt_path": "data/raw/ocr/JR_2023_TET_Qns.txt",
+  "pages_dir": "data/raw/pages/jr2023_tet",
+  "review_html": "data/review/jr2023_tet.html",
+  "parsed_json": "data/raw/ocr/jr2023_tet/parsed_jr2023_tet.json",
+  "layout_notes": "Single-column Tamil questions; options 2x2 or 4-across; QR codes beside select options; scanned key appended on pages 16-20 (skipped).",
+  "sections": [
+    { "name": "Tamil Eligibility Test", "start_q": 1, "end_q": 100, "subject": "Tamil" }
+  ],
+  "character_checks": [
+    {
+      "question_no": 6,
+      "option": "B",
+      "page": 2,
+      "note": "Check whether printed letter is ர (U+0BB0, RA) or ற (U+0BB1, RRA) — Q6 asks to pick the incorrect word.",
+      "crop_css": { "bg_size": "320%", "bg_pos": "72% 69%" }
+    }
+  ]
+}
