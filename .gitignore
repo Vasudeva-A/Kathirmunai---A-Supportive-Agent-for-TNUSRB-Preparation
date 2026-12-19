@@ -1,0 +1,55 @@
+# Portable toolchain and caches (never commit)
+.tools/
+.cache/
+.tmp/
+
+# Offline AI models and downloaded assets
+models/*
+!models/.gitkeep
+*.gguf
+*.bin
+*.onnx
+*.tflite
+*.safetensors
+*.pt
+*.pth
+
+# Gradle & Android build outputs
+.gradle/
+build/
+**/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local IDE / machine configuration
+local.properties
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets, signing keys, and environment overrides
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+secrets.properties
+google-services.json
+**/google-services.json
+credentials.json
+*_token*
+*secret*

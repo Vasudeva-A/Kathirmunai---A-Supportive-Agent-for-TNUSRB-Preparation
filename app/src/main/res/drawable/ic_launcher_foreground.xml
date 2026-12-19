@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Temporary Phase 0 sun-ray placeholder icon (replaced in Phase 1 branding) -->
+    <path
+        android:fillColor="#F4B942"
+        android:pathData="M54,28 A26,26 0 1,1 53.9,28 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,36 L60,54 L54,72 L48,54 Z" />
+</vector>
