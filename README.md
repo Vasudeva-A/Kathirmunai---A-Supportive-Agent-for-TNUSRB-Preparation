@@ -17,7 +17,7 @@ An **offline-first, privacy-first Tamil & English AI study assistant** for Tamil
 | **Phase 0** | Portable isolated toolchain (`cmdline-tools 19.0`, JDK 17, Gradle 8.13, SDK API 36), `.gitignore`, env scripts, `scripts/report-space`, README, scaffold, blank APK, initial Git push | **Complete** |
 | **Phase 1** | Branding (Variant A "Nib of Dawn"), small-size & safe-zone icons, Android 13 monochrome icon, 5.5s pure Compose Canvas intro, `:ui` module, Noto variable fonts, bilingual Tamil/English switcher, bottom-nav shell, unit tests | **Complete** |
 | **Phase 2A** | `:security` (Android Keystore AES-256-GCM + SHA-256 verifier), `:data` (Room + SQLCipher `4.12.0`, canonical JSON schema, verified pack importer), `:exam` (mock test engine, evaluation, weak-area analyzer, daily planner), UI status & attribution wiring | **Complete** |
-| **Phase 2B** | Official TNUSRB 2021–2025 SI PYQ ingestion (`tools/pyq-ingest/`): config-driven parser, strict human-review HTML, `apply_decisions.py`, schema tests, `tesseract.js` retired; `JR_2023_TET` awaiting human review; `JR_2023_Open` split into 10 chunks for Google Drive OCR | **In progress** |
+| **Phase 2B** | Official TNUSRB 2021–2025 SI PYQ ingestion (`tools/pyq-ingest/`): config-driven parser, review HTML, `apply_decisions.py`, schema tests, neutral Vision vs Google OCR benchmark (`ocr_benchmark_tet.html`); `JR_2023_Open` split into 10 chunks | **Step 1 benchmark complete — awaiting user verdict** |
 | **Phase 3** | On-device AI chatbot, offline PDF RAG Q&A with citations, model manager (`modules/ai`) | Planned |
 | **Phase 4** | Offline Tamil/English voice chat — STT & TTS (`modules/voice`) | Planned |
 | **Phase 5** | Optional offline image generation (RAM/storage-gated), full hardening & release packaging | Planned |
@@ -48,10 +48,13 @@ An **offline-first, privacy-first Tamil & English AI study assistant** for Tamil
 - Regenerated offline `data/review/jr2023_tet.html` with Q6(B) zoomed crop + Unicode code points (`வென்ரான்`: `U+0BB0 TAMIL LETTER RA` in both Google OCR and `tesseract.js` — human eye verification needed against `page_02_frag_01.jpg`), side-by-side neighbours for bleed cases, and random-20 unflagged sampler.
 - Inspected **`JR_2023_Open_Qns.pdf`** (`46` pages scanned; pp. 1–40 questions, pp. 41–46 scanned key skipped) and **`JR-2023FinalAnswerKeyOPEN.pdf`** (`140` Qs, Series A–D, **`17` multi-answer/dropped rows across all series**, **`5` affecting Series A**: `Q43: A/B`, `Q81: A/B/C/D`, `Q113: A/B/C/D`, `Q118: C/D`, `Q126: B/D`).
 - Split `JR_2023_Open_Qns.pdf` pp. 1–40 into **10 chunks** (4 pages each, `0.58–1.22 MB`) in `data/raw/split/jr2023_open/` (gitignored).
+- Added [`benchmark_ocr.py`](tools/pyq-ingest/benchmark_ocr.py) and ran a **neutral** word-by-word Vision vs. Google Drive OCR benchmark on `JR_2023_TET` pp. 1–5 (`data/review/ocr_benchmark_tet.html`, gitignored; no verdict emitted): `1,052` vision words vs `1,047` Google OCR words, `87` diff hunks (`227` word-ops: `letter_substitution=6`, `missing=23`, `extra=12`, `punctuation=17`, `option_label=169`).
 
 ---
 
 ## Pending Work
+
+- **Immediate (Step 1 verdict):** Review `data/review/ocr_benchmark_tet.html` by eye and approve whether to proceed to **Step 2** (two-pass automated vision OCR on `JR_2023_Open_Qns.pdf` pp. 1–40 in 4-page batches, skipping key pp. 41–46, flagging any pass disagreements & Series A key anomalies `Q43, Q81, Q113, Q118, Q126`).
 
 - **Pending (`JR_2023_TET`):** Human review of `data/review/jr2023_tet.html` (including Q6(B) zoomed crop) and export of `jr2023_tet_decisions.json`.
 - **Immediate (`JR_2023_Open`):** Upload the 10 chunks in `data/raw/split/jr2023_open/` to Google Drive OCR and place `part_01.txt`–`part_10.txt` back for merge & parsing.
@@ -100,11 +103,11 @@ All PDFs are stored locally in `data/raw/` (gitignored; **never committed**).
 | `.cache/` (Gradle, Android, tool caches) | 1.57 GB |
 | `models/` (offline AI models) | 63 B |
 | `build/` (all project build outputs) | 165.51 MB |
-| `.git/` (repository metadata) | 1.90 MB |
-| Source, scripts & docs _(incl. gitignored `data/raw/`, `data/review/`, `.venv/`)_ | 115.03 MB |
+| `.git/` (repository metadata) | 1.92 MB |
+| Source, scripts & docs _(incl. gitignored `data/raw/`, `data/review/`, `.venv/`)_ | 115.19 MB |
 | **Total project folder** | **2.69 GB** |
 
-_Generated on 2026-12-19 17:46:36 +05:30 by `scripts/report-space.ps1`._
+_Generated on 2026-12-19 20:47:42 +05:30 by `scripts/report-space.ps1`._
 
 ---
 
