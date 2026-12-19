@@ -37,12 +37,16 @@ local.properties
 Thumbs.db
 desktop.ini
 
-# Phase 2B raw downloaded PDFs, venvs, and large review snapshots
+# Phase 2B raw downloaded PDFs, venvs, OCR data, and review snapshots
 data/raw/
+data/review/
 tools/pyq-ingest/.venv/
 tools/pyq-ingest/__pycache__/
 tools/pyq-ingest/review/
+tools/pyq-ingest/ocr/node_modules/
+tools/pyq-ingest/ocr/tessdata/
 *.pdf
+*.traineddata
 
 # Secrets, signing keys, and environment overrides
 *.jks

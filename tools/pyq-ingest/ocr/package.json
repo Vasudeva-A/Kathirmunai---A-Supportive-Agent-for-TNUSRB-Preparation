@@ -1,0 +1,10 @@
+{
+  "name": "kathirmunai-ocr-pilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline WebAssembly Tamil+English OCR runner for Kathirmunai PYQ ingestion",
+  "dependencies": {
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0"
+  }
+}
