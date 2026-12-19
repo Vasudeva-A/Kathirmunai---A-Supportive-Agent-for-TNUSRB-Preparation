@@ -1,0 +1,3602 @@
+[
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-001",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 1,
+    "question_ta": "சொல்லாலும் பொருளாலும் அழகுபட எடுத்துரைப்பது",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "சொல்",
+        "en": null
+      },
+      "B": {
+        "ta": "யாப்பு",
+        "en": null
+      },
+      "C": {
+        "ta": "அணி\nஇலக்கணம் ஆகும்.",
+        "en": null
+      },
+      "D": {
+        "ta": "எழுத்து",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-002",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 2,
+    "question_ta": "'சரிந்து' – என்ற சொல்லின் சரியான பகுபத பிரிப்பு முறை என்ன ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "சரி + ந் + து",
+        "en": null
+      },
+      "B": {
+        "ta": "சரி + ந் + த் + உ",
+        "en": null
+      },
+      "C": {
+        "ta": "சரி + த் (ந்) + து",
+        "en": null
+      },
+      "D": {
+        "ta": "சரி + த் (ந்) + த் + உ",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-003",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 3,
+    "question_ta": "Volunteer – என்ற ஆங்கிலச் சொல்லுக்கு இணையான தமிழ்ச்சொல்லை எழுதுக.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "சீர்திருத்தவாதி",
+        "en": null
+      },
+      "B": {
+        "ta": "தொண்டன்",
+        "en": null
+      },
+      "C": {
+        "ta": "தன்னார்வலர்",
+        "en": null
+      },
+      "D": {
+        "ta": "சமூகவாதி",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-004",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 4,
+    "question_ta": "“அல்லில் ஆயினும் விருந்து வரின் உவக்கும்” இப்பாடலடி இடம் பெற்றுள்ள நூல்\nஎது ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "புறநானூறு",
+        "en": null
+      },
+      "B": {
+        "ta": "",
+        "en": null
+      },
+      "C": {
+        "ta": "நற்றிணை",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-005",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 5,
+    "question_ta": "“அறம் எனப்படுவது யாதெனக் கேட்பின்\nமறவாது இது கேள்!”",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "சிலப்பதிகாரம்",
+        "en": null
+      },
+      "B": {
+        "ta": "அகநானூறு",
+        "en": null
+      },
+      "C": {
+        "ta": "பெரியபுராணம்",
+        "en": null
+      },
+      "D": {
+        "ta": "கலித்தொகை\nஇப்பாடல் வரி இடம் பெற்றுள்ள நூல் எது ?",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-006",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 6,
+    "question_ta": "தவறான சொல்லைத் தேர்ந்தெடுக்கவும்.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "கண்டான்",
+        "en": null
+      },
+      "B": {
+        "ta": "",
+        "en": null
+      },
+      "C": {
+        "ta": "நண்டு",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-007",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 7,
+    "question_ta": "“சதம்” என்ற சொல்லின் பொருள்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பத்து",
+        "en": null
+      },
+      "B": {
+        "ta": "நூறு\n(B) திருக்குறள்",
+        "en": null
+      },
+      "C": {
+        "ta": "ஆயிரம்\n(D) ஒன்று",
+        "en": null
+      },
+      "D": {
+        "ta": "மணிமேகலை\n(B) வென்ரான்\n(D) வண்டு",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-008",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 8,
+    "question_ta": "நிலைமொழியும் வருமொழியும் இணையும் போது புதிதாக ஓர் எழுத்துத் தோன்றுவது\nஆகும்.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "தோன்றல் விகாரம்",
+        "en": null
+      },
+      "B": {
+        "ta": "திரிதல் விகாரம்",
+        "en": null
+      },
+      "C": {
+        "ta": "கெடுதல் விகாரம்",
+        "en": null
+      },
+      "D": {
+        "ta": "இயல்பு புணர்ச்சி",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-009",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 9,
+    "question_ta": "நாவின் மீது பொருந்தும் குறைபாடுடைய உணவின் சுவைகள்\nதமிழ்விடு தூது கூறுகிறது.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "ஐந்து",
+        "en": null
+      },
+      "B": {
+        "ta": "பத்து",
+        "en": null
+      },
+      "C": {
+        "ta": "ஆறு\nஎனத்",
+        "en": null
+      },
+      "D": {
+        "ta": "மூன்று",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-010",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 10,
+    "question_ta": "யானைப் போரைப் பாதுகாப்பாகக் காண்பது எப்படி என்று வள்ளுவர் கூறுகின்றார் ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "மலைமேல் நின்று",
+        "en": null
+      },
+      "B": {
+        "ta": "ஓரமாக நின்று",
+        "en": null
+      },
+      "C": {
+        "ta": "மரத்தின் மீதேறி",
+        "en": null
+      },
+      "D": {
+        "ta": "நடுவில் நின்று",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-011",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 11,
+    "question_ta": "பரிபாடல்\nநூல்களுள் ஒன்று.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "எட்டுத்தொகை",
+        "en": null
+      },
+      "B": {
+        "ta": "பத்துப்பாட்டு",
+        "en": null
+      },
+      "C": {
+        "ta": "பதினெண்கீழ்க்கணக்கு",
+        "en": null
+      },
+      "D": {
+        "ta": "புதுக்கவிதை",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-012",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 12,
+    "question_ta": "ஒருவர் தம் குழந்தைகளுக்குச் சேர்த்து வைக்க வேண்டிய செல்வம் எது என்று\nநாலடியார் கூறுகிறது ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பல்வகைப் பொருட்கள்",
+        "en": null
+      },
+      "B": {
+        "ta": "பொன்",
+        "en": null
+      },
+      "C": {
+        "ta": "கல்வி",
+        "en": null
+      },
+      "D": {
+        "ta": "பணி",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-013",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 13,
+    "question_ta": "புகழ்வது போலப் பழிப்பதும், பழிப்பது போலப் புகழ்வதும்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "வஞ்சப் புகழ்ச்சி\nஅணி.",
+        "en": null
+      },
+      "B": {
+        "ta": "உவமை",
+        "en": null
+      },
+      "C": {
+        "ta": "உருவகம்",
+        "en": null
+      },
+      "D": {
+        "ta": "நெஞ்சப் புகழ்ச்சி",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-014",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 14,
+    "question_ta": "அறிவியல் புனைகதைகளின் தலைமகன் என்று புகழப்படும் பிரான்சு நாட்டைச்\nசேர்ந்தவர் யார் ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "சுஜாதா",
+        "en": null
+      },
+      "B": {
+        "ta": "ஜூல்ஸ் வெர்ன்",
+        "en": null
+      },
+      "C": {
+        "ta": "வாக்கர்",
+        "en": null
+      },
+      "D": {
+        "ta": "கன்பூசியஸ்",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-015",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 15,
+    "question_ta": "“உணவெனப்படுவது நிலத்தொடு நீரே” - இப்பாடலடி இடம்பெற்றுள்ள தொகை\nநூல் எது ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "புறநானூறு",
+        "en": null
+      },
+      "B": {
+        "ta": "அகநானூறு",
+        "en": null
+      },
+      "C": {
+        "ta": "கலித்தொகை",
+        "en": null
+      },
+      "D": {
+        "ta": "குறுந்தொகை",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-016",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 16,
+    "question_ta": "“நாலடி நானூறு” என்று போற்றப்படும் நூல் எது ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "நான்மணிக்கடிகை",
+        "en": null
+      },
+      "B": {
+        "ta": "இன்னா நாற்பது",
+        "en": null
+      },
+      "C": {
+        "ta": "நாலடியார்",
+        "en": null
+      },
+      "D": {
+        "ta": "முல்லைப்பாட்டு",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-017",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 17,
+    "question_ta": "பொருத்துக :\n1) எழுதினான்\n2) படிப்பித்தான்\n3) விரைவாகச் சென்றான்\n4) அழகிய கட்டடம்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "iv, iii, i, ii",
+        "en": null
+      },
+      "B": {
+        "ta": "",
+        "en": null
+      },
+      "C": {
+        "ta": "iii, i, iv, ii",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-018",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 18,
+    "question_ta": "சரியான தொடர் எது ?\ni) பிறவினை\nii) தன்வினை\niii) பெயரடை\niv) வினையடை",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "கதிரவன் மறையும் காலையில் உதித்து மாலையில் (B) மாலையில் காலையில் உதித்து மறையும் கதிரவன்",
+        "en": null
+      },
+      "B": {
+        "ta": "ii, i, iv, iii",
+        "en": null
+      },
+      "C": {
+        "ta": "கதிரவன் காலையில் உதித்து மாலையில் மறையும் (D) மறையும் காலையில் கதிரவன் உதித்து மாலையில்\n回回",
+        "en": null
+      },
+      "D": {
+        "ta": "i, iii, ii, iv",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-019",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 19,
+    "question_ta": "தமிழ்விடு தூது இலக்கியத்தில் கூறப்படும் வண்ணங்களின் எண்ணிக்கை",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "நூறு",
+        "en": null
+      },
+      "B": {
+        "ta": "பத்து",
+        "en": null
+      },
+      "C": {
+        "ta": "",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-020",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 20,
+    "question_ta": "வெரீஇ என்பதன் பொருள்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "வெறித்தல்",
+        "en": null
+      },
+      "B": {
+        "ta": "மகிழ்ச்சி\n(D) தங்கி",
+        "en": null
+      },
+      "C": {
+        "ta": "அஞ்சி\n(C) இரண்டு",
+        "en": null
+      },
+      "D": {
+        "ta": "ஆறு",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-021",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 21,
+    "question_ta": "ஈரோடு தமிழன்பனின் எந்த நூல் சாகித்திய அகாதெமி விருதினைப் பெற்றது ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "வாழும் வள்ளுவம்",
+        "en": null
+      },
+      "B": {
+        "ta": "வணக்கம் வள்ளுவ",
+        "en": null
+      },
+      "C": {
+        "ta": "வள்ளுவமும் இளங்கோவும்",
+        "en": null
+      },
+      "D": {
+        "ta": "வள்ளுவமும் வாழ்வியலும்",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-022",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 22,
+    "question_ta": "போருழந் தெடுத்த ஆரெயில் நெடுங்கொடி\n‘வாரல்' என்பனபோல் மறித்துக்கை காட்ட\n- இப்பாடலில் வந்துள்ள அணி",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "நிரல் நிறை அணி",
+        "en": null
+      },
+      "B": {
+        "ta": "உருவக அணி",
+        "en": null
+      },
+      "C": {
+        "ta": "தற்குறிப்பேற்ற அணி",
+        "en": null
+      },
+      "D": {
+        "ta": "தீவக அணி",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-023",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 23,
+    "question_ta": "கூற்று 1 - ஒருவரை நலம் வினவிக் கூறும் விருந்தோம்பல் சொற்களை முகமன்\nஎன்பர்.\nகூற்று 2 - காசிக் காண்டம் எட்டு விருந்தோம்பல் செய்யும் இல்லற ஒழுக்கங்களைக்\nகூறுகிறது.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "கூற்று 1, 2 சரி",
+        "en": null
+      },
+      "B": {
+        "ta": "கூற்று 1 தவறு, 2 சரி",
+        "en": null
+      },
+      "C": {
+        "ta": "கூற்று 1, 2 தவறு",
+        "en": null
+      },
+      "D": {
+        "ta": "கூற்று 1 சரி, 2 தவறு",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-024",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 24,
+    "question_ta": "மணிமேகலைத் துறவு என்னும் நூலை எழுதியவர் யார் ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "சீத்தலைச்சாத்தனார்",
+        "en": null
+      },
+      "B": {
+        "ta": "இளங்கோவடிகள்",
+        "en": null
+      },
+      "C": {
+        "ta": "கம்பர்",
+        "en": null
+      },
+      "D": {
+        "ta": "புகழேந்திப் புலவர்\n回回",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-025",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 25,
+    "question_ta": "ஆண்பாற் பிள்ளைத் தமிழின் இறுதி மூன்று பருவங்கள்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "தால், சப்பாணி, முத்தம்",
+        "en": null
+      },
+      "B": {
+        "ta": "கழங்கு, அம்மானை, ஊசல்",
+        "en": null
+      },
+      "C": {
+        "ta": "சிற்றில், சிறுபறை, சிறுதேர்",
+        "en": null
+      },
+      "D": {
+        "ta": "காப்பு, செங்கீரை, வருகை",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-026",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 26,
+    "question_ta": "காலத்தைக் காட்டும் பகுபத உறுப்பு எது ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பகுதி",
+        "en": null
+      },
+      "B": {
+        "ta": "விகுதி",
+        "en": null
+      },
+      "C": {
+        "ta": "இடைநிலை",
+        "en": null
+      },
+      "D": {
+        "ta": "சந்தி",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-027",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 27,
+    "question_ta": "நெய்தல் நிலத்தவர் பாணர்களை வரவேற்றுக் குழல் மீன் கறியும் பிறவும்\nகொடுத்தனர் என்று கூறும் நூல் எது ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பெரும்பாணாற்றுப்படை",
+        "en": null
+      },
+      "B": {
+        "ta": "சிறுபாணாற்றுப்படை",
+        "en": null
+      },
+      "C": {
+        "ta": "கூத்தராற்றுப்படை",
+        "en": null
+      },
+      "D": {
+        "ta": "திருமுருகாற்றுப்படை",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-028",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 28,
+    "question_ta": "பத்துப்பாட்டு நூல்களில் கடியலூர் உருத்திரங்கண்ணனார் இயற்றியவை",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பட்டினப்பாலை, பெரும்பாணாற்றுப்படை",
+        "en": null
+      },
+      "B": {
+        "ta": "திருமுருகாற்றுப்படை, பொருநராற்றுப்படை",
+        "en": null
+      },
+      "C": {
+        "ta": "முல்லைப்பாட்டு, குறிஞ்சிப்பாட்டு",
+        "en": null
+      },
+      "D": {
+        "ta": "மதுரைக்காஞ்சி, நெடுநல்வாடை",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-029",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 29,
+    "question_ta": "உயிரெழுத்துகளில் ‘ஐ’ என்பதை ‘அய்' எனவும் 'ஔ' என்பதை ‘அவ்' எனவும்\nசீரமைத்தவர்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "மறைமலையடிகள்",
+        "en": null
+      },
+      "B": {
+        "ta": "ஈ.வெ.ரா. பெரியார்",
+        "en": null
+      },
+      "C": {
+        "ta": "தேவநேயப் பாவாணர்",
+        "en": null
+      },
+      "D": {
+        "ta": "கவிமணி",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-030",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 30,
+    "question_ta": "மனிதன் பணிவு கொள்ளும் காலம் எது என்று வள்ளுவர் கூறுகிறார் ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "செல்வம் மிகுந்த காலம்",
+        "en": null
+      },
+      "B": {
+        "ta": "செல்வம் குறைந்த காலம்",
+        "en": null
+      },
+      "C": {
+        "ta": "பிறரால் புகழப்படும் காலம்",
+        "en": null
+      },
+      "D": {
+        "ta": "பிறரால் இகழப்படும் காலம்",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-031",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 31,
+    "question_ta": "'ஒரு நாள் கழிந்தது' என்ற சிறுகதையின் ஆசிரியர் யார் ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "புதுமைப்பித்தன்",
+        "en": null
+      },
+      "B": {
+        "ta": "ஜெயகாந்தன்",
+        "en": null
+      },
+      "C": {
+        "ta": "வண்ண நிலவன்",
+        "en": null
+      },
+      "D": {
+        "ta": "ராஜ நாராயணன்",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-032",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 32,
+    "question_ta": "நீர் நிலைகளோடு பொருந்தாதது எது ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "புலரி",
+        "en": null
+      },
+      "B": {
+        "ta": "அகழி",
+        "en": null
+      },
+      "C": {
+        "ta": "ஆறு",
+        "en": null
+      },
+      "D": {
+        "ta": "இலஞ்சி",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-033",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 33,
+    "question_ta": "‘பசு’ வைக் குறிக்கும் ஓரெழுத்து ஒரு மொழி எது ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "கா",
+        "en": null
+      },
+      "B": {
+        "ta": "ஆ",
+        "en": null
+      },
+      "C": {
+        "ta": "ஐ",
+        "en": null
+      },
+      "D": {
+        "ta": "ஏ",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-034",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 34,
+    "question_ta": "தமிழக அரசு எட்டாம் வகுப்பு வரை படித்த இளம் பெண்களுக்கான திருமண\nஉதவித்தொகையை",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பண்டித ரமாபாய்",
+        "en": null
+      },
+      "B": {
+        "ta": "முத்துலெட்சுமி",
+        "en": null
+      },
+      "C": {
+        "ta": "மூவலூர் இராமாமிர்தம்\nபெயரில் வழங்கி வருகிறது.",
+        "en": null
+      },
+      "D": {
+        "ta": "மலாலா",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-035",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 35,
+    "question_ta": "கூற்று 1- சிலப்பதிகாரம் முத்தமிழ்க் காப்பியம், குடிமக்கள் காப்பியம் என்றெல்லாம்\nபோற்றப்படுகிறது.\nகூற்று 2 - சீவக சிந்தாமணியின் மையக்கருத்து இன்பங்களைத் துறந்து துறவு பூண\nவேண்டும் என்பதாகும்.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "கூற்று 1 சரி, 2 தவறு",
+        "en": null
+      },
+      "B": {
+        "ta": "கூற்று 1, 2 சரி",
+        "en": null
+      },
+      "C": {
+        "ta": "கூற்று 1, 2 தவறு",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-036",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 36,
+    "question_ta": "பின்பனிக்காலம் கீழ்க்கண்டவற்றிலிருந்து தேர்க.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "ஐப்பசி, கார்த்திகை",
+        "en": null
+      },
+      "B": {
+        "ta": "மாசி, பங்குனி",
+        "en": null
+      },
+      "C": {
+        "ta": "சித்திரை, வைகாசி\n(D) ஆனி, ஆடி",
+        "en": null
+      },
+      "D": {
+        "ta": "கூற்று 1 தவறு, 2 சரி",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-037",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 37,
+    "question_ta": "‘கல் அளை' என்பதன் பொருள்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "கற்குவியல்",
+        "en": null
+      },
+      "B": {
+        "ta": "நெற்குன்று",
+        "en": null
+      },
+      "C": {
+        "ta": "கற்குன்று",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-038",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 38,
+    "question_ta": "திணை என்பது எத்தனை வகைப்படும் ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "நான்கு",
+        "en": null
+      },
+      "B": {
+        "ta": "இரண்டு\n(D) மூன்று",
+        "en": null
+      },
+      "C": {
+        "ta": "ஐந்து",
+        "en": null
+      },
+      "D": {
+        "ta": "கற்குகை\n回",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-039",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 39,
+    "question_ta": "\"மருந்தே ஆயினும் விருந்தோடு உண்” என்று பாடியவர் யார் ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "ஔவையார்",
+        "en": null
+      },
+      "B": {
+        "ta": "கபிலர்",
+        "en": null
+      },
+      "C": {
+        "ta": "பரணர்",
+        "en": null
+      },
+      "D": {
+        "ta": "இளங்கோவடிகள்",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-040",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 40,
+    "question_ta": "‘தம்மை ஒத்த அலைநீளத்தில் சிந்திப்பவர்' என்று மேதகு அப்துல் கலாம்\nஅவர்களால் பாராட்டப்பட்டவர்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "நெல்லை சு.முத்து",
+        "en": null
+      },
+      "B": {
+        "ta": "தமிழ்ஒளி",
+        "en": null
+      },
+      "C": {
+        "ta": "ந. முத்துக்குமார்",
+        "en": null
+      },
+      "D": {
+        "ta": "அறிவுமதி",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-041",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 41,
+    "question_ta": "தமிழ் மொழியின் இலக்கண வகைகள் எத்தனை ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "3",
+        "en": null
+      },
+      "B": {
+        "ta": "2",
+        "en": null
+      },
+      "C": {
+        "ta": "6",
+        "en": null
+      },
+      "D": {
+        "ta": "5",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-042",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 42,
+    "question_ta": "திருச்சியில் ஜமால் முகம்மது கல்லூரி, கேரளாவில் ஃபரூக் கல்லூரி ஆகியவை\nதொடங்க காரணமாக இருந்தவர்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "அப்துல் கலாம்",
+        "en": null
+      },
+      "B": {
+        "ta": "உமர்கயாம்",
+        "en": null
+      },
+      "C": {
+        "ta": "காயிதேமில்லத்",
+        "en": null
+      },
+      "D": {
+        "ta": "ஜவஹர்லால் நேரு",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-043",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 43,
+    "question_ta": "பரம்பிக்குளம் ஆனைமலைப் பகுதிகளில் வசிக்கும் காடர்கள், தாங்கள் பேசும்\nமொழியை",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "கோண்டே",
+        "en": null
+      },
+      "B": {
+        "ta": "படுகா",
+        "en": null
+      },
+      "C": {
+        "ta": "வேல் அலப்பு\nஎன்று அழைக்கின்றனர்.",
+        "en": null
+      },
+      "D": {
+        "ta": "ஆல் அலப்பு",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-044",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 44,
+    "question_ta": "தொல்காப்பியர் பிறப்பியலில் எழுத்துகள் பிறக்கும் இடங்களை\nஅடிப்படையில் விளக்கியிருப்பதை வெளிநாட்டு அறிஞர்களும் போற்றுகின்றனர்.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "மனையியல்",
+        "en": null
+      },
+      "B": {
+        "ta": "உடற்கூற்றியல்",
+        "en": null
+      },
+      "C": {
+        "ta": "உயிரியியல்",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-045",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 45,
+    "question_ta": "கண்ணன் பாட்டு, குயில் பாட்டு,\nகாவியங்களைப் படைத்தவர்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "நாமக்கல் கவிஞர்",
+        "en": null
+      },
+      "B": {
+        "ta": "பாரதிதாசன்\n(D) அழ. வள்ளியப்பா",
+        "en": null
+      },
+      "C": {
+        "ta": "பாரதியார்",
+        "en": null
+      },
+      "D": {
+        "ta": "மானுடவியல்\nபாஞ்சாலிசபதம் ஆகிய முப்பெருங்",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-046",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 46,
+    "question_ta": "செய்யுளில் இறுதி எழுத்து அல்லது ஓசை ஒன்றி வரத் தொடுப்பது",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "மோனை",
+        "en": null
+      },
+      "B": {
+        "ta": "எதுகை",
+        "en": null
+      },
+      "C": {
+        "ta": "இயைபு",
+        "en": null
+      },
+      "D": {
+        "ta": "முரண்",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-047",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 47,
+    "question_ta": "யசோதர காவியத்தின் உட்பிரிவு எவ்வாறு குறிக்கப்படுகிறது ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "காதை",
+        "en": null
+      },
+      "B": {
+        "ta": "படலம்",
+        "en": null
+      },
+      "C": {
+        "ta": "இலம்பகம்",
+        "en": null
+      },
+      "D": {
+        "ta": "சருக்கம்\n回回",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-048",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 48,
+    "question_ta": "“தென்திசைக் குமரி ஆடி வடதிசைக்கு ஏகுவீர் ஆயின்” என்னும் அடிகளில்\nபறவைகள் வலசை வந்த செய்தியைக் கூறியவர் யார் ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "சத்தி முத்தப் புலவர்",
+        "en": null
+      },
+      "B": {
+        "ta": "கபிலர்",
+        "en": null
+      },
+      "C": {
+        "ta": "பரணர்",
+        "en": null
+      },
+      "D": {
+        "ta": "ஔவையார்",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-049",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 49,
+    "question_ta": "பொருத்துக :\n1) ஓட்டம்\n2) பிடி\n3) சூடு\n4) ஆடல்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "iii, i, iv, ii",
+        "en": null
+      },
+      "B": {
+        "ta": "ii, iv, i, iii",
+        "en": null
+      },
+      "C": {
+        "ta": "i, iv, iii, ii\ni) முதனிலைத் தொழிற்பெயர்\nii) தொழிற்பெயர்\niii) விகுதி பெற்ற தொழிற்பெயர்\niv) முதனிலைத் திரிந்த தொழிற்பெயர்",
+        "en": null
+      },
+      "D": {
+        "ta": "iv, ii, iii, i",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-050",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 50,
+    "question_ta": "Harvest – என்ற ஆங்கிலச் சொல்லுக்கு இணையான தமிழ்ச்சொல்லை எழுதுக.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "(A) நீர்ப்பாசனம்",
+        "en": null
+      },
+      "B": {
+        "ta": "உழவு",
+        "en": null
+      },
+      "C": {
+        "ta": "நெற்பயிர்",
+        "en": null
+      },
+      "D": {
+        "ta": "அறுவடை",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-051",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 51,
+    "question_ta": "திருவிளையாடற் புராணம் பாடியவர்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பரஞ்சோதி முனிவர்",
+        "en": null
+      },
+      "B": {
+        "ta": "வண்ணக் களஞ்சியப் புலவர்",
+        "en": null
+      },
+      "C": {
+        "ta": "கச்சியப்ப சிவாசாரியார்",
+        "en": null
+      },
+      "D": {
+        "ta": "இறையனார்",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-052",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 52,
+    "question_ta": "“துன்பத்தை வெல்லும் கல்வி கற்றிட வேணும் – நீ சோம்பலைக் கொல்லும் திறன்\nபெற்றிட வேணும்” இப்பாடல் வரிகளின் ஆசிரியர் யார் ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பாரதியார்",
+        "en": null
+      },
+      "B": {
+        "ta": "பாரதிதாசன்",
+        "en": null
+      },
+      "C": {
+        "ta": "பட்டுக்கோட்டை கல்யாண சுந்தரம்",
+        "en": null
+      },
+      "D": {
+        "ta": "அழ. வள்ளியப்பா\n回回",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-053",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 53,
+    "question_ta": "கீழ்க்காணும் மரபுத்தொடர்களில் பொருந்தாதவற்றைத் தேர்ந்தெடுக்கவும்.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "ஆட்டு மந்தை",
+        "en": null
+      },
+      "B": {
+        "ta": "ஆந்தை அலறும்",
+        "en": null
+      },
+      "C": {
+        "ta": "குயில் கூவும்",
+        "en": null
+      },
+      "D": {
+        "ta": "மயில் அகவும்\nLis\n24A",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-054",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 54,
+    "question_ta": "“புறத்திரட்டு” உரை எழுதியவர்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "இரா. இளங்குமரனார்",
+        "en": null
+      },
+      "B": {
+        "ta": "தேவநேயப் பாவாணர்",
+        "en": null
+      },
+      "C": {
+        "ta": "புலியூர்க்கேசிகன்",
+        "en": null
+      },
+      "D": {
+        "ta": "பெருஞ்சித்திரனார்",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-055",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 55,
+    "question_ta": "'வானம்பாடி' இயக்கக் கவிஞர்களுள் குறிப்பிடத்தக்கவர்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "வைரமுத்து",
+        "en": null
+      },
+      "B": {
+        "ta": "மு. மேத்தா",
+        "en": null
+      },
+      "C": {
+        "ta": "ந. முத்துக்குமார்",
+        "en": null
+      },
+      "D": {
+        "ta": "கண்ணதாசன்",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-056",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 56,
+    "question_ta": "கூற்று 1 - இலக்கண முறையின்றிப் பேசுவதும் எழுதுவதும் வழு எனப்படும்.\nகூற்று 2 - இலக்கண முறையுடன் பிழையின்றிப் பேசுவதும் எழுதுவதும் வழாநிலை\nஎனப்படும்.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "கூற்று 1 சரி, கூற்று 2 தவறு",
+        "en": null
+      },
+      "B": {
+        "ta": "கூற்று 2 சரி, கூற்று 1 தவறு",
+        "en": null
+      },
+      "C": {
+        "ta": "கூற்று 1, 2 தவறு",
+        "en": null
+      },
+      "D": {
+        "ta": "கூற்று 1, 2 சரி",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-057",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 57,
+    "question_ta": "இராமநாதபுரத்தை ஆட்சி செய்த ‘செல்லமுத்து' மன்னரின் ஒரே மகள்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "ஜான்சிராணி",
+        "en": null
+      },
+      "B": {
+        "ta": "இராணி மங்கம்மாள்",
+        "en": null
+      },
+      "C": {
+        "ta": "வேலுநாச்சியார்",
+        "en": null
+      },
+      "D": {
+        "ta": "மீனாட்சியம்மை",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-058",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 58,
+    "question_ta": "பொருத்துக :\n1) நாற்று\nவாழையின் இளநிலை\n2) கன்று\nii) தென்னையின் இளநிலை\n回回\n3) குருத்து 4) பிள்ளை\niii)\nபுளியின் இளநிலை\n回味",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "i, ii, iii, iv\niv) நெல்லின் இளநிலை",
+        "en": null
+      },
+      "B": {
+        "ta": "iii, i, iv, ii",
+        "en": null
+      },
+      "C": {
+        "ta": "iv, iii, i, ii",
+        "en": null
+      },
+      "D": {
+        "ta": "ii, i, iv, iii",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-059",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 59,
+    "question_ta": "விடுதலைப் போராட்டத்தின்போது காயிதேமில்லத்\nகொண்டார்.\nஇயக்கத்தில் கலந்து",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "வெள்ளையனே வெளியேறு",
+        "en": null
+      },
+      "B": {
+        "ta": "உப்புக்காய்ச்சும்",
+        "en": null
+      },
+      "C": {
+        "ta": "சுதேசி",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-060",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 60,
+    "question_ta": "எழுவாய்ச் சொற்களை அடுத்து",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "வல்லினம் மிகும்",
+        "en": null
+      },
+      "B": {
+        "ta": "இடையினம் மிகும்\n(D) மெல்லினம் மிகும்",
+        "en": null
+      },
+      "C": {
+        "ta": "வல்லினம் மிகாது",
+        "en": null
+      },
+      "D": {
+        "ta": "ஒத்துழையாமை",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-061",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 61,
+    "question_ta": "இனிமையும் நீர்மையும் தமிழெனல் ஆகும். இவ்வடி இடம்பெற்றுள்ள நூல்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பிங்கல நிகண்டு",
+        "en": null
+      },
+      "B": {
+        "ta": "ஆங்கில நிகண்டு",
+        "en": null
+      },
+      "C": {
+        "ta": "சதுரகராதி",
+        "en": null
+      },
+      "D": {
+        "ta": "தொல்காப்பியம்",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-062",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 62,
+    "question_ta": "பத்துப்பாட்டில் குறைந்த அடிகளை உடைய நூல் எது ? $@\nom\n7201",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "நெடுநல்வாடை",
+        "en": null
+      },
+      "B": {
+        "ta": "குறிஞ்சிப்பாட்டு",
+        "en": null
+      },
+      "C": {
+        "ta": "முல்லைப்பாட்டு",
+        "en": null
+      },
+      "D": {
+        "ta": "மதுரைக்காஞ்சி",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-063",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 63,
+    "question_ta": "டாக்டர் இரா. அரங்கநாதன் விருது எந்தத் துறையில் சிறந்து விளங்குபவர்களுக்குத்\nதரப்படுகிறது",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "சிறந்த நூலகர்களுக்கு",
+        "en": null
+      },
+      "B": {
+        "ta": "சிறந்த கதாசிரியருக்கு",
+        "en": null
+      },
+      "C": {
+        "ta": "சிறந்த கவிதையாளருக்கு",
+        "en": null
+      },
+      "D": {
+        "ta": "சிறந்த நூலாசிரியருக்கு\nBLATIOAE",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-064",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 64,
+    "question_ta": "மொழி இறுதி எழுத்துகளின் அடிப்படையில் பிறமொழிச் சொற்களைத்\nதேர்ந்தெடுக்கவும்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "கடல், கூந்தல்",
+        "en": null
+      },
+      "B": {
+        "ta": "குருவி, காக்கை",
+        "en": null
+      },
+      "C": {
+        "ta": "கார்த்திக், திலீப்",
+        "en": null
+      },
+      "D": {
+        "ta": "கொக்கு, கௌதாரி\n(B) ஒயிலாட்டம்\n(D) தேவராட்டம்",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-065",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 65,
+    "question_ta": "'புரவி நாட்டியம்' என்ற பெயரால் அழைக்கப்படும் நிகழ்கலை",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "புலி ஆட்டம்",
+        "en": null
+      },
+      "B": {
+        "ta": "",
+        "en": null
+      },
+      "C": {
+        "ta": "பொய்க்கால் குதிரையாட்டம்",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-066",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 66,
+    "question_ta": "கூற்று 1 - கேடில் விழுச்செல்வம் கல்வி.\nகூற்று 2 – அழிவில்லாத சிறந்த செல்வம் கல்வி.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "கூற்று 1 சரி, 2 தவறு",
+        "en": null
+      },
+      "B": {
+        "ta": "கூற்று 1 தவறு, 2 சரி",
+        "en": null
+      },
+      "C": {
+        "ta": "கூற்று 1 தவறு, 2 தவறு",
+        "en": null
+      },
+      "D": {
+        "ta": "கூற்று 1 சரி, 2 சரி",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-067",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 67,
+    "question_ta": "'தமிழ்விடு தூது' இந்நூலை முதன்முதலில் பதிப்பித்தவர்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "வ.உ.சி.",
+        "en": null
+      },
+      "B": {
+        "ta": "",
+        "en": null
+      },
+      "C": {
+        "ta": "உ.வே.சா.",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-068",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 68,
+    "question_ta": "பொருந்தாத சொல்லைத் தேர்ந்தெடுத்து எழுதுக.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "இயல்",
+        "en": null
+      },
+      "B": {
+        "ta": "ம.பொ.சி.",
+        "en": null
+      },
+      "C": {
+        "ta": "ஓவியம்",
+        "en": null
+      },
+      "D": {
+        "ta": "தெ.பொ.மீ.\n(B) இசை\n(D) நாடகம்\n(A) மணிமேகலை",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-069",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 69,
+    "question_ta": "மாளிகைகளில் பல சிற்பங்களில் சுதைச் சிற்பங்கள் இருந்ததைக் கூறும் நூல்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "",
+        "en": null
+      },
+      "B": {
+        "ta": "நீலகேசி",
+        "en": null
+      },
+      "C": {
+        "ta": "குண்டலகேசி",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-070",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 70,
+    "question_ta": "யாப்பதிகாரம், தொடையதிகாரம் போன்ற நூல்களைப் படைத்தவர் யார் ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "புலவர் புலமைப்பித்தன்",
+        "en": null
+      },
+      "B": {
+        "ta": "",
+        "en": null
+      },
+      "C": {
+        "ta": "பாவலர் பெருஞ்சித்திரனார்",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-071",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 71,
+    "question_ta": "தொல்காப்பியர் சுட்டும் ஓரறிவு உயிர்களுக்கு உரையாசிரியர்கள் கூறும் எடுத்துக்காட்டு",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "புல், மரம்",
+        "en": null
+      },
+      "B": {
+        "ta": "",
+        "en": null
+      },
+      "C": {
+        "ta": "பறவை, விலங்கு",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-072",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 72,
+    "question_ta": "கல்வெட்டுகள், செப்பேடுகள் ஆகியவற்றில் காணப்படும் வரிவடிவங்களை\nஎன இருவகையாகப் பிரிக்கலாம்.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "வட்டெழுத்து, தமிழெழுத்து",
+        "en": null
+      },
+      "B": {
+        "ta": "புலவர் குழந்தை\n(D) இராசமாணிக்கனார்\n(B) சிப்பி, நத்தை\n(D) கரையான், எறும்பு\n(B) குறிலெழுத்து, நெட்டெழுத்து",
+        "en": null
+      },
+      "C": {
+        "ta": "நெட்டெழுத்து, வட்டெழுத்து\n(D) குறிலெழுத்து, தமிழெழுத்து",
+        "en": null
+      },
+      "D": {
+        "ta": "சீவக சிந்தாமணி",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-073",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 73,
+    "question_ta": "சொல்லின் இடையில் மட்டுமே வரும் எழுத்து எது ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "மெய்",
+        "en": null
+      },
+      "B": {
+        "ta": "",
+        "en": null
+      },
+      "C": {
+        "ta": "ஆய்தம்",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-074",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 74,
+    "question_ta": "பொருந்தாத இணை எது ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "திருவாரூர் - கரிக்கையூர்",
+        "en": null
+      },
+      "B": {
+        "ta": "உயிர்மெய்",
+        "en": null
+      },
+      "C": {
+        "ta": "ஏறுகோள் - எருதுகட்டி",
+        "en": null
+      },
+      "D": {
+        "ta": "உயிர்\n(B) பட்டிமன்றம் - பட்டிமண்டபம் (D) ஆதிச்சநல்லூர் - அரிக்கமேடு",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-075",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 75,
+    "question_ta": "குணங்கள் + எல்லாம் என்பதனைச் சேர்த்தெழுதக் கிடைக்கும் சொல்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "குணங்கள்எல்லாம்",
+        "en": null
+      },
+      "B": {
+        "ta": "குணமெல்லாம்",
+        "en": null
+      },
+      "C": {
+        "ta": "குணங்களில்லாம்\nஎம்",
+        "en": null
+      },
+      "D": {
+        "ta": "குணங்களெல்லாம்",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-076",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 76,
+    "question_ta": "\"இந்திய தேசிய இராணுவம் - தமிழர் பங்கு” என்ற நூலுக்காகத் தமிழக அரசின்\nபரிசு பெற்றவர்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பேராசிரியர் மா.சு. அண்ணாமலை",
+        "en": null
+      },
+      "B": {
+        "ta": "பேராசிரியர் பெ.சு. மணி",
+        "en": null
+      },
+      "C": {
+        "ta": "பேராசிரியர் வீ. அரசு",
+        "en": null
+      },
+      "D": {
+        "ta": "பேராசிரியர் வ.சுப. மாணிக்கம்\n回",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-077",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 77,
+    "question_ta": "'உமர்கயாம் பாடல்கள்' என்னும் மொழிபெயர்ப்பு நூலை படைத்தவர்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பாரதியார்",
+        "en": null
+      },
+      "B": {
+        "ta": "கவிமணி தேசிக விநாயகனார்",
+        "en": null
+      },
+      "C": {
+        "ta": "அப்துல் ரகுமான்",
+        "en": null
+      },
+      "D": {
+        "ta": "பாரதிதாசன்\n回回",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-078",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 78,
+    "question_ta": "எந்தை, சோணாடு என்னும் இச்சொற்கள் எவ்வகை வழக்கினைச் சார்ந்தவை ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "இயல்பு வழக்கு",
+        "en": null
+      },
+      "B": {
+        "ta": "",
+        "en": null
+      },
+      "C": {
+        "ta": "மரூஉ",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-079",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 79,
+    "question_ta": "“பலர்புகு வாயில் அடைப்பக் கடவுநர்\nவருவீர் உளீரோ\"",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "போரின் போது கோட்டையை அடைத்தல்\n(B) கள்வருக்கு அஞ்சுதல்",
+        "en": null
+      },
+      "B": {
+        "ta": "தகுதி வழக்கு",
+        "en": null
+      },
+      "C": {
+        "ta": "விருந்தோம்பல்\n(D) விலங்குகளுக்கு அஞ்சுதல்",
+        "en": null
+      },
+      "D": {
+        "ta": "குழூஉக்குறி\n- இவ்வடிகள் உணர்த்தும் பொருள் யாது ?",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-080",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 80,
+    "question_ta": "வேதாரண்யப் புராணம் பாடியவர்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பரஞ்சோதி முனிவர்",
+        "en": null
+      },
+      "B": {
+        "ta": "வண்ணக் களஞ்சியப் புலவர்",
+        "en": null
+      },
+      "C": {
+        "ta": "குமரகுருபரர்",
+        "en": null
+      },
+      "D": {
+        "ta": "தாயுமானவர்",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-081",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 81,
+    "question_ta": "கீழ்வருவனவற்றுள் பொருந்தாத சொல்லைத் தேர்ந்தெழுதுக.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "செப்பினான்",
+        "en": null
+      },
+      "B": {
+        "ta": "உரைத்தான்",
+        "en": null
+      },
+      "C": {
+        "ta": "பகன்றான்",
+        "en": null
+      },
+      "D": {
+        "ta": "வினவினான்",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-082",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 82,
+    "question_ta": "\"பிம்பங்களற்ற தனிமையில்\nஒன்றிலொன்று முகம் பார்த்தன\nசலூன் கண்ணாடிகள்\"\nஇது யாருடைய ஹைக்கூ கவிதை ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "அமுதோன்",
+        "en": null
+      },
+      "B": {
+        "ta": "நா. முத்துக்குமார்",
+        "en": null
+      },
+      "C": {
+        "ta": "ஜப்பானியக் கவிஞர் பாஷோ\n回回",
+        "en": null
+      },
+      "D": {
+        "ta": "வைரமுத்து",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-083",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 83,
+    "question_ta": "பிற எழுத்துகள் தோன்றுவதற்கும் இயங்குவதற்கும் முதற்காரணமாக இருப்பவை",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "சுட்டு எழுத்துகள்",
+        "en": null
+      },
+      "B": {
+        "ta": "முதல் எழுத்துகள்",
+        "en": null
+      },
+      "C": {
+        "ta": "வினா எழுத்துகள்",
+        "en": null
+      },
+      "D": {
+        "ta": "சார்பெழுத்துகள்",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-084",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 84,
+    "question_ta": "கூற்று 1 - கரகாட்டம் ஆடுபவர் கரகச் செம்பில் மணல் அல்லது பச்சரிசியை\nநிரப்புவர்.\nகூற்று 2 - கரகாட்டம் நிகழ்த்துதலில் இத்தனை பேர் நிகழ்த்த வேண்டும் என்ற\nவரையறை இல்லை.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "கூற்று 1 மட்டும் சரி",
+        "en": null
+      },
+      "B": {
+        "ta": "கூற்று 1, 2 சரி",
+        "en": null
+      },
+      "C": {
+        "ta": "கூற்று 2 மட்டும் சரி",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-085",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 85,
+    "question_ta": "இரவலர் என்பதன் எதிர்ச்சொல்லை அறிக",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "உறவினர்",
+        "en": null
+      },
+      "B": {
+        "ta": "புரவலர்\n(D) அன்பர்",
+        "en": null
+      },
+      "C": {
+        "ta": "அந்நியர்",
+        "en": null
+      },
+      "D": {
+        "ta": "கூற்று 1 சரி, 2 தவறு",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-086",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 86,
+    "question_ta": "கலித்தொகை\nநூல்களுள் ஒன்று.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பத்துப்பாட்டு",
+        "en": null
+      },
+      "B": {
+        "ta": "எட்டுத்தொகை",
+        "en": null
+      },
+      "C": {
+        "ta": "கீழ்க்கணக்கு",
+        "en": null
+      },
+      "D": {
+        "ta": "புதுக்கவிதை",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-087",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 87,
+    "question_ta": "பந்தர் - எவ்வகைப் போலி ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "முதற்போலி",
+        "en": null
+      },
+      "B": {
+        "ta": "கடைப்போலி",
+        "en": null
+      },
+      "C": {
+        "ta": "முற்றுப்போலி",
+        "en": null
+      },
+      "D": {
+        "ta": "இடைப்போலி",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-088",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 88,
+    "question_ta": "பானை செய்யும் சக்கரம்\nஎன்பர்.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "தோண்டி",
+        "en": null
+      },
+      "B": {
+        "ta": "உழக்கு",
+        "en": null
+      },
+      "C": {
+        "ta": "டெரகோட்டா",
+        "en": null
+      },
+      "D": {
+        "ta": "திருவை",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-089",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 89,
+    "question_ta": "“எண்ணித் துணிக\nதுணிந்த பின்\nஎண்ணுவம் என்பது இழுக்கு\" விடுபட்ட சொல்லை எழுது.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "கருமம்",
+        "en": null
+      },
+      "B": {
+        "ta": "தருமம்",
+        "en": null
+      },
+      "C": {
+        "ta": "பருவம்",
+        "en": null
+      },
+      "D": {
+        "ta": "சருமம்\nப்",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-090",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 90,
+    "question_ta": "திசைப் பெயர்களின் பின்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "மெல்லினம் மிகும்",
+        "en": null
+      },
+      "B": {
+        "ta": "",
+        "en": null
+      },
+      "C": {
+        "ta": "வல்லினம் மிகாது",
+        "en": null
+      },
+      "D": {
+        "ta": "",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-091",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 91,
+    "question_ta": "பொருத்துக :\na) க், ங்\nb) ச், ஞ்\nc) ட், ண்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "4, 2, 1, 3\n(B) 3, 1, 4, 2",
+        "en": null
+      },
+      "B": {
+        "ta": "வல்லினம் மிகும்",
+        "en": null
+      },
+      "C": {
+        "ta": "1, 3, 2, 4\n(D) 4, 3, 2, 1",
+        "en": null
+      },
+      "D": {
+        "ta": "மெல்லினம் மிகாது\n1) நாவின் இடை, அண்ணத்தின் இடை\n2)\nநாவின் நுனி, மேல்வாய்ப் பல்லின் அடி 3) நாவின் முதல், அண்ணத்தின் அடி 4) நாவின் நுனி, அண்ணத்தின் நுனி\nd) த், ந்",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-092",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 92,
+    "question_ta": "திருவிளையாடற் புராணத்தின் பெரும்பிரிவு",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "காண்டம்",
+        "en": null
+      },
+      "B": {
+        "ta": "காதை",
+        "en": null
+      },
+      "C": {
+        "ta": "கதை",
+        "en": null
+      },
+      "D": {
+        "ta": "இலம்பகம்",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-093",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 93,
+    "question_ta": "அமுதும் தேனும், தேன் மழை, துறைமுகம் போன்ற நூல்களை இயற்றியவர் யார் ?",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "முடியரசன்",
+        "en": null
+      },
+      "B": {
+        "ta": "பொற்கோ",
+        "en": null
+      },
+      "C": {
+        "ta": "சுரதா",
+        "en": null
+      },
+      "D": {
+        "ta": "பாரதிதாசன்",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-094",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 94,
+    "question_ta": "‘நீக்குதல்' என்னும் சொல்லின் எதிர்ச்சொல்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "போக்குதல்",
+        "en": null
+      },
+      "B": {
+        "ta": "தள்ளுதல்",
+        "en": null
+      },
+      "C": {
+        "ta": "அழித்தல்",
+        "en": null
+      },
+      "D": {
+        "ta": "சேர்த்தல்",
+        "en": null
+      }
+    },
+    "correct_option": "D",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-095",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 95,
+    "question_ta": "'கும்பாட்டம்' என்று அழைக்கப்படும் நிகழ்கலை",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "காவடியாட்டம்",
+        "en": null
+      },
+      "B": {
+        "ta": "கரகாட்டம்",
+        "en": null
+      },
+      "C": {
+        "ta": "மயிலாட்டம்",
+        "en": null
+      },
+      "D": {
+        "ta": "ஒயிலாட்டம்",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-096",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 96,
+    "question_ta": "பொருத்துக :\n1) குறிஞ்சி\ni) கொற்றவை\n回回\n2) முல்லை ii) முருகன்\n3) மருதம்\niii) திருமால்\n4) பாலை\niv) இந்திரன்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "ii, iii, i, iv",
+        "en": null
+      },
+      "B": {
+        "ta": "iii, ii, i, iv",
+        "en": null
+      },
+      "C": {
+        "ta": "ii, iii, iv, i",
+        "en": null
+      },
+      "D": {
+        "ta": "i, iii, iv, ii",
+        "en": null
+      }
+    },
+    "correct_option": "C",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-097",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 97,
+    "question_ta": "‘கம்பன் இசைத்த கவியெல்லாம் நான்' என்று பெருமைப்படுபவர்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "பாரதிதாசன்",
+        "en": null
+      },
+      "B": {
+        "ta": "பாரதியார்",
+        "en": null
+      },
+      "C": {
+        "ta": "கவிமணி",
+        "en": null
+      },
+      "D": {
+        "ta": "தமிழ்ஒளி",
+        "en": null
+      }
+    },
+    "correct_option": "B",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-098",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 98,
+    "question_ta": "பொருத்துக :\n1) பிறப்பொக்கும்\ni)\nமுயற்சி இல்லாமல் வளம் தரும் நாடு\n2) ஒரு நாட்டின் அரண்\nii)\nஉயர்ந்த பண்புடையவர்\n3) சிறந்த நாடு\niii)\nஎல்லா உயிர்க்கும்\n4) செய்வதற்கு அரிய\niv)\nகாடு\nசெயல்களைச் செய்பவர்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "iii, iv, i, ii",
+        "en": null
+      },
+      "B": {
+        "ta": "i, ii, iii, iv",
+        "en": null
+      },
+      "C": {
+        "ta": "ii, i, iv, iii",
+        "en": null
+      },
+      "D": {
+        "ta": "iv, ii, i, iii",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-099",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 99,
+    "question_ta": "வியங்கோள் வினைமுற்றுத் தொடரில்",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "வல்லினம் மிகாது",
+        "en": null
+      },
+      "B": {
+        "ta": "மெல்லினம் மிகாது",
+        "en": null
+      },
+      "C": {
+        "ta": "வல்லினம் மிகும்",
+        "en": null
+      },
+      "D": {
+        "ta": "இடையினம் மிகும்",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "tnusrb-si-2023-jr2023_tet-A-100",
+    "exam": "TNUSRB-SI",
+    "year": 2023,
+    "paper": "Tamil Eligibility Test (SI/SO Open common)",
+    "subject": "Tamil",
+    "topic": "Unclassified",
+    "booklet_series": "A",
+    "question_no": 100,
+    "question_ta": "கூற்று 1 – தமிழ் எழுத்துகளை முதலெழுத்து, சார்பெழுத்து என இருவகையாகப்\nபிரிப்பர்.\nகூற்று 2 - உயிர் பன்னிரண்டு, மெய் பதினெட்டு ஆகிய முப்பது எழுத்துகளும்\nசார்பெழுத்துகள் எனப்படும்.",
+    "question_en": null,
+    "options": {
+      "A": {
+        "ta": "கூற்று 1 சரி, 2 தவறு",
+        "en": null
+      },
+      "B": {
+        "ta": "கூற்று 2 சரி, 1 தவறு",
+        "en": null
+      },
+      "C": {
+        "ta": "கூற்று 1, 2 சரி",
+        "en": null
+      },
+      "D": {
+        "ta": "கூற்று 1, 2 தவறு",
+        "en": null
+      }
+    },
+    "correct_option": "A",
+    "explanation": null,
+    "explanation_source": null,
+    "source_url": "https://www.tnusrb.tn.gov.in/pdfs/JR_2023_TET_Qns.pdf",
+    "source_pdf_sha256": "296f9e67f04aeabae7750a7aee0115d6deb8c6ef7ed22373719c3ff4b430f8cb",
+    "review_status": "needs_review"
+  }
+]

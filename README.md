@@ -17,10 +17,10 @@ An **offline-first, privacy-first Tamil & English AI study assistant** for Tamil
 | **Phase 0** | Portable isolated toolchain (`cmdline-tools 19.0`, JDK 17, Gradle 8.13, SDK API 36), `.gitignore`, env scripts, `scripts/report-space`, README, scaffold, blank APK, initial Git push | **Complete** |
 | **Phase 1** | Branding (Variant A "Nib of Dawn"), small-size & safe-zone icons, Android 13 monochrome icon, 5.5s pure Compose Canvas intro, `:ui` module, Noto variable fonts, bilingual Tamil/English switcher, bottom-nav shell, unit tests | **Complete** |
 | **Phase 2A** | `:security` (Android Keystore AES-256-GCM + SHA-256 verifier), `:data` (Room + SQLCipher `4.12.0`, canonical JSON schema, verified pack importer), `:exam` (mock test engine, evaluation, weak-area analyzer, daily planner), UI status & attribution wiring | **Complete** |
-| **Phase 2B** | Official TNUSRB 2021–2025 SI PYQ ingestion (`tools/pyq-ingest/`): config-driven parser, review HTML, `apply_decisions.py`, schema tests, neutral Vision vs Google OCR benchmark (`ocr_benchmark_tet.html`); `JR_2023_Open` split into 10 chunks | **Step 1 benchmark complete — awaiting user verdict** |
-| **Phase 3** | On-device AI chatbot, offline PDF RAG Q&A with citations, model manager (`modules/ai`) | Planned |
-| **Phase 4** | Offline Tamil/English voice chat — STT & TTS (`modules/voice`) | Planned |
-| **Phase 5** | Optional offline image generation (RAM/storage-gated), full hardening & release packaging | Planned |
+| **Phase 2B** | Official TNUSRB 2021–2025 SI PYQ ingestion (`tools/pyq-ingest/`): config-driven parser, review HTML, `apply_decisions.py`, schema tests, neutral Vision vs Google OCR benchmark (`ocr_benchmark_tet.html`); `JR_2023_TET` (`100` Qs, `83` valid 4-option rows seeded as `needs_review`) & `SI_2025_Syllabus` (`20` topics) bundled; `JR_2023_Open` split into 10 chunks | **Bundled (TET + Syllabus); Open ready for OCR** |
+| **Phase 3** | On-device AI tutor: pure-Kotlin offline BM25/TF-IDF RAG (`:ai`), SAF `.txt`/`.md` note chunking, optional `.gguf` local model slot with SHA-256 verification, offline exam guidance & notifications | **Complete** |
+| **Phase 4** | Offline Tamil/English voice chat (`:voice`): built-in `TextToSpeech` + `SpeechRecognizer` (`EXTRA_PREFER_OFFLINE = true`), runtime `RECORD_AUDIO` requested only on mic tap | **Complete** |
+| **Phase 5** | Offline Study Visual Generator (pure Compose/Canvas 1080×1350 PNG revision cards), Keystore-backed 4-digit PIN lock (`PBKDF2-HMAC-SHA256`), frosted sage-teal glassmorphic animated UI (`assets/design.jpg`), `arm64-v8a` release split (`9.40 MB`) | **Complete** |
 
 ---
 
@@ -41,6 +41,17 @@ An **offline-first, privacy-first Tamil & English AI study assistant** for Tamil
 ### Phase 0, Phase 1 & Phase 2A
 - Portable isolated toolchain (`.tools/`), Variant A branding + 4-ray adaptive/monochrome icons inside 66dp safe zone, 5.5s pure Compose Canvas intro, `:ui`, `:security`, `:data` (Room `2.7.2` + SQLCipher `4.12.0`), `:exam`, verified pack importer, **15/15 unit tests passing**, debug APK `36.74 MB` (`versionName 0.3.0`), `aapt2` verified (zero runtime/network permissions).
 
+### Full Offline App (`v1.0.0`, `versionCode = 4`)
+- **Modules:** `:app`, `:ui`, `:security`, `:data`, `:exam`, `:ai`, `:voice`.
+- **UI & Design:** Frosted sage-teal glassmorphic animated UI modeled on `assets/design.jpg` (`GlassBackdrop`, `GlassCard`, `GlassCircularRing`, `GlassBarChart`, `GlassWaveSparkline`, and floating pill bottom nav: **Home**, **Study**, **Stats**, **AI**, **Profile**), System/Light/Dark theme toggle, bilingual Tamil/English switching everywhere, and 5.5s Variant A Canvas intro.
+- **Data & Exam Engine (`AssetPackSeeder`):** Auto-seeds official `SI_2025_Syllabus` (`20` topics) and `JR_2023_TET` (`100` rows in pack; `83` valid 4-option rows imported verbatim as `needs_review` with SHA-256 verification; `17` blank-option rows safely skipped). Practice offers an explicit opt-in **"Include needs-review items"** toggle (OFF by default); Mock Tests strictly filter to `verified` with an explicit Preview Mock button.
+- **AI Tutor (`:ai`) & Voice (`:voice`):** Pure-Kotlin BM25/TF-IDF RAG over live questions + syllabus + SAF-imported `.txt`/`.md` notes (zero network calls, 0 MB model), optional `.gguf` local model slot (SHA-256 verified), offline-preferring Android TTS & STT (runtime `RECORD_AUDIO` requested only on mic tap).
+- **Study Visual Studio (Phase 5):** Pure Compose + Android Canvas `1080×1350` revision flashcard / formula poster generator with Variant A branding and 3 theme presets, saving PNGs to app-private storage (zero storage permissions).
+- **Security Hardening:** Optional 4-digit PIN lock (`PBKDF2-HMAC-SHA256`, 120k iterations, random 16-byte salt, wrapped in Android Keystore AES-256-GCM), SQLCipher `4.12.0` encrypted Room DB, `allowBackup=false`, `usesCleartextTraffic=false`, **zero** `INTERNET`/storage/location/camera/telemetry permissions (only optional `RECORD_AUDIO` + AndroidX `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`).
+- **Verification:** **21/21 unit tests passing** (`OfflineRagEngineTest`: 3, `QuestionPackImporterTest`: 3, `ExamEnginesTest`: 4, `HashVerifierTest`: 2, `PinHasherTest`: 2, `AppLanguageTest`: 7).
+  - Universal Debug APK: **`37.05 MB`** (`38,844,972` bytes)
+  - `arm64-v8a` Release APK (R8 minified + resource-shrunk, unsigned): **`9.40 MB`** (`9,860,843` bytes)
+
 ### Phase 2B — Current Status
 - All 13 approved official TNUSRB PDFs downloaded into `data/raw/` (gitignored, `77.47 MB`) and hashed in **Sources**.
 - Removed `tools/pyq-ingest/ocr/` & cleared `.cache/npm/` (**`76.21 MB` reclaimed**).
@@ -54,12 +65,9 @@ An **offline-first, privacy-first Tamil & English AI study assistant** for Tamil
 
 ## Pending Work
 
-- **Immediate (Step 1 verdict):** Review `data/review/ocr_benchmark_tet.html` by eye and approve whether to proceed to **Step 2** (two-pass automated vision OCR on `JR_2023_Open_Qns.pdf` pp. 1–40 in 4-page batches, skipping key pp. 41–46, flagging any pass disagreements & Series A key anomalies `Q43, Q81, Q113, Q118, Q126`).
-
-- **Pending (`JR_2023_TET`):** Human review of `data/review/jr2023_tet.html` (including Q6(B) zoomed crop) and export of `jr2023_tet_decisions.json`.
-- **Immediate (`JR_2023_Open`):** Upload the 10 chunks in `data/raw/split/jr2023_open/` to Google Drive OCR and place `part_01.txt`–`part_10.txt` back for merge & parsing.
-- **Next papers:** `JR_2023_DEPT_Police_Qns.pdf`, 2022 papers (`SI2022TET`, `SI2022OPEN` using updated 16.09.2022 key, `SI2022DEPT`), and `SI_2025_Syllabus.pdf`.
-- **Phases 3–5:** On-device AI/PDF RAG, offline Tamil/English voice chat, optional image generation & release packaging.
+- **Human verification (`JR_2023_TET`):** Review `data/review/jr2023_tet.html` (including Q6(B) zoomed crop) and export `jr2023_tet_decisions.json` to promote `needs_review` items to `verified`.
+- **Optional additional question packs:** Review `data/review/ocr_benchmark_tet.html` and ingest `JR_2023_Open_Qns.pdf` (10 split chunks ready in `data/raw/split/jr2023_open/`, skipping key pp. 41–46 and flagging Series A key anomalies `Q43, Q81, Q113, Q118, Q126`), `JR_2023_DEPT_Police_Qns.pdf`, and 2022 papers (`SI2022TET`, `SI2022OPEN`, `SI2022DEPT`).
+- **Device QA & release signing:** Sideload APK on a real Android phone (test SQLCipher AES-256 DB, offline Tamil TTS/STT language packs, PIN lock, and poster PNG export) and sign the release APK with a local user-owned keystore (never committed to Git).
 
 ---
 
@@ -100,14 +108,14 @@ All PDFs are stored locally in `data/raw/` (gitignored; **never committed**).
 | Folder | Size |
 |---|---:|
 | `.tools/` (portable JDK, Android SDK, Gradle) | 859.96 MB |
-| `.cache/` (Gradle, Android, tool caches) | 1.57 GB |
+| `.cache/` (Gradle, Android, tool caches) | 1.71 GB |
 | `models/` (offline AI models) | 63 B |
-| `build/` (all project build outputs) | 165.51 MB |
-| `.git/` (repository metadata) | 1.92 MB |
-| Source, scripts & docs _(incl. gitignored `data/raw/`, `data/review/`, `.venv/`)_ | 115.19 MB |
-| **Total project folder** | **2.69 GB** |
+| `build/` (all project build outputs) | 341.59 MB |
+| `.git/` (repository metadata) | 1.93 MB |
+| Source, scripts & docs _(incl. gitignored `data/raw/`, `data/review/`, `.venv/`)_ | 120.88 MB |
+| **Total project folder** | **3.00 GB** |
 
-_Generated on 2026-12-19 20:47:42 +05:30 by `scripts/report-space.ps1`._
+_Generated on 2026-12-19 21:06:45 +05:30 by `scripts/report-space.ps1`._
 
 ---
 

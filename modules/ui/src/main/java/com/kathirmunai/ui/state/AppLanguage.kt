@@ -1,7 +1,8 @@
 package com.kathirmunai.ui.state
 
 /**
- * Supported languages for Kathirmunai. Pure Kotlin so unit tests run with zero Android dependencies.
+ * Supported languages, theme modes, and session state for Kathirmunai.
+ * Pure Kotlin so unit tests run with zero Android dependencies.
  */
 enum class AppLanguage(val tag: String, val nativeLabel: String) {
     TAMIL(tag = "ta", nativeLabel = "தமிழ்"),
@@ -10,10 +11,6 @@ enum class AppLanguage(val tag: String, val nativeLabel: String) {
     companion object {
         val DEFAULT: AppLanguage = TAMIL
 
-        /**
-         * Resolves a BCP-47 tag (e.g. "ta", "ta-IN", "en-US") to a supported [AppLanguage].
-         * Defaults to [DEFAULT] when null, blank, or unsupported.
-         */
         fun fromTag(tag: String?): AppLanguage {
             if (tag.isNullOrBlank()) return DEFAULT
             val primary = tag.trim().lowercase().substringBefore('-').substringBefore('_')
@@ -22,12 +19,22 @@ enum class AppLanguage(val tag: String, val nativeLabel: String) {
     }
 }
 
-/**
- * Pure state contract for language switching and intro visibility.
- */
+enum class ThemeMode(val key: String) {
+    SYSTEM("system"),
+    LIGHT("light"),
+    DARK("dark");
+
+    companion object {
+        fun fromKey(key: String?): ThemeMode =
+            entries.firstOrNull { it.key == key } ?: SYSTEM
+    }
+}
+
 data class UiSessionState(
     val language: AppLanguage = AppLanguage.DEFAULT,
-    val introSeen: Boolean = false
+    val introSeen: Boolean = false,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val voiceEnabled: Boolean = true
 )
 
 object UiSessionReducer {
@@ -42,4 +49,7 @@ object UiSessionReducer {
 
     fun requestIntroReplay(state: UiSessionState): UiSessionState =
         state.copy(introSeen = false)
+
+    fun selectTheme(state: UiSessionState, mode: ThemeMode): UiSessionState =
+        state.copy(themeMode = mode)
 }

@@ -60,4 +60,17 @@ class AppLanguageTest {
         assertFalse(replay.introSeen)
         assertEquals(AppLanguage.ENGLISH, replay.language)
     }
+
+    @Test
+    fun themeMode_fromKeyAndReducerUpdateCleanly() {
+        assertEquals(ThemeMode.LIGHT, ThemeMode.fromKey("light"))
+        assertEquals(ThemeMode.DARK, ThemeMode.fromKey("dark"))
+        assertEquals(ThemeMode.SYSTEM, ThemeMode.fromKey("unknown"))
+        assertEquals(ThemeMode.SYSTEM, ThemeMode.fromKey(null))
+
+        val initial = UiSessionState(themeMode = ThemeMode.SYSTEM)
+        val updated = UiSessionReducer.selectTheme(initial, ThemeMode.DARK)
+        assertEquals(ThemeMode.DARK, updated.themeMode)
+        assertEquals(AppLanguage.DEFAULT, updated.language)
+    }
 }

@@ -1,0 +1,22 @@
+[
+  { "id": "si2025-tet-a1", "exam": "TNUSRB-SI", "paper": "Tamil Eligibility Test", "subject": "Tamil Grammar", "title_ta": "எழுத்து, சொல், பொது, பொருள், யாப்பு, அணி இலக்கணம்", "title_en": "Grammar (Ezhuthu, Sol, Podhu, Porul, Yaappu, Ani)", "order_index": 1 },
+  { "id": "si2025-tet-a2", "exam": "TNUSRB-SI", "paper": "Tamil Eligibility Test", "subject": "Tamil Grammar", "title_ta": "மொழித்திறன், பிரித்து/சேர்த்து எழுதுதல், எதிர்ச்சொல், பிழை திருத்தம்", "title_en": "Language Skills, Split/Join, Antonyms, Error Correction & Translation", "order_index": 2 },
+  { "id": "si2025-tet-b1", "exam": "TNUSRB-SI", "paper": "Tamil Eligibility Test", "subject": "Tamil Literature", "title_ta": "பகுதி ஆ — இலக்கியம் (திருக்குறள், சங்க இலக்கியம், காப்பியங்கள்)", "title_en": "Part B — Tamil Literature", "order_index": 3 },
+  { "id": "si2025-tet-c1", "exam": "TNUSRB-SI", "paper": "Tamil Eligibility Test", "subject": "Tamil Scholars", "title_ta": "பகுதி இ — தமிழ் அறிஞர்களும் தமிழ்த்தொண்டும்", "title_en": "Part C — Tamil Scholars & Service to Tamil", "order_index": 4 },
+  { "id": "si2025-gk-01", "exam": "TNUSRB-SI", "paper": "General Knowledge", "subject": "General Science", "title_ta": "பொது அறிவியல்", "title_en": "General Science", "order_index": 5 },
+  { "id": "si2025-gk-02", "exam": "TNUSRB-SI", "paper": "General Knowledge", "subject": "History", "title_ta": "வரலாறு (இந்திய மற்றும் தமிழ்நாடு வரலாறு)", "title_en": "History", "order_index": 6 },
+  { "id": "si2025-gk-03", "exam": "TNUSRB-SI", "paper": "General Knowledge", "subject": "Geography", "title_ta": "புவியியல்", "title_en": "Geography", "order_index": 7 },
+  { "id": "si2025-gk-04", "exam": "TNUSRB-SI", "paper": "General Knowledge", "subject": "Economics", "title_ta": "பொருளாதாரம்", "title_en": "Economics", "order_index": 8 },
+  { "id": "si2025-gk-05", "exam": "TNUSRB-SI", "paper": "General Knowledge", "subject": "Indian Polity", "title_ta": "இந்திய அரசியலமைப்பு மற்றும் அரசியல்", "title_en": "Indian Polity", "order_index": 9 },
+  { "id": "si2025-gk-06", "exam": "TNUSRB-SI", "paper": "General Knowledge", "subject": "Chemistry", "title_ta": "வேதியியல்", "title_en": "Chemistry", "order_index": 10 },
+  { "id": "si2025-gk-07", "exam": "TNUSRB-SI", "paper": "General Knowledge", "subject": "Biology", "title_ta": "உயிரியல்", "title_en": "Biology", "order_index": 11 },
+  { "id": "si2025-gk-08", "exam": "TNUSRB-SI", "paper": "General Knowledge", "subject": "Diet & Nutrition", "title_ta": "உணவு மற்றும் ஊட்டச்சத்து", "title_en": "Diet & Nutrition", "order_index": 12 },
+  { "id": "si2025-gk-09", "exam": "TNUSRB-SI", "paper": "General Knowledge", "subject": "Environmental Science", "title_ta": "சுற்றுச்சூழல் அறிவியல்", "title_en": "Environmental Science", "order_index": 13 },
+  { "id": "si2025-gk-10", "exam": "TNUSRB-SI", "paper": "General Knowledge", "subject": "Physics", "title_ta": "இயற்பியல்", "title_en": "Physics", "order_index": 14 },
+  { "id": "si2025-gk-11", "exam": "TNUSRB-SI", "paper": "General Knowledge", "subject": "Current Affairs", "title_ta": "நடப்பு நிகழ்வுகள்", "title_en": "Current Affairs", "order_index": 15 },
+  { "id": "si2025-psy-01", "exam": "TNUSRB-SI", "paper": "Psychology Test", "subject": "Logical Analysis", "title_ta": "தர்க்கரீதியான பகுப்பாய்வு", "title_en": "Logical Analysis", "order_index": 16 },
+  { "id": "si2025-psy-02", "exam": "TNUSRB-SI", "paper": "Psychology Test", "subject": "Numerical Analysis", "title_ta": "எண் சார்ந்த பகுப்பாய்வு", "title_en": "Numerical Analysis", "order_index": 17 },
+  { "id": "si2025-psy-03", "exam": "TNUSRB-SI", "paper": "Psychology Test", "subject": "Communication Skills", "title_ta": "தொடர்புத் திறன்கள் (தமிழ் & ஆங்கிலம்)", "title_en": "Communication Skills (Tamil & English)", "order_index": 18 },
+  { "id": "si2025-psy-04", "exam": "TNUSRB-SI", "paper": "Psychology Test", "subject": "Information Handling", "title_ta": "தகவல் கையாளும் திறன்", "title_en": "Information Handling Ability", "order_index": 19 },
+  { "id": "si2025-psy-05", "exam": "TNUSRB-SI", "paper": "Psychology Test", "subject": "Mental Ability", "title_ta": "மனத்திறன் மற்றும் பகுத்தறிவு", "title_en": "Mental Ability (Inductive & Deductive Reasoning)", "order_index": 20 }
+]

@@ -1,0 +1,20 @@
+{
+  "pack_id": "tnusrb-si-2023-tet",
+  "exam": "TNUSRB-SI",
+  "version": "1.0.0",
+  "generated_at": "2026-12-19T15:26:32Z",
+  "pack_file": "tnusrb-si-2023-tet.json",
+  "pack_sha256": "2554a19c4a0ae48f08ab55fa2f0fc683f32a81112b68ec4b01f71f31de745986",
+  "total_questions": 100,
+  "verified_count": 0,
+  "needs_review_count": 100,
+  "counts_by_year": {
+    "2023": 100
+  },
+  "counts_by_paper": {
+    "Tamil Eligibility Test (SI/SO Open common)": 100
+  },
+  "counts_by_subject": {
+    "Tamil": 100
+  }
+}

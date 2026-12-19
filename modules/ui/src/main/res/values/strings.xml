@@ -9,58 +9,113 @@
 
     <!-- Bottom Navigation -->
     <string name="nav_home">Home</string>
-    <string name="nav_practice">Practice</string>
-    <string name="nav_mock_tests">Mock Tests</string>
-    <string name="nav_ai_tutor">AI Tutor</string>
-    <string name="nav_settings">Settings</string>
+    <string name="nav_study">Study</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_ai_tutor">AI</string>
+    <string name="nav_settings">Profile</string>
 
-    <!-- Home Screen -->
-    <string name="home_welcome">Welcome, Aspirant</string>
-    <string name="home_subtitle">Offline-first TNUSRB Sub-Inspector (SI) study assistant</string>
+    <!-- Home -->
+    <string name="home_welcome">Welcome, Aspirant!</string>
+    <string name="home_snapshot">Your offline TNUSRB SI snapshot</string>
+    <string name="home_search_hint">Search questions, syllabus or notes…</string>
+    <string name="home_today_stats">Today\'s stats</string>
+    <string name="home_stat_bank">Question bank</string>
+    <string name="home_stat_syllabus">Syllabus done</string>
+    <string name="home_stat_mocks">Mock attempts</string>
+    <string name="home_today_plan">Today\'s study plan</string>
+    <string name="home_start_session">Start session</string>
+    <string name="home_guide_title">Exam Guide &amp; Notifications</string>
     <string name="home_offline_badge">100% Offline • Zero Ads • Zero Telemetry</string>
-    <string name="home_roadmap_title">Upcoming Modules</string>
-    <string name="home_card_phase2_title">Syllabus &amp; PYQ Practice</string>
-    <string name="home_card_phase2_desc">Encrypted local question bank, syllabus tracker, and timed mock tests.</string>
-    <string name="home_card_phase3_title">On-Device AI Tutor &amp; PDF RAG</string>
-    <string name="home_card_phase3_desc">Ask questions in Tamil or English directly from textbooks with no internet.</string>
-    <string name="home_card_phase4_title">Offline Voice Study</string>
-    <string name="home_card_phase4_desc">Speak questions and listen to bilingual explanations on-device.</string>
-    <string name="home_lang_quick_label">Language</string>
+    <string name="home_search_results">Search results (%1$d)</string>
 
-    <!-- Placeholder Screens -->
-    <string name="badge_phase_2">Coming in Phase 2</string>
-    <string name="badge_phase_3">Coming in Phase 3</string>
-    <string name="badge_phase_4">Coming in Phase 4</string>
-    <string name="practice_title">Practice</string>
-    <string name="practice_desc">Previous-year questions (PYQs), topic drills, and TNUSRB SI syllabus tracking will be available here.</string>
-    <string name="mock_tests_title">Mock Tests</string>
-    <string name="mock_tests_desc">Timed full-length TNUSRB SI mock exams, instant scoring, and weak-area analytics will be available here.</string>
-    <string name="ai_tutor_title">AI Tutor</string>
-    <string name="ai_tutor_desc">Offline bilingual AI chat and PDF question answering (RAG) will run fully on your phone here.</string>
+    <!-- Study Tabs -->
+    <string name="tab_practice">Practice</string>
+    <string name="tab_mock">Mock Test</string>
+    <string name="tab_syllabus">Syllabus</string>
+    <string name="practice_include_review">Include needs-review items</string>
+    <string name="practice_empty_verified">No human-verified questions yet. Turn on "Include needs-review items" above to preview the bundled JR 2023 TET questions.</string>
+    <string name="practice_bookmark">Bookmark</string>
+    <string name="practice_speak">Read aloud</string>
+    <string name="practice_next">Next</string>
+    <string name="practice_prev">Previous</string>
+    <string name="practice_check">Check Answer</string>
+    <string name="practice_correct">Correct!</string>
+    <string name="practice_wrong">Answer: %1$s</string>
+    <string name="question_source_format">TNUSRB • %1$d • %2$s • Series %3$s • Q%4$d</string>
+    <string name="badge_needs_review">Needs Review</string>
+    <string name="badge_verified">Verified</string>
 
-    <!-- Settings Screen -->
-    <string name="settings_title">Settings</string>
+    <!-- Mock Test -->
+    <string name="mock_title">Timed Mock Test</string>
+    <string name="mock_subtitle">Default uses verified questions only. Use quick preview when practising needs-review items.</string>
+    <string name="mock_start_10">Start 10-Question Drill (10m)</string>
+    <string name="mock_start_20">Start 20-Question Drill (20m)</string>
+    <string name="mock_start_preview">Start Preview Mock (includes needs-review)</string>
+    <string name="mock_pause">Pause</string>
+    <string name="mock_resume">Resume</string>
+    <string name="mock_mark_review">Mark for review</string>
+    <string name="mock_submit">Submit Test</string>
+    <string name="mock_result_title">Evaluation Summary</string>
+    <string name="mock_score">Score: %1$.1f / %2$.1f</string>
+    <string name="mock_accuracy">Accuracy: %1$.0f%%</string>
+    <string name="mock_breakdown">Correct %1$d · Wrong %2$d · Skipped %3$d</string>
+    <string name="mock_done">Back to Study</string>
+
+    <!-- Syllabus -->
+    <string name="syllabus_header">Official TNUSRB SI 2025 Syllabus</string>
+    <string name="syllabus_progress">%1$d of %2$d topics completed</string>
+
+    <!-- Stats -->
+    <string name="stats_title">Statistics</string>
+    <string name="stats_subject_chart">Subject accuracy</string>
+    <string name="stats_score_trend">Score trend</string>
+    <string name="stats_attempts">Attempts</string>
+    <string name="stats_weak_area">Focus area</string>
+    <string name="stats_none_yet">Complete a mock test to see analytics</string>
+
+    <!-- AI Tutor & Visual Studio -->
+    <string name="ai_title">Offline AI Tutor</string>
+    <string name="ai_subtitle">Built-in BM25 RAG + optional local GGUF model slot</string>
+    <string name="ai_input_hint">Ask in Tamil or English…</string>
+    <string name="ai_send">Ask</string>
+    <string name="ai_import_note">Import Note (.txt/.md)</string>
+    <string name="ai_import_gguf">Link Local Model (.gguf)</string>
+    <string name="ai_visual_studio">Study Poster</string>
+    <string name="ai_notes_count">Indexed docs: %1$d</string>
+    <string name="ai_model_none">No external LLM linked (using built-in offline RAG)</string>
+    <string name="ai_model_linked">Model linked: %1$s (%2$s)</string>
+    <string name="ai_voice_listening">Listening…</string>
+    <string name="poster_title">Offline Revision Card</string>
+    <string name="poster_save">Save PNG Locally</string>
+    <string name="poster_saved">Saved to app storage: %1$s</string>
+
+    <!-- Settings / Profile -->
+    <string name="settings_title">Profile &amp; Settings</string>
+    <string name="settings_profile_name">TNUSRB SI Aspirant</string>
+    <string name="settings_profile_sub">Offline Workspace • No Cloud</string>
     <string name="settings_language_title">App Language</string>
-    <string name="settings_language_desc">Applies immediately across every screen in Kathirmunai.</string>
+    <string name="settings_language_desc">Applies immediately across every screen.</string>
     <string name="lang_tamil">தமிழ்</string>
     <string name="lang_english">English</string>
-    <string name="settings_appearance_title">Experience</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_voice_title">Voice Read-Aloud</string>
+    <string name="settings_pin_title">4-Digit PIN Lock</string>
+    <string name="settings_pin_on">Enabled (PBKDF2 + Keystore)</string>
+    <string name="settings_pin_off">Disabled</string>
+    <string name="settings_import_pack">Import Question Pack (.json)</string>
     <string name="settings_replay_intro">Replay Intro Animation</string>
-    <string name="settings_replay_intro_desc">Watch the 5.5-second dawn emblem reveal again.</string>
-    <string name="settings_privacy_title">Privacy &amp; Offline Guarantee</string>
-    <string name="settings_privacy_body">No internet permission. No ads. No analytics or telemetry. Only your language choice and intro state are stored locally on this device.</string>
-    <string name="settings_version_label">Version 0.3.0 (Phase 2A)</string>
-
-    <!-- Phase 2A: Encrypted Question Bank & Attribution -->
+    <string name="settings_privacy_title">Privacy &amp; Security</string>
+    <string name="settings_privacy_body">AES-256 SQLCipher DB with Keystore key. Zero INTERNET permission, zero ads, zero telemetry. Microphone requested only when you tap Voice.</string>
+    <string name="settings_version_label">Version 1.0.0 (Offline Complete Build)</string>
     <string name="bank_status_title">Encrypted Question Bank</string>
-    <string name="bank_status_subtitle">AES-256 SQLCipher • Android Keystore key</string>
-    <string name="bank_verified_count">Verified (active): %1$d</string>
-    <string name="bank_review_count">Held for review: %1$d</string>
-    <string name="bank_packs_count">Imported packs: %1$d</string>
-    <string name="bank_empty_badge">Phase 2B Content Pending</string>
-    <string name="bank_empty_practice_desc">No verified TNUSRB SI questions are imported yet. Official 2021–2025 papers will be ingested and reviewed in Phase 2B before appearing here.</string>
-    <string name="bank_empty_mock_desc">Timed mock tests activate automatically once verified official TNUSRB SI question packs are imported in Phase 2B.</string>
-    <string name="question_source_format">Source: TNUSRB • %1$d • %2$s • Series %3$s • Q%4$d</string>
-    <string name="explanation_source_official">Official answer key</string>
-    <string name="explanation_source_ai">AI-generated (unverified)</string>
+    <string name="bank_verified_count">Verified: %1$d</string>
+    <string name="bank_review_count">Needs review: %1$d</string>
+    <string name="bank_packs_count">Packs: %1$d</string>
+    <string name="pin_enter_title">Enter PIN</string>
+    <string name="pin_setup_title">Set 4-Digit PIN</string>
+    <string name="pin_subtitle">Protected with PBKDF2-HMAC-SHA256 + Keystore</string>
+    <string name="pin_wrong">Incorrect PIN. Try again.</string>
 </resources>

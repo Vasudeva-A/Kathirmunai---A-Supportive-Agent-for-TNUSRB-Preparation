@@ -15,15 +15,15 @@ enum class KathirmunaiDestination(
         labelRes = R.string.nav_home,
         icon = KathirmunaiIcons.Home
     ),
-    PRACTICE(
-        route = "practice",
-        labelRes = R.string.nav_practice,
+    STUDY(
+        route = "study",
+        labelRes = R.string.nav_study,
         icon = KathirmunaiIcons.Practice
     ),
-    MOCK_TESTS(
-        route = "mock_tests",
-        labelRes = R.string.nav_mock_tests,
-        icon = KathirmunaiIcons.MockTests
+    STATS(
+        route = "stats",
+        labelRes = R.string.nav_stats,
+        icon = KathirmunaiIcons.Stats
     ),
     AI_TUTOR(
         route = "ai_tutor",

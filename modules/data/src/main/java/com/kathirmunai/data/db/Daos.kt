@@ -20,6 +20,36 @@ interface QuestionDao {
         """
         SELECT * FROM questions
         WHERE exam = :exam
+          AND (:includeNeedsReview = 1 OR review_status = 'verified')
+          AND (:year IS NULL OR year = :year)
+          AND (:paper IS NULL OR paper = :paper)
+          AND (:subject IS NULL OR subject = :subject)
+        ORDER BY year DESC, paper ASC, question_no ASC
+        """
+    )
+    suspend fun queryPracticeQuestions(
+        exam: String = "TNUSRB-SI",
+        includeNeedsReview: Boolean = false,
+        year: Int? = null,
+        paper: String? = null,
+        subject: String? = null
+    ): List<QuestionEntity>
+
+    @Query("SELECT * FROM questions WHERE exam = :exam AND (:includeNeedsReview = 1 OR review_status = 'verified') AND (question_ta LIKE '%' || :query || '%' OR COALESCE(question_en, '') LIKE '%' || :query || '%' OR subject LIKE '%' || :query || '%' OR topic LIKE '%' || :query || '%') LIMIT :limit")
+    suspend fun searchQuestions(
+        query: String,
+        exam: String = "TNUSRB-SI",
+        includeNeedsReview: Boolean = false,
+        limit: Int = 30
+    ): List<QuestionEntity>
+
+    @Query("SELECT * FROM questions WHERE exam = :exam ORDER BY year DESC, paper ASC, question_no ASC")
+    suspend fun getAllQuestionsForRag(exam: String = "TNUSRB-SI"): List<QuestionEntity>
+
+    @Query(
+        """
+        SELECT * FROM questions
+        WHERE exam = :exam
           AND review_status = 'verified'
           AND (:year IS NULL OR year = :year)
           AND (:paper IS NULL OR paper = :paper)

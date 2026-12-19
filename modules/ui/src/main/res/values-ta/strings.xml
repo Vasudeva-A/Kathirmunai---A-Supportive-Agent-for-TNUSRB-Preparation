@@ -9,58 +9,113 @@
 
     <!-- Bottom Navigation -->
     <string name="nav_home">முகப்பு</string>
-    <string name="nav_practice">பயிற்சி</string>
-    <string name="nav_mock_tests">மாதிரி தேர்வு</string>
-    <string name="nav_ai_tutor">AI ஆசிரியர்</string>
-    <string name="nav_settings">அமைப்புகள்</string>
+    <string name="nav_study">படிப்பு</string>
+    <string name="nav_stats">புள்ளிவிவரம்</string>
+    <string name="nav_ai_tutor">AI</string>
+    <string name="nav_settings">சுயவிவரம்</string>
 
-    <!-- Home Screen -->
-    <string name="home_welcome">வணக்கம், தேர்வரே</string>
-    <string name="home_subtitle">இணையமில்லா TNUSRB சார்பு ஆய்வாளர் (SI) தேர்வுத் துணை</string>
+    <!-- Home -->
+    <string name="home_welcome">வணக்கம், தேர்வரே!</string>
+    <string name="home_snapshot">இன்றைய இணையமில்லா TNUSRB SI சுருக்கம்</string>
+    <string name="home_search_hint">வினா, பாடத்திட்டம் அல்லது குறிப்பைத் தேடவும்…</string>
+    <string name="home_today_stats">இன்றைய நிலை</string>
+    <string name="home_stat_bank">வினாக்கள்</string>
+    <string name="home_stat_syllabus">பாடத்திட்டம்</string>
+    <string name="home_stat_mocks">மாதிரி தேர்வு</string>
+    <string name="home_today_plan">இன்றைய படிப்புத் திட்டம்</string>
+    <string name="home_start_session">தொடங்கு</string>
+    <string name="home_guide_title">தேர்வு வழிகாட்டி &amp; அறிவிப்புகள்</string>
     <string name="home_offline_badge">100% இணையமில்லா • விளம்பரமில்லை • கண்காணிப்பில்லை</string>
-    <string name="home_roadmap_title">வரவிருக்கும் பகுதிகள்</string>
-    <string name="home_card_phase2_title">பாடத்திட்டம் &amp; முந்தைய ஆண்டு வினாக்கள்</string>
-    <string name="home_card_phase2_desc">பாதுகாப்பான உள்ளூர் வினாத்தொகுப்பு, பாடத்திட்ட கண்காணிப்பு மற்றும் நேரக்கட்டுப்பாட்டு மாதிரித் தேர்வுகள்.</string>
-    <string name="home_card_phase3_title">சாதனத்தில் இயங்கும் AI ஆசிரியர் &amp; PDF RAG</string>
-    <string name="home_card_phase3_desc">இணையமின்றி தமிழ் அல்லது ஆங்கிலத்தில் பாடப்புத்தகங்களிலிருந்து கேள்விகள் கேட்கலாம்.</string>
-    <string name="home_card_phase4_title">இணையமில்லா குரல் வழிப் படிப்பு</string>
-    <string name="home_card_phase4_desc">குரல் மூலம் கேள்வி கேட்டு இருமொழி விளக்கங்களைக் கேட்கலாம்.</string>
-    <string name="home_lang_quick_label">மொழி</string>
+    <string name="home_search_results">தேடல் முடிவுகள் (%1$d)</string>
 
-    <!-- Placeholder Screens -->
-    <string name="badge_phase_2">கட்டம் 2-இல் வருகிறது</string>
-    <string name="badge_phase_3">கட்டம் 3-இல் வருகிறது</string>
-    <string name="badge_phase_4">கட்டம் 4-இல் வருகிறது</string>
-    <string name="practice_title">பயிற்சி</string>
-    <string name="practice_desc">முந்தைய ஆண்டு வினாக்கள் (PYQ), தலைப்பு வாரியான பயிற்சிகள் மற்றும் TNUSRB SI பாடத்திட்டக் கண்காணிப்பு இங்கே வழங்கப்படும்.</string>
-    <string name="mock_tests_title">மாதிரி தேர்வுகள்</string>
-    <string name="mock_tests_desc">நேரக்கட்டுப்பாட்டு முழு நீள TNUSRB SI மாதிரித் தேர்வுகள், உடனடி மதிப்பீடு மற்றும் பலவீனமான பகுதி பகுப்பாய்வு இங்கே வழங்கப்படும்.</string>
-    <string name="ai_tutor_title">AI ஆசிரியர்</string>
-    <string name="ai_tutor_desc">இணையமில்லா இருமொழி AI உரையாடல் மற்றும் PDF வினா-விடை (RAG) உங்கள் தொலைபேசியிலேயே இங்கே இயங்கும்.</string>
+    <!-- Study Tabs -->
+    <string name="tab_practice">பயிற்சி</string>
+    <string name="tab_mock">மாதிரி</string>
+    <string name="tab_syllabus">பாடத்திட்டம்</string>
+    <string name="practice_include_review">ஆய்வில் உள்ள வினாக்களையும் காட்டு</string>
+    <string name="practice_empty_verified">மனித சரிபார்ப்பு முடிந்த வினாக்கள் இன்னும் இல்லை. இணைக்கப்பட்ட JR 2023 TET வினாக்களைக் காண மேலுள்ள தேர்வுப்பெட்டியை இயக்கவும்.</string>
+    <string name="practice_bookmark">சேமி</string>
+    <string name="practice_speak">வாசித்துக் காட்டு</string>
+    <string name="practice_next">அடுத்தது</string>
+    <string name="practice_prev">முந்தையது</string>
+    <string name="practice_check">விடை சரிபார்</string>
+    <string name="practice_correct">சரியான விடை!</string>
+    <string name="practice_wrong">சரியான விடை: %1$s</string>
+    <string name="question_source_format">TNUSRB • %1$d • %2$s • தொடர் %3$s • வினா %4$d</string>
+    <string name="badge_needs_review">ஆய்வில் உள்ளது</string>
+    <string name="badge_verified">சரிபார்க்கப்பட்டது</string>
 
-    <!-- Settings Screen -->
-    <string name="settings_title">அமைப்புகள்</string>
+    <!-- Mock Test -->
+    <string name="mock_title">நேரக்கட்டுப்பாட்டு மாதிரித் தேர்வு</string>
+    <string name="mock_subtitle">இயல்புநிலையில் சரிபார்க்கப்பட்ட வினாக்கள் மட்டுமே. ஆய்வு வினாக்களுக்கு முன்னோட்டத்தை இயக்கவும்.</string>
+    <string name="mock_start_10">10 வினாப் பயிற்சி (10 நிமி)</string>
+    <string name="mock_start_20">20 வினாப் பயிற்சி (20 நிமி)</string>
+    <string name="mock_start_preview">முன்னோட்டத் தேர்வு (ஆய்வு வினாக்களுடன்)</string>
+    <string name="mock_pause">இடைநிறுத்து</string>
+    <string name="mock_resume">தொடர்</string>
+    <string name="mock_mark_review">மீள்ஆய்விற்குக் குறி</string>
+    <string name="mock_submit">தேர்வைச் சமர்ப்பி</string>
+    <string name="mock_result_title">மதிப்பீட்டுச் சுருக்கம்</string>
+    <string name="mock_score">மதிப்பெண்: %1$.1f / %2$.1f</string>
+    <string name="mock_accuracy">துல்லியம்: %1$.0f%%</string>
+    <string name="mock_breakdown">சரி %1$d · தவறு %2$d · விட்டவை %3$d</string>
+    <string name="mock_done">படிப்பிற்குத் திரும்பு</string>
+
+    <!-- Syllabus -->
+    <string name="syllabus_header">அதிகாரப்பூர்வ TNUSRB SI 2025 பாடத்திட்டம்</string>
+    <string name="syllabus_progress">%2$d தலைப்புகளில் %1$d முடிந்தது</string>
+
+    <!-- Stats -->
+    <string name="stats_title">புள்ளிவிவரம்</string>
+    <string name="stats_subject_chart">பாட வாரியான துல்லியம்</string>
+    <string name="stats_score_trend">மதிப்பெண் போக்கு</string>
+    <string name="stats_attempts">முயற்சிகள்</string>
+    <string name="stats_weak_area">கவனப் பகுதி</string>
+    <string name="stats_none_yet">பகுப்பாய்வைக் காண மாதிரித் தேர்வை எழுதவும்</string>
+
+    <!-- AI Tutor & Visual Studio -->
+    <string name="ai_title">இணையமில்லா AI ஆசிரியர்</string>
+    <string name="ai_subtitle">உள்ளமைந்த BM25 RAG + விருப்பமான GGUF மாடல் இடம்</string>
+    <string name="ai_input_hint">தமிழ் அல்லது ஆங்கிலத்தில் கேட்கவும்…</string>
+    <string name="ai_send">கேள்</string>
+    <string name="ai_import_note">குறிப்பு சேர் (.txt/.md)</string>
+    <string name="ai_import_gguf">உள்ளூர் மாடல் (.gguf)</string>
+    <string name="ai_visual_studio">படிப்பு அட்டை</string>
+    <string name="ai_notes_count">ஆவணங்கள்: %1$d</string>
+    <string name="ai_model_none">வெளிப்புற LLM இணைக்கப்படவில்லை (உள்ளமைந்த RAG இயங்குகிறது)</string>
+    <string name="ai_model_linked">இணைக்கப்பட்ட மாடல்: %1$s (%2$s)</string>
+    <string name="ai_voice_listening">கேட்கிறேன்…</string>
+    <string name="poster_title">இணையமில்லா நினைவூட்டல் அட்டை</string>
+    <string name="poster_save">PNG ஆக சேமி</string>
+    <string name="poster_saved">சேமிக்கப்பட்டது: %1$s</string>
+
+    <!-- Settings / Profile -->
+    <string name="settings_title">சுயவிவரம் &amp; அமைப்புகள்</string>
+    <string name="settings_profile_name">TNUSRB SI தேர்வர்</string>
+    <string name="settings_profile_sub">இணையமில்லாப் பணித்தளம் • மேகக் கணிமை இல்லை</string>
     <string name="settings_language_title">செயலி மொழி</string>
-    <string name="settings_language_desc">கதிர்முனையின் அனைத்துத் திரைகளிலும் உடனடியாகப் பொருந்தும்.</string>
+    <string name="settings_language_desc">அனைத்துத் திரைகளிலும் உடனடியாகப் பொருந்தும்.</string>
     <string name="lang_tamil">தமிழ்</string>
     <string name="lang_english">English</string>
-    <string name="settings_appearance_title">அனுபவம்</string>
+    <string name="settings_theme_title">வண்ணத் தோற்றம்</string>
+    <string name="theme_system">அமைப்பு</string>
+    <string name="theme_light">ஒளி</string>
+    <string name="theme_dark">இருள்</string>
+    <string name="settings_voice_title">குரல் வாசிப்பு</string>
+    <string name="settings_pin_title">4-இலக்க PIN பூட்டு</string>
+    <string name="settings_pin_on">இயக்கப்பட்டது (PBKDF2 + Keystore)</string>
+    <string name="settings_pin_off">முடக்கப்பட்டுள்ளது</string>
+    <string name="settings_import_pack">வினாத்தொகுப்பு இறக்குமதி (.json)</string>
     <string name="settings_replay_intro">அறிமுக அனிமேஷனை மீண்டும் காண்க</string>
-    <string name="settings_replay_intro_desc">5.5 வினாடி விடியல் சின்ன அறிமுகத்தை மீண்டும் பார்க்கலாம்.</string>
-    <string name="settings_privacy_title">தனியுரிமை &amp; இணையமில்லா உறுதி</string>
-    <string name="settings_privacy_body">இணைய அனுமதி இல்லை. விளம்பரங்கள் இல்லை. கண்காணிப்பு அல்லது தரவு சேகரிப்பு இல்லை. உங்கள் மொழித் தேர்வும் அறிமுக நிலையும் மட்டுமே சாதனத்தில் சேமிக்கப்படுகின்றன.</string>
-    <string name="settings_version_label">பதிப்பு 0.3.0 (கட்டம் 2A)</string>
-
-    <!-- Phase 2A: Encrypted Question Bank & Attribution -->
+    <string name="settings_privacy_title">தனியுரிமை &amp; பாதுகாப்பு</string>
+    <string name="settings_privacy_body">AES-256 SQLCipher + Keystore திறவுகோல். இணைய அனுமதி இல்லை, விளம்பரம் இல்லை, கண்காணிப்பு இல்லை.</string>
+    <string name="settings_version_label">பதிப்பு 1.0.0 (இணையமில்லா முழுப் பதிப்பு)</string>
     <string name="bank_status_title">மறைகுறியாக்கப்பட்ட வினாத்தொகுப்பு</string>
-    <string name="bank_status_subtitle">AES-256 SQLCipher • Android Keystore திறவுகோல்</string>
-    <string name="bank_verified_count">சரிபார்க்கப்பட்டவை (பயன்பாட்டில்): %1$d</string>
-    <string name="bank_review_count">ஆய்வில் உள்ளவை (மறைக்கப்பட்டது): %1$d</string>
-    <string name="bank_packs_count">இறக்குமதி செய்யப்பட்ட தொகுப்புகள்: %1$d</string>
-    <string name="bank_empty_badge">கட்டம் 2B உள்ளடக்கம் நிலுவையில்</string>
-    <string name="bank_empty_practice_desc">சரிபார்க்கப்பட்ட TNUSRB SI வினாக்கள் இன்னும் இறக்குமதி செய்யப்படவில்லை. 2021–2025 அதிகாரப்பூர்வ வினாத்தாள்கள் கட்டம் 2B-இல் சரிபார்க்கப்பட்ட பிறகு இங்கே தோன்றும்.</string>
-    <string name="bank_empty_mock_desc">கட்டம் 2B-இல் சரிபார்க்கப்பட்ட அதிகாரப்பூர்வ TNUSRB SI வினாத்தொகுப்புகள் இறக்குமதி செய்யப்பட்டவுடன் மாதிரித் தேர்வுகள் செயல்படும்.</string>
-    <string name="question_source_format">மூலம்: TNUSRB • %1$d • %2$s • தொடர் %3$s • வினா %4$d</string>
-    <string name="explanation_source_official">அதிகாரப்பூர்வ விடைக்குறிப்பு</string>
-    <string name="explanation_source_ai">AI உருவாக்கியது (சரிபார்க்கப்படாதது)</string>
+    <string name="bank_verified_count">சரிபார்க்கப்பட்டது: %1$d</string>
+    <string name="bank_review_count">ஆய்வில் உள்ளது: %1$d</string>
+    <string name="bank_packs_count">தொகுப்புகள்: %1$d</string>
+    <string name="pin_enter_title">PIN உள்ளிடவும்</string>
+    <string name="pin_setup_title">4-இலக்க PIN அமைக்கவும்</string>
+    <string name="pin_subtitle">PBKDF2-HMAC-SHA256 + Keystore பாதுகாப்பு</string>
+    <string name="pin_wrong">தவறான PIN. மீண்டும் முயற்சிக்கவும்.</string>
 </resources>

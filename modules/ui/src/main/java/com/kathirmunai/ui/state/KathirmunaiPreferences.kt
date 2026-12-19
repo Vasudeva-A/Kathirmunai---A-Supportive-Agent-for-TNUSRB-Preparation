@@ -5,9 +5,8 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 
 /**
- * Minimal app-private SharedPreferences wrapper for Phase 1.
- * Stores ONLY the selected language tag and whether the intro animation has been seen.
- * Real encryption for study/user data arrives in the security/data phases.
+ * App-private SharedPreferences wrapper storing ONLY UI preferences:
+ * language, intro seen, theme mode, voice toggle, and bundled seed flag.
  */
 class KathirmunaiPreferences(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -32,14 +31,30 @@ class KathirmunaiPreferences(context: Context) {
         prefs.edit().putBoolean(KEY_INTRO_SEEN, seen).apply()
     }
 
+    fun getThemeMode(): ThemeMode = ThemeMode.fromKey(prefs.getString(KEY_THEME, null))
+
+    fun setThemeMode(mode: ThemeMode) {
+        prefs.edit().putString(KEY_THEME, mode.key).apply()
+    }
+
+    fun isVoiceEnabled(): Boolean = prefs.getBoolean(KEY_VOICE_ENABLED, true)
+
+    fun setVoiceEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_VOICE_ENABLED, enabled).apply()
+    }
+
     fun loadSessionState(): UiSessionState = UiSessionState(
         language = getLanguage(),
-        introSeen = isIntroSeen()
+        introSeen = isIntroSeen(),
+        themeMode = getThemeMode(),
+        voiceEnabled = isVoiceEnabled()
     )
 
     companion object {
         const val PREFS_NAME = "kathirmunai_prefs"
         const val KEY_LANGUAGE = "selected_language"
         const val KEY_INTRO_SEEN = "intro_seen"
+        const val KEY_THEME = "theme_mode"
+        const val KEY_VOICE_ENABLED = "voice_enabled"
     }
 }

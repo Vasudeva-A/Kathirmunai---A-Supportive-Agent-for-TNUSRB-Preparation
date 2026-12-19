@@ -34,6 +34,8 @@ android {
 
 dependencies {
     api(project(":exam"))
+    api(project(":ai"))
+    api(project(":voice"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(platform(libs.androidx.compose.bom))

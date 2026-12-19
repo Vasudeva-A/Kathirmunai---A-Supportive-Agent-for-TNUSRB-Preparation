@@ -1,7 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Phase 1: Zero runtime or network permissions (strictly offline-first). -->
+    <!-- Strictly offline-first: ZERO INTERNET, ZERO storage, ZERO location, ZERO telemetry permissions.
+         RECORD_AUDIO is requested at runtime ONLY when the user explicitly taps the mic button. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- Package visibility for on-device Tamil/English TTS and SpeechRecognizer on Android 11+ -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="false"

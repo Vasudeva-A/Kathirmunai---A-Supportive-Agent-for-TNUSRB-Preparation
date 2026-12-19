@@ -40,6 +40,29 @@ class KathirmunaiRepository(
         subject = subject
     )
 
+    suspend fun getPracticeQuestions(
+        includeNeedsReview: Boolean = false,
+        year: Int? = null,
+        paper: String? = null,
+        subject: String? = null
+    ): List<QuestionEntity> = database.questionDao().queryPracticeQuestions(
+        includeNeedsReview = includeNeedsReview,
+        year = year,
+        paper = paper,
+        subject = subject
+    )
+
+    suspend fun searchQuestions(query: String, includeNeedsReview: Boolean = true): List<QuestionEntity> =
+        if (query.isBlank()) emptyList()
+        else database.questionDao().searchQuestions(query = query.trim(), includeNeedsReview = includeNeedsReview)
+
+    suspend fun getAllQuestionsForRag(): List<QuestionEntity> = database.questionDao().getAllQuestionsForRag()
+
+    suspend fun upsertSyllabusTopics(topics: List<SyllabusTopicEntity>) =
+        database.syllabusDao().upsertAll(topics)
+
+    suspend fun countImportedPacks(): Int = database.importedPackDao().countPacks()
+
     suspend fun toggleBookmark(questionId: String, currentlyBookmarked: Boolean) {
         if (currentlyBookmarked) {
             database.bookmarkDao().removeBookmark(questionId)
