@@ -20,7 +20,7 @@ SPLIT_DIR = RAW_DIR / "split"
 OCR_DIR = RAW_DIR / "ocr"
 
 
-def cmd_split(pdf_name: str, chunk_size: int, out_slug: str | None) -> None:
+def cmd_split(pdf_name: str, chunk_size: int, out_slug: str | None, max_page: int | None) -> None:
     pdf_path = pathlib.Path(pdf_name)
     if not pdf_path.is_absolute():
         pdf_path = RAW_DIR / pdf_name
@@ -35,7 +35,7 @@ def cmd_split(pdf_name: str, chunk_size: int, out_slug: str | None) -> None:
     if reader.is_encrypted:
         raise RuntimeError(f"PDF is encrypted: {pdf_path}")
 
-    total_pages = len(reader.pages)
+    total_pages = min(len(reader.pages), max_page) if max_page else len(reader.pages)
     chunks = []
     part_no = 1
     for start in range(0, total_pages, chunk_size):
@@ -83,7 +83,12 @@ def cmd_merge(slug: str, txt_dir_arg: str | None, out_file_arg: str | None) -> N
         raise FileNotFoundError(f"split_manifest.json not found: {split_manifest_path}")
     manifest = json.loads(split_manifest_path.read_text(encoding="utf-8"))
 
-    txt_dir = pathlib.Path(txt_dir_arg) if txt_dir_arg else (OCR_DIR / slug)
+    if txt_dir_arg:
+        txt_dir = pathlib.Path(txt_dir_arg)
+    elif (SPLIT_DIR / slug / manifest["chunks"][0]["txt_expected"]).exists():
+        txt_dir = SPLIT_DIR / slug
+    else:
+        txt_dir = OCR_DIR / slug
     out_file = pathlib.Path(out_file_arg) if out_file_arg else (OCR_DIR / f"{manifest['source_pdf'].replace('.pdf', '')}.txt")
     out_file.parent.mkdir(parents=True, exist_ok=True)
 
@@ -121,16 +126,17 @@ def main() -> None:
     sp = sub.add_parser("split", help="Split PDF into N-page chunks")
     sp.add_argument("pdf", help="PDF filename in data/raw/ or absolute path")
     sp.add_argument("--pages", type=int, default=10, help="Pages per chunk (default: 10)")
+    sp.add_argument("--max-page", type=int, default=None, help="Only include pages 1..MAX_PAGE")
     sp.add_argument("--slug", default=None, help="Output folder slug under data/raw/split/")
 
     mp = sub.add_parser("merge", help="Merge part_XX.txt files back into one OCR .txt file")
     mp.add_argument("slug", help="Folder slug under data/raw/split/")
-    mp.add_argument("--txt-dir", default=None, help="Directory holding part_XX.txt (default: data/raw/ocr/<slug>)")
+    mp.add_argument("--txt-dir", default=None, help="Directory holding part_XX.txt (default: data/raw/ocr/<slug>, fallback data/raw/split/<slug>)")
     mp.add_argument("--out", default=None, help="Output merged .txt path")
 
     args = ap.parse_args()
     if args.cmd == "split":
-        cmd_split(args.pdf, args.pages, args.slug)
+        cmd_split(args.pdf, args.pages, args.slug, args.max_page)
     else:
         cmd_merge(args.slug, args.txt_dir, args.out)
 
